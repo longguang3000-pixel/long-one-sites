@@ -25,3 +25,4 @@ https://longone.long-one.run/
 - nginx 1.24, brotli/gzip precompressed assets, long cache, image thumbnails
 - robots.txt, sitemap.xml, canonical, Open Graph, JSON-LD (WebApplication, WebPage, FAQPage, BreadcrumbList)
 - Google Search Console domain verified, sitemaps submitted
+- Site index at https://long-one.run/ cross-links all six sites
