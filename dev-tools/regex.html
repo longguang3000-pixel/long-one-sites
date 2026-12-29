@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>正则表达式测试 — 小工具集 DevTools</title>
+<meta name="description" content="输入正则和测试文本，实时高亮每个匹配并列出位置、行号与捕获组；附邮箱、手机号、身份证、URL、IPv4、日期、中文常用正则，一键填入。">
+<link rel="canonical" href="https://devtools.long-one.run/regex.html">
+<meta property="og:site_name" content="小工具集 DevTools">
+<meta property="og:title" content="正则表达式测试 — 小工具集 DevTools">
+<meta property="og:description" content="正则实时高亮，列出每个匹配的位置、行号与捕获组，常用正则库一键填入。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://devtools.long-one.run/regex.html">
+<meta property="og:image" content="https://devtools.long-one.run/og/regex.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="正则表达式测试工具示意图：测试文本中的匹配高亮与捕获组列表">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="正则表达式测试 — 小工具集 DevTools">
+<meta name="twitter:description" content="正则实时高亮，列出每个匹配的位置、行号与捕获组，常用正则库一键填入。">
+<meta name="twitter:image" content="https://devtools.long-one.run/og/regex.png">
+<meta name="twitter:image:alt" content="正则表达式测试工具示意图：测试文本中的匹配高亮与捕获组列表">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "正则表达式测试",
+  "url": "https://devtools.long-one.run/regex.html",
+  "description": "输入正则表达式与测试文本，高亮所有匹配并给出每个匹配的位置、行列号与捕获组，内置常用正则库可一键填入。",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "浏览器",
+  "browserRequirements": "支持原生 JavaScript 的正则与 matchAll 的现代浏览器，无需网络",
+  "featureList": ["实时匹配高亮", "匹配位置与行列号", "捕获组与命名组", "修饰符开关", "常用正则库", "替换预览"],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f9;color:#1c2330;font:16px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:14px 16px 24px}
+header.site{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-bottom:1px solid #dfe3ea;background:#fff;padding:12px 16px}
+.brand{font-weight:700;color:#1c2330;text-decoration:none}
+nav.tools{display:flex;flex-wrap:wrap;gap:6px}
+nav.tools a{padding:6px 10px;border:1px solid #dfe3ea;border-radius:6px;color:#2b3a52;text-decoration:none;font-size:14px;background:#fff}
+nav.tools a:hover{border-color:#1a6bd6;color:#1a6bd6}
+nav.tools a[aria-current]{background:#eaf3ff;border-color:#1a6bd6;color:#12509f}
+a:focus-visible,button:focus-visible{outline:2px solid #1a6bd6;outline-offset:2px}
+.crumb{font-size:13px;color:#6b7686;padding:10px 0}
+.crumb a{color:#1a6bd6;text-decoration:none}
+h1{font-size:26px;margin:6px 0}
+.lede{color:#5b6675;margin:0 0 18px}
+.card{background:#fff;border:1px solid #dfe3ea;border-radius:10px;padding:16px;margin:0 0 16px}
+input[type=text]{width:100%;padding:10px;border:1px solid #cfd6e0;border-radius:8px;background:#fff;color:#1c2330;font:14px/1.6 ui-monospace,Consolas,"Courier New",monospace}
+textarea{width:100%;min-height:170px;resize:vertical;padding:10px;border:1px solid #cfd6e0;border-radius:8px;background:#fff;color:#1c2330;font:14px/1.6 ui-monospace,Consolas,"Courier New",monospace}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+button{font-size:14px;padding:8px 12px;border:1px solid #cfd6e0;background:#fff;color:#1c2330;border-radius:8px;cursor:pointer}
+button:hover{border-color:#1a6bd6;color:#1a6bd6}
+label{font-size:14px;color:#33404f}
+.lib{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.hl{white-space:pre-wrap;word-break:break-word;background:#0f1720;color:#dce6f0;padding:12px;border-radius:8px;font:14px/1.6 ui-monospace,Consolas,"Courier New",monospace}
+mark{background:#ffe9a8;color:#1c2330}
+.list{font:13px/1.7 ui-monospace,Consolas,"Courier New",monospace;color:#33404f;margin:10px 0 0;white-space:pre-wrap;word-break:break-word}
+.msg{font-size:14px;color:#1f6b46;font-weight:600;margin:10px 0 4px}
+.msg.bad{color:#b3261e}
+.note{font-size:14px;color:#5b6675}
+footer{border-top:1px solid #dfe3ea;margin-top:24px;padding:14px 0;font-size:13px;color:#6b7686;text-align:center}
+@media (max-width:640px){h1{font-size:22px}textarea{min-height:130px}}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="./index.html">小工具集 DevTools</a>
+  <nav class="tools" aria-label="工具导航">
+    <a href="./json.html">JSON</a>
+    <a href="./regex.html" aria-current="page">正则</a>
+    <a href="./uuid.html">UUID</a>
+    <a href="./base64.html">Base64</a>
+    <a href="./timestamp.html">时间戳</a>
+    <a href="./password.html">密码</a>
+  </nav>
+</header>
+<div class="wrap">
+  <nav class="crumb" aria-label="面包屑"><a href="./index.html">首页</a><span> › </span><span aria-current="page">正则表达式测试</span></nav>
+  <h1>正则表达式测试</h1>
+  <p class="lede">写正则、贴文本，页面立刻把每个匹配高亮出来，并把位置、行列号、捕获组一条条列清楚；下面还有常用正则库，点一下就填进输入框。</p>
+
+  <div class="card">
+    <label for="pat">正则表达式</label>
+    <input type="text" id="pat" spellcheck="false" value="[\u4e00-\u9fff]+">
+    <div class="row">
+      <label><input type="checkbox" id="f_i"> i 忽略大小写</label>
+      <label><input type="checkbox" id="f_m" checked> m 多行</label>
+      <label><input type="checkbox" id="f_s"> s 点匹配换行</label>
+      <label><input type="checkbox" id="f_u"> u Unicode 模式</label>
+    </div>
+    <div class="lib" aria-label="常用正则库">
+      <button data-p="^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$">邮箱</button>
+      <button data-p="(?<!\d)1[3-9]\d{9}(?!\d)">手机号</button>
+      <button data-p="(?<!\d)[1-9]\d{5}(19|20)\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\d{3}[\dXx](?!\d)">身份证</button>
+      <button data-p="https?:\/\/[^\s<>"]+">URL</button>
+      <button data-p="\b(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?:\.(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}\b">IPv4</button>
+      <button data-p="(?<!\d)\d{4}[-/]\d{1,2}[-/]\d{1,2}(?!\d)">日期</button>
+      <button data-p="[\u4e00-\u9fff]+">中文</button>
+    </div>
+    <label for="txt">测试文本</label>
+    <textarea id="txt" spellcheck="false">小工具集 DevTools 支持中文匹配。
+联系我们：dev@long-one.run，或访问 https://devtools.long-one.run/
+服务器 192.168.1.10 已于 2026-12-30 上线，值班手机 13800138000。</textarea>
+    <div class="row">
+      <button id="run">运行匹配</button>
+      <button id="clear">清空</button>
+    </div>
+    <p class="msg" id="msg">等待运行</p>
+    <div class="hl" id="hl">(高亮结果会出现在这里)</div>
+    <p class="list" id="list"></p>
+  </div>
+
+  <div class="card">
+    <label for="rep">替换预览（把每个匹配换成什么）</label>
+    <input type="text" id="rep" value="[已脱敏]">
+    <div class="row"><button id="dorep">预览替换结果</button></div>
+    <pre class="hl" id="repOut">(替换结果)</pre>
+  </div>
+
+  <p class="note">说明：页面会自动加上 g 修饰符来遍历匹配。捕获组按编号列出，命名组（形如 <code>(?&lt;year&gt;…)</code>）会单独标名字。空匹配（例如 <code>a*</code> 匹配到空串）只在列表里计数，不会在高亮里画框。匹配条数超过 500 时列表与高亮会截断并提示，避免长文本卡住。手机号和身份证正则里的 <code>(?&lt;!…)</code> 后行断言需要较新的浏览器（Chrome 83+、Firefox 78+、Safari 16.4+）；若不支持会提示编译失败，把断言去掉仍能匹配。</p>
+
+  <footer>© 2026 小工具集 DevTools · 所有处理都在浏览器本地完成，数据不会上传  <a href="https://long-one.run/">站点目录</a>
+</footer>
+</div>
+<script>
+var pat=document.getElementById('pat');
+var txt=document.getElementById('txt');
+var hl=document.getElementById('hl');
+var list=document.getElementById('list');
+var msg=document.getElementById('msg');
+var MAX=500;
+
+function esc(s){
+  return s.replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+
+function flagsNow(){
+  var f='g';
+  if(document.getElementById('f_i').checked){f+='i';}
+  if(document.getElementById('f_m').checked){f+='m';}
+  if(document.getElementById('f_s').checked){f+='s';}
+  if(document.getElementById('f_u').checked){f+='u';}
+  return f;
+}
+
+function lineStarts(text){
+  var arr=[0];
+  for(var i=0;i<text.length;i++){ if(text.charAt(i)==='\n'){arr.push(i+1);} }
+  return arr;
+}
+
+function lineCol(starts,idx){
+  var lo=0, hi=starts.length-1;
+  while(lo<hi){
+    var mid=(lo+hi+1)>>1;
+    if(starts[mid]<=idx){lo=mid;}else{hi=mid-1;}
+  }
+  return {line:lo+1, col:idx-starts[lo]+1};
+}
+
+function groupText(m){
+  var parts=[];
+  for(var i=1;i<m.length;i++){
+    parts.push('组'+i+'='+(m[i]===undefined?'未参与':JSON.stringify(m[i])));
+  }
+  if(m.groups){
+    for(var k in m.groups){ parts.push('命名组 '+k+'='+JSON.stringify(m.groups[k])); }
+  }
+  return parts.length?parts.join(' ｜ '):'无捕获组';
+}
+
+function run(){
+  var re;
+  try{
+    re=new RegExp(pat.value,flagsNow());
+  }catch(e){
+    msg.textContent='正则编译失败：'+(e&&e.message?e.message:String(e));
+    msg.className='msg bad';
+    hl.textContent='(无法编译，未执行匹配)';
+    list.textContent='';
+    return;
+  }
+  var text=txt.value;
+  var starts=lineStarts(text);
+  var matches=[];
+  var truncated=false;
+  var m;
+  re.lastIndex=0;
+  while((m=re.exec(text))!==null){
+    matches.push(m);
+    if(matches.length>=MAX){truncated=true;break;}
+    if(m[0].length===0){re.lastIndex++;}
+  }
+  var shown=matches.slice(0,MAX);
+  var html='',last=0;
+  for(var i=0;i<shown.length;i++){
+    var mm=shown[i];
+    if(mm[0].length===0){continue;}
+    html+=esc(text.slice(last,mm.index));
+    html+='<mark>'+esc(mm[0])+'</mark>';
+    last=mm.index+mm[0].length;
+  }
+  html+=esc(text.slice(last));
+  hl.innerHTML=html;
+  var rows=[];
+  var empties=0;
+  for(var j=0;j<shown.length;j++){
+    var g=shown[j];
+    if(g[0].length===0){empties++;continue;}
+    var lc=lineCol(starts,g.index);
+    rows.push('#'+(j+1)+' 索引 '+g.index+'-'+(g.index+g[0].length)+' ｜ 第 '+lc.line+' 行第 '+lc.col+' 列 ｜ '+
+      JSON.stringify(g[0])+' ｜ '+groupText(g));
+  }
+  if(empties){rows.push('另有 '+empties+' 个空匹配（长度为 0），未在高亮中显示。');}
+  list.textContent=rows.join('\n')+(truncated?'\n（已截断，仅显示前 '+MAX+' 个匹配）':'');
+  msg.textContent='匹配 '+shown.length+' 处，修饰符 '+flagsNow()+(truncated?'（已截断）':'');
+  msg.className='msg';
+}
+
+document.getElementById('run').addEventListener('click',run);
+document.getElementById('clear').addEventListener('click',function(){
+  txt.value='';pat.value='';hl.textContent='(高亮结果会出现在这里)';list.textContent='';
+  msg.textContent='已清空';msg.className='msg';
+});
+Array.prototype.forEach.call(document.querySelectorAll('.lib button'),function(b){
+  b.addEventListener('click',function(){pat.value=b.getAttribute('data-p');run();});
+});
+document.getElementById('dorep').addEventListener('click',function(){
+  var re;
+  try{re=new RegExp(pat.value,flagsNow());}
+  catch(e){msg.textContent='正则编译失败：'+(e&&e.message?e.message:String(e));msg.className='msg bad';return;}
+  document.getElementById('repOut').textContent=txt.value.replace(re,document.getElementById('rep').value);
+});
+pat.addEventListener('input',run);
+txt.addEventListener('input',run);
+Array.prototype.forEach.call(document.querySelectorAll('#f_i,#f_m,#f_s,#f_u'),function(c){
+  c.addEventListener('change',run);
+});
+run();
+</script>
+</body>
+</html>

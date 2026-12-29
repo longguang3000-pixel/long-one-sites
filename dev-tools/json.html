@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JSON 格式化 / 校验 / 压缩 — 小工具集 DevTools</title>
+<meta name="description" content="粘贴 JSON 一键格式化、压缩或校验；语法出错会标出第几行第几列并给出出错片段，附带默认示例，全程本地运行，结果不上传。">
+<link rel="canonical" href="https://devtools.long-one.run/json.html">
+<meta property="og:site_name" content="小工具集 DevTools">
+<meta property="og:title" content="JSON 格式化 / 校验 / 压缩 — 小工具集 DevTools">
+<meta property="og:description" content="粘贴 JSON 即可格式化、压缩或校验；出错时给出行号、列号和出错片段，附带默认示例。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://devtools.long-one.run/json.html">
+<meta property="og:image" content="https://devtools.long-one.run/og/json.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JSON 格式化与校验工具的界面示意图：输入框与格式化输出、错误定位">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JSON 格式化 / 校验 / 压缩 — 小工具集 DevTools">
+<meta name="twitter:description" content="粘贴 JSON 即可格式化、压缩或校验；出错时给出行号、列号和出错片段。">
+<meta name="twitter:image" content="https://devtools.long-one.run/og/json.png">
+<meta name="twitter:image:alt" content="JSON 格式化与校验工具的界面示意图：输入框与格式化输出、错误定位">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "JSON 格式化 / 校验 / 压缩",
+  "url": "https://devtools.long-one.run/json.html",
+  "description": "粘贴 JSON 后格式化成缩进可读、压缩成单行或只做校验；语法错误会给出行号、列号与出错片段。",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "浏览器",
+  "browserRequirements": "任何支持原生 JavaScript 的现代浏览器，无需网络",
+  "featureList": ["格式化缩进", "压缩单行", "语法校验", "错误行号与列号定位", "出错片段展示", "结构统计"],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f9;color:#1c2330;font:16px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:14px 16px 24px}
+header.site{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-bottom:1px solid #dfe3ea;background:#fff;padding:12px 16px}
+.brand{font-weight:700;color:#1c2330;text-decoration:none}
+nav.tools{display:flex;flex-wrap:wrap;gap:6px}
+nav.tools a{padding:6px 10px;border:1px solid #dfe3ea;border-radius:6px;color:#2b3a52;text-decoration:none;font-size:14px;background:#fff}
+nav.tools a:hover{border-color:#1a6bd6;color:#1a6bd6}
+nav.tools a[aria-current]{background:#eaf3ff;border-color:#1a6bd6;color:#12509f}
+a:focus-visible,button:focus-visible{outline:2px solid #1a6bd6;outline-offset:2px}
+.crumb{font-size:13px;color:#6b7686;padding:10px 0}
+.crumb a{color:#1a6bd6;text-decoration:none}
+h1{font-size:26px;margin:6px 0}
+.lede{color:#5b6675;margin:0 0 18px}
+.card{background:#fff;border:1px solid #dfe3ea;border-radius:10px;padding:16px;margin:0 0 16px}
+textarea{width:100%;min-height:200px;resize:vertical;padding:10px;border:1px solid #cfd6e0;border-radius:8px;background:#fff;color:#1c2330;font:14px/1.6 ui-monospace,Consolas,"Courier New",monospace}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+button{font-size:14px;padding:8px 12px;border:1px solid #cfd6e0;background:#fff;color:#1c2330;border-radius:8px;cursor:pointer}
+button:hover{border-color:#1a6bd6;color:#1a6bd6}
+select{padding:6px;border:1px solid #cfd6e0;border-radius:6px;background:#fff;color:#1c2330;font-size:14px}
+label{font-size:14px;color:#33404f}
+.out{white-space:pre-wrap;word-break:break-word;background:#0f1720;color:#dce6f0;padding:12px;border-radius:8px;font:14px/1.6 ui-monospace,Consolas,"Courier New",monospace;min-height:60px}
+.status{font-size:14px;margin:10px 0 4px;color:#1f6b46;font-weight:600}
+.status.bad{color:#b3261e}
+.stats{font-size:13px;color:#6b7686;margin:8px 0 0}
+.note{font-size:14px;color:#5b6675}
+footer{border-top:1px solid #dfe3ea;margin-top:24px;padding:14px 0;font-size:13px;color:#6b7686;text-align:center}
+@media (max-width:640px){h1{font-size:22px}textarea{min-height:150px}}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="./index.html">小工具集 DevTools</a>
+  <nav class="tools" aria-label="工具导航">
+    <a href="./json.html" aria-current="page">JSON</a>
+    <a href="./regex.html">正则</a>
+    <a href="./uuid.html">UUID</a>
+    <a href="./base64.html">Base64</a>
+    <a href="./timestamp.html">时间戳</a>
+    <a href="./password.html">密码</a>
+  </nav>
+</header>
+<div class="wrap">
+  <nav class="crumb" aria-label="面包屑"><a href="./index.html">首页</a><span> › </span><span aria-current="page">JSON 工具</span></nav>
+  <h1>JSON 格式化 / 校验 / 压缩</h1>
+  <p class="lede">把任意 JSON 粘进来，选缩进后点「格式化」；想塞回代码里就点「压缩」；只想确认语法就点「校验」。出错时会给出行号、列号和出错片段。</p>
+
+  <div class="card">
+    <label for="src">输入 JSON</label>
+    <textarea id="src" spellcheck="false" aria-label="JSON 输入">
+{
+  "service": "devtools",
+  "version": "1.0.0",
+  "features": ["json", "regex", "uuid", "base64", "timestamp", "password"],
+  "limits": {
+    "maxBatch": 100,
+    "rateLimit": null
+  },
+  "flags": {
+    "debug": false,
+    "region": "cn"
+  },
+  "updated": "2026-12-30T00:00:00Z"
+}
+</textarea>
+    <div class="row">
+      <label for="indent">缩进</label>
+      <select id="indent"><option value="2">2 空格</option><option value="4">4 空格</option><option value="0">不换行（等同压缩）</option></select>
+      <button id="fmt">格式化</button>
+      <button id="min">压缩</button>
+      <button id="chk">校验</button>
+      <button id="copy">复制输出</button>
+    </div>
+    <p class="status" id="status">等待操作</p>
+    <pre class="out" id="out">（结果会出现在这里）</pre>
+    <p class="stats" id="stats"></p>
+  </div>
+
+  <div class="card">
+    <h2 style="font-size:17px;margin:0 0 8px">出错时是怎么定位的</h2>
+    <p class="note">浏览器原生 <code>JSON.parse</code> 的报错信息里带有出错位置，页面把它换算成行号与列号，并把出错处前后各 60 个字符连同插入符号一起显示，方便直接跳过去改。如果你的浏览器报错里没有位置信息，页面会只给出原始报错文本。</p>
+  </div>
+
+  <footer>© 2026 小工具集 DevTools · 所有处理都在浏览器本地完成，数据不会上传  <a href="https://long-one.run/">站点目录</a>
+</footer>
+</div>
+<script>
+var ta=document.getElementById('src');
+var out=document.getElementById('out');
+var status=document.getElementById('status');
+var stats=document.getElementById('stats');
+
+function positionFromMessage(text,msg){
+  var m=/position\s+(\d+)/i.exec(msg);
+  if(m){return Number(m[1]);}
+  m=/line\s+(\d+)\s*column\s+(\d+)/i.exec(msg);
+  if(m){
+    var line=Number(m[1]), col=Number(m[2]), idx=0;
+    for(var l=1;l<line;l++){
+      var nl=text.indexOf('\n',idx);
+      if(nl<0){return null;}
+      idx=nl+1;
+    }
+    return idx+col-1;
+  }
+  return null;
+}
+
+function lineCol(text,idx){
+  var before=text.slice(0,idx);
+  var line=before.split('\n').length;
+  var start=before.lastIndexOf('\n')+1;
+  return {line:line,col:idx-start+1,start:start};
+}
+
+function describeStructure(v){
+  var keys=0, arrays=0, strings=0, numbers=0, booleans=0, nulls=0, maxDepth=0;
+  function walk(node,depth){
+    if(depth>maxDepth){maxDepth=depth;}
+    if(Array.isArray(node)){
+      arrays++;
+      for(var i=0;i<node.length;i++){walk(node[i],depth+1);}
+      return;
+    }
+    if(node&&typeof node==='object'){
+      var ks=Object.keys(node);
+      keys+=ks.length;
+      for(var j=0;j<ks.length;j++){walk(node[ks[j]],depth+1);}
+      return;
+    }
+    if(typeof node==='string'){strings++;}
+    else if(typeof node==='number'){numbers++;}
+    else if(typeof node==='boolean'){booleans++;}
+    else if(node===null){nulls++;}
+  }
+  walk(v,1);
+  return {keys:keys,arrays:arrays,strings:strings,numbers:numbers,booleans:booleans,nulls:nulls,maxDepth:maxDepth};
+}
+
+function parseInput(){
+  var text=ta.value;
+  if(!text.trim()){return {ok:false,msg:'输入为空',idx:null};}
+  try{
+    return {ok:true,value:JSON.parse(text)};
+  }catch(e){
+    var msg=(e&&e.message)?e.message:String(e);
+    return {ok:false,msg:msg,idx:positionFromMessage(text,msg)};
+  }
+}
+
+function showError(res){
+  var text=ta.value;
+  status.textContent='语法错误';
+  status.className='status bad';
+  var parts=['原始报错：'+res.msg];
+  if(res.idx!==null){
+    var lc=lineCol(text,res.idx);
+    var rawLine=text.slice(lc.start,text.indexOf('\n',lc.start)<0?text.length:text.indexOf('\n',lc.start));
+    var shown=rawLine.length>240?rawLine.slice(0,240)+'…':rawLine;
+    var caret=new Array(Math.min(lc.col,240)).join(' ')+'^';
+    parts.push('出错位置：第 '+lc.line+' 行，第 '+lc.col+' 列');
+    parts.push('该行内容：'+shown);
+    parts.push(caret);
+    var from=Math.max(0,res.idx-60), to=Math.min(text.length,res.idx+60);
+    parts.push('出错片段：…'+text.slice(from,res.idx)+'⟸'+text.slice(res.idx,to)+'…');
+  }else{
+    parts.push('这条报错里没有位置信息，只能给出原始文本。');
+  }
+  out.textContent=parts.join('\n');
+  stats.textContent='';
+}
+
+function render(res,label){
+  status.textContent=label;
+  status.className='status';
+  out.textContent=res.value;
+  var info=describeStructure(JSON.parse(ta.value));
+  stats.textContent='结构统计：键 '+info.keys+' 个，数组 '+info.arrays+' 个，字符串 '+info.strings+
+    '，数字 '+info.numbers+'，布尔 '+info.booleans+'，null '+info.nulls+'，最大层级 '+info.maxDepth+
+    '；输出 '+res.value.length+' 个字符。';
+}
+
+document.getElementById('fmt').addEventListener('click',function(){
+  var res=parseInput();
+  if(!res.ok){showError(res);return;}
+  var ind=Number(document.getElementById('indent').value);
+  render({value:JSON.stringify(res.value,null,ind)},'已格式化');
+});
+
+document.getElementById('min').addEventListener('click',function(){
+  var res=parseInput();
+  if(!res.ok){showError(res);return;}
+  render({value:JSON.stringify(res.value)},'已压缩为单行');
+});
+
+document.getElementById('chk').addEventListener('click',function(){
+  var res=parseInput();
+  if(!res.ok){showError(res);return;}
+  var info=describeStructure(res.value);
+  status.textContent='语法正确';
+  status.className='status';
+  out.textContent='JSON 语法正确，无需修改。';
+  stats.textContent='结构统计：键 '+info.keys+' 个，数组 '+info.arrays+' 个，字符串 '+info.strings+
+    '，数字 '+info.numbers+'，布尔 '+info.booleans+'，null '+info.nulls+'，最大层级 '+info.maxDepth;
+});
+
+document.getElementById('copy').addEventListener('click',function(){
+  var text=out.textContent;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){status.textContent='输出已复制到剪贴板';});
+  }else{
+    var sel=document.createElement('textarea');
+    sel.value=text;document.body.appendChild(sel);sel.select();
+    document.execCommand('copy');document.body.removeChild(sel);
+    status.textContent='输出已复制到剪贴板';
+  }
+});
+
+ta.addEventListener('input',function(){
+  status.textContent='输入已更新，点按钮处理';
+  status.className='status';
+});
+</script>
+</body>
+</html>

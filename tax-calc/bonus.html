@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>年终奖个税计算器_单独计税与并入对比 - 个税计算器 TaxCalc</title>
+<meta name="description" content="把年终奖按单独计税和并入综合所得两种方式并排算出税额与差额，直接告诉你哪种更省。单独计税政策目前执行到 2027 年 12 月 31 日。">
+<link rel="canonical" href="https://gesui.long-one.run/bonus.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="年终奖个税计算器_单独计税与并入对比 - 个税计算器 TaxCalc">
+<meta property="og:description" content="单独计税和并入综合所得并排对比，给出税额差额与更省的一方；单独计税政策目前执行到 2027 年 12 月 31 日。依据现行标准，核对日期 2026-12-30。">
+<meta property="og:url" content="https://gesui.long-one.run/bonus.html">
+<meta property="og:image" content="https://gesui.long-one.run/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="年终奖两种计税方式并排对比的界面示意">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="年终奖个税计算器_单独计税与并入对比 - 个税计算器 TaxCalc">
+<meta name="twitter:description" content="单独计税与并入综合所得并排算，给出差额与更省的一方。">
+<meta name="twitter:image" content="https://gesui.long-one.run/og.png">
+<style>
+:root{--fg:#1f2430;--muted:#5c6675;--bg:#f6f7f9;--card:#ffffff;--line:#d8dde5;--accent:#155e75;--accent-bg:#e8f2f6;--win:#1c7c4a;--win-bg:#eaf6ef;--warn:#8a5a00}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.7;font-size:16px}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .wrap{padding:16px}
+.brand{font-size:20px;font-weight:700;color:var(--accent)}
+.brand small{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+nav.top a{color:var(--fg);text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:14px}
+nav.top a.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+nav.top a:hover{border-color:var(--accent)}
+.crumbs{font-size:13px;color:var(--muted);margin:14px 0 6px}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--accent)}
+.crumbs span{margin:0 6px}
+h1{font-size:26px;margin:6px 0 10px}
+h2{font-size:20px;margin:28px 0 10px}
+p.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}h1{font-size:22px}}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+input[type=number],select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--fg)}
+input[type=number]:focus,select:focus{border-color:var(--accent);outline:none}
+fieldset{border:1px solid var(--line);border-radius:8px;padding:12px;margin:12px 0}
+legend{font-size:14px;color:var(--accent);padding:0 6px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.compare{grid-template-columns:1fr}}
+.opt{border:1px solid var(--line);border-radius:10px;padding:14px}
+.opt h3{margin:0 0 8px;font-size:16px}
+.opt .big{font-size:24px;font-weight:700;color:var(--accent)}
+.opt p{font-size:13px;color:var(--muted);margin:6px 0 0}
+.opt.better{border-color:var(--win);background:var(--win-bg)}
+.opt.better .big{color:var(--win)}
+.verdict{border:1px solid var(--accent);background:var(--accent-bg);border-radius:10px;padding:14px;margin:12px 0;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--accent-bg);color:var(--accent);font-weight:600}
+tbody tr:nth-child(even){background:var(--bg)}
+.note{font-size:13px;color:var(--muted)}
+.warn{color:var(--warn);font-size:13px}
+button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:9px 16px;font-size:15px;cursor:pointer}
+button:hover{opacity:.9}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-top:16px;font-size:13px;color:var(--muted)}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--accent)}
+.flinks{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "年终奖个税：单独计税与并入综合所得的对比算法",
+  "url": "https://gesui.long-one.run/bonus.html",
+  "description": "说明全年一次性奖金单独计税（奖金除以 12 查月度税率表）与并入综合所得两种口径的算法差异，并提供并排对比计算。单独计税政策目前执行到 2027 年 12 月 31 日。",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://gesui.long-one.run/bonus.html"
+  },
+  "image": "https://gesui.long-one.run/og.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "TaxCalc",
+    "url": "https://gesui.long-one.run/"
+  },
+  "isAccessibleForFree": true
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div class="brand">个税计算器 TaxCalc<small>纯本地计算，不上传数据</small></div>
+    <nav class="top">
+      <a href="/">工资个税</a>
+      <a href="/bonus.html" class="on">年终奖对比</a>
+      <a href="/table.html">税率表</a>
+      <a href="/faq.html">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="面包屑">
+    <a href="/">个税计算器 TaxCalc</a><span>/</span><em>年终奖个税对比</em>
+  </nav>
+
+  <h1>年终奖：单独计税还是并入综合所得</h1>
+  <p class="sub">两种方式都算一遍，差额直接显示。依据现行标准，核对日期 2026-12-30。</p>
+
+  <div class="verdict">单独计税政策目前执行到 2027 年 12 月 31 日。到期后如不再延续，全年一次性奖金将默认并入当年综合所得计税。</div>
+
+  <div class="card">
+    <h2 style="margin-top:0">1. 输入</h2>
+    <div class="grid">
+      <div><label for="salaryYear">年度工资收入（不含年终奖，元）</label><input type="number" id="salaryYear" value="120000" min="0" step="1000"></div>
+      <div><label for="bonus">年终奖（元）</label><input type="number" id="bonus" value="36000" min="0" step="1000"></div>
+      <div><label for="socialYear">全年三险一金（元）</label><input type="number" id="socialYear" value="12000" min="0" step="500"></div>
+      <div><label for="specialYear">全年专项附加扣除（元）</label><input type="number" id="specialYear" value="36000" min="0" step="1000"></div>
+    </div>
+    <p class="note">专项附加扣除按 <a href="/table.html">扣除标准表</a> 自行加总：子女教育与婴幼儿照护每人每月 2000，赡养老人每月 3000（分摊不超 1500），房贷利息每月 1000，住房租金按城市 1500/1100/800，大病医疗为年度目录内自付超 15000 的部分、限额 80000。</p>
+    <button id="calcBtn" type="button">对比计算</button>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">2. 两种方式并排</h2>
+    <div class="compare">
+      <div class="opt" id="optSep">
+        <h3>单独计税</h3>
+        <p class="big" id="taxSep">—</p>
+        <p id="sepDetail">—</p>
+        <p>奖金不占工资税的级距，按奖金 ÷ 12 落到月度税率表的哪一档，用该档税率对全额奖金计税并减速算扣除数。</p>
+      </div>
+      <div class="opt" id="optMerge">
+        <h3>并入综合所得</h3>
+        <p class="big" id="taxMerge">—</p>
+        <p id="mergeDetail">—</p>
+        <p>奖金与工资合并按 7 级年度累进税率计税，级距可能被奖金推高一档。</p>
+      </div>
+    </div>
+    <div class="verdict" id="verdict">—</div>
+    <table>
+      <thead>
+        <tr><th>项目</th><th>单独计税</th><th>并入综合所得</th></tr>
+      </thead>
+      <tbody id="cmpBody"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">3. 算法与临界点</h2>
+    <p>单独计税：应纳税额 = 奖金 × 月度税率 − 月度速算扣除数，其中税率按「奖金 ÷ 12」查月度税率表。并入综合所得：应纳税所得额 = 工资 + 奖金 − 60000 − 三险一金 − 专项附加扣除，按年度税率表计税。</p>
+    <p>常见规律：工资部分的应纳税所得额已经落在高税率档时，奖金单独计税通常更省；工资扣除后接近 0（甚至为负），把奖金并进去能借用未被用掉的低税率级距和 60000 减除费用，并入更省。</p>
+    <p>奖金落在月度级距边界附近会出现「多发一元、多缴千元级」的跳档区间，例如 36000、144000、300000 这几个数字附近。若奖金略高于边界，单位一般会拆分发放或调整数额。</p>
+    <p class="warn">本页按单一奖金、单一工资来源计算，不含劳务报酬、稿酬和特许权使用费。</p>
+  </div>
+
+  <footer>
+    <div class="flinks">
+      <a href="/">工资个税</a><a href="/bonus.html">年终奖</a><a href="/table.html">税率表</a><a href="/faq.html">常见问题</a>
+    </div>
+    <p>本站只提供计算与说明，不收集任何个人信息。</p>
+    <p>数据依据现行标准，核对日期 2026-12-30；单独计税政策有效期以税务机关公告为准。</p>
+    <a href="https://long-one.run/">站点目录</a>
+</footer>
+</div>
+
+<script>
+const COMPREHENSIVE_BRACKETS = [
+  {limit: 36000, rate: 0.03, deduction: 0},
+  {limit: 144000, rate: 0.10, deduction: 2520},
+  {limit: 300000, rate: 0.20, deduction: 16920},
+  {limit: 420000, rate: 0.25, deduction: 31920},
+  {limit: 660000, rate: 0.30, deduction: 52920},
+  {limit: 960000, rate: 0.35, deduction: 157920},
+  {limit: Infinity, rate: 0.45, deduction: 181920}
+];
+const BUSINESS_BRACKETS = [
+  {limit: 30000, rate: 0.05, deduction: 0},
+  {limit: 60000, rate: 0.10, deduction: 1500},
+  {limit: 120000, rate: 0.20, deduction: 4500},
+  {limit: 250000, rate: 0.30, deduction: 12500},
+  {limit: Infinity, rate: 0.35, deduction: 42500}
+];
+const MONTHLY_BRACKETS = [
+  {limit: 3000, rate: 0.03, deduction: 0},
+  {limit: 12000, rate: 0.10, deduction: 210},
+  {limit: 25000, rate: 0.20, deduction: 1410},
+  {limit: 35000, rate: 0.25, deduction: 2660},
+  {limit: 55000, rate: 0.30, deduction: 4410},
+  {limit: 80000, rate: 0.35, deduction: 13150},
+  {limit: Infinity, rate: 0.45, deduction: 15160}
+];
+
+function bracketOf(taxable, brackets) {
+  if (taxable <= 0) return brackets[0];
+  for (const b of brackets) {
+    if (taxable <= b.limit) return b;
+  }
+  return brackets[brackets.length - 1];
+}
+
+function taxOf(taxable, brackets) {
+  if (!(taxable > 0)) return 0;
+  const b = bracketOf(taxable, brackets);
+  return Math.max(0, taxable * b.rate - b.deduction);
+}
+
+function annualTax(taxable) {
+  return taxOf(taxable, COMPREHENSIVE_BRACKETS);
+}
+
+function monthlyEquivalentTax(bonus) {
+  if (!(bonus > 0)) return 0;
+  const b = bracketOf(bonus / 12, MONTHLY_BRACKETS);
+  return Math.max(0, bonus * b.rate - b.deduction);
+}
+
+function fmt(n) {
+  const v = Math.round(n * 100) / 100;
+  return v.toLocaleString('zh-CN', {minimumFractionDigits: v % 1 === 0 ? 0 : 2, maximumFractionDigits: 2});
+}
+
+function num(id) {
+  const el = document.getElementById(id);
+  const v = parseFloat(el.value);
+  return Number.isFinite(v) && v >= 0 ? v : 0;
+}
+
+function compute() {
+  const salary = num('salaryYear');
+  const bonus = num('bonus');
+  const social = num('socialYear');
+  const special = num('specialYear');
+
+  const taxSeparate = monthlyEquivalentTax(bonus);
+  const baseTaxable = salary - 60000 - social - special;
+  const salaryTaxOnly = annualTax(baseTaxable);
+  const mergedTaxable = salary + bonus - 60000 - social - special;
+  const taxMerged = annualTax(mergedTaxable);
+  const mergedExtra = Math.max(0, taxMerged - salaryTaxOnly);
+  const diff = mergedExtra - taxSeparate;
+
+  document.getElementById('taxSep').textContent = fmt(taxSeparate);
+  document.getElementById('taxMerge').textContent = fmt(taxMerged);
+
+  const sepB = bonus > 0 ? bracketOf(bonus / 12, MONTHLY_BRACKETS) : null;
+  document.getElementById('sepDetail').textContent = sepB
+    ? '奖金 ÷ 12 = ' + fmt(bonus / 12) + ' 元，落在月度税率 ' + (sepB.rate * 100).toFixed(0) + '%，速算扣除数 ' + fmt(sepB.deduction) + ' 元。工资部分另有税额 ' + fmt(salaryTaxOnly) + ' 元。'
+    : '奖金为 0，无单独计税税额。';
+
+  const mB = mergedTaxable > 0 ? bracketOf(mergedTaxable, COMPREHENSIVE_BRACKETS) : null;
+  document.getElementById('mergeDetail').textContent = mB
+    ? '合并应纳税所得额 ' + fmt(mergedTaxable) + ' 元，落在年度税率 ' + (mB.rate * 100).toFixed(0) + '%，速算扣除数 ' + fmt(mB.deduction) + ' 元。其中奖金带来的增量税额 ' + fmt(mergedExtra) + ' 元。'
+    : '合并应纳税所得额为 0，无需缴税。';
+
+  const verdict = document.getElementById('verdict');
+  if (diff === 0) {
+    verdict.textContent = '两种方式税额相同，差额 0 元。';
+  } else if (diff < 0) {
+    verdict.textContent = '并入综合所得更省，比单独计税少缴 ' + fmt(-diff) + ' 元。';
+  } else {
+    verdict.textContent = '单独计税更省，比并入综合所得少缴 ' + fmt(diff) + ' 元。';
+  }
+
+  document.getElementById('optSep').classList.toggle('better', diff > 0);
+  document.getElementById('optMerge').classList.toggle('better', diff < 0);
+
+  const rows = [
+    ['奖金税额', fmt(taxSeparate), fmt(mergedExtra)],
+    ['工资部分税额', fmt(salaryTaxOnly), fmt(Math.min(salaryTaxOnly, taxMerged))],
+    ['合计税额', fmt(salaryTaxOnly + taxSeparate), fmt(taxMerged)],
+    ['税后合计（含奖金）', fmt(salary + bonus - social - salaryTaxOnly - taxSeparate), fmt(salary + bonus - social - taxMerged)],
+    ['差额（并入 − 单独）', '—', fmt(diff)]
+  ];
+  const body = document.getElementById('cmpBody');
+  body.textContent = '';
+  rows.forEach(function (r) {
+    const tr = document.createElement('tr');
+    r.forEach(function (c, i) {
+      const td = document.createElement('td');
+      td.textContent = c;
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
+}
+
+document.getElementById('calcBtn').addEventListener('click', compute);
+document.querySelectorAll('input').forEach(function (el) {
+  el.addEventListener('input', compute);
+});
+compute();
+</script>
+</body>
+</html>

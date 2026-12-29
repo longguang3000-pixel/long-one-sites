@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>组合贷计算器 - 公积金贷款与商业贷款 | 房贷计算器 LoanCalc</title>
+<meta name="description" content="公积金段与商贷段分开算月供和利息，再合计总额；两段利率、期限可以不同。附带额度上限提示：公积金额度因城市而异。">
+<link rel="canonical" href="https://fangdai.long-one.run/combo.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="房贷计算器 LoanCalc">
+<meta property="og:title" content="组合贷计算器 - 公积金贷款与商业贷款">
+<meta property="og:description" content="公积金段与商贷段分开算月供与利息再合计；两段利率期限可不同，并提示公积金额度上限因城市而异。">
+<meta property="og:url" content="https://fangdai.long-one.run/combo.html">
+<meta property="og:image" content="https://fangdai.long-one.run/og-combo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="组合贷两段贷款月供与利息合计示意">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="组合贷计算器 - 公积金贷款与商业贷款">
+<meta name="twitter:description" content="公积金段与商贷段分开算月供与利息再合计；两段利率期限可不同，并提示公积金额度上限因城市而异。">
+<meta name="twitter:image" content="https://fangdai.long-one.run/og-combo.png">
+<meta name="twitter:image:alt" content="组合贷两段贷款月供与利息合计示意">
+<style>
+:root{--ink:#1f2933;--muted:#5c6b7a;--line:#dfe3e8;--accent:#17614a;--bg:#f7f8f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;font-size:16px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line);background:#fff;padding:14px 0}
+.brand{font-weight:700;font-size:18px;margin:0}
+.brand span{color:var(--muted);font-weight:400;font-size:14px;margin-left:6px}
+nav ol{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:10px 0 0;padding:0}
+nav a{color:var(--accent);text-decoration:none;font-size:14px}
+nav a:hover{text-decoration:underline}
+main{padding:24px 0 8px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:14px}
+.crumb a{color:var(--muted)}
+h1{font-size:26px;margin:0 0 10px}
+h2{font-size:19px;margin:26px 0 10px}
+p.lead{margin:0 0 20px;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+input[type=number],select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--ink)}
+.radio{display:flex;gap:14px;margin-top:6px;font-size:15px}
+.radio label{margin:0;color:var(--ink)}
+.btn{display:inline-block;margin-top:14px;padding:10px 18px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:6px;font-size:15px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px}
+th{background:#eef1f4;font-weight:600}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.total td{background:#eef6f2;font-weight:700}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.rules{font-size:14px}
+.rules ul{margin:8px 0;padding-left:20px}
+footer{border-top:1px solid var(--line);margin-top:26px;padding:16px 0;font-size:13px;color:var(--muted)}
+footer nav{margin-top:8px}
+footer nav a{color:var(--accent);margin-right:12px;font-size:13px;text-decoration:none}
+@media (max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="brand">房贷计算器 LoanCalc<span>月供、利息与还款计划</span></p>
+    <nav aria-label="站点导航">
+      <ol>
+        <li><a href="./index.html">月供计算</a></li>
+        <li><a href="./prepay.html">提前还款</a></li>
+        <li><a href="./lpr.html">利率对照</a></li>
+        <li><a href="./combo.html">组合贷</a></li>
+        <li><a href="./schedule.html">还款计划表</a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumb"><a href="./index.html">首页</a> / 组合贷</div>
+  <h1>组合贷：公积金段 + 商贷段</h1>
+  <p class="lead">组合贷是两笔独立的贷款，利率和期限可以不一样。这里分别算两段的月供和利息，再相加得合计结果；两段扣款日通常也不一致，实际账单按各自合同出。</p>
+
+  <div class="card">
+    <h2 style="margin-top:0">公积金贷款部分</h2>
+    <div class="grid">
+      <div>
+        <label for="fundAmount">公积金借款本金（元）</label>
+        <input type="number" id="fundAmount" value="600000" min="0" step="1000">
+      </div>
+      <div>
+        <label for="fundRate">公积金年利率（%）</label>
+        <input type="number" id="fundRate" value="2.6" min="0.01" max="12" step="0.05">
+      </div>
+      <div>
+        <label for="fundYears">公积金期限（年）</label>
+        <select id="fundYears">
+          <option value="15">15 年</option>
+          <option value="20">20 年</option>
+          <option value="25">25 年</option>
+          <option value="30" selected>30 年</option>
+        </select>
+      </div>
+    </div>
+
+    <h2>商业贷款部分</h2>
+    <div class="grid">
+      <div>
+        <label for="bankAmount">商贷借款本金（元）</label>
+        <input type="number" id="bankAmount" value="400000" min="0" step="1000">
+      </div>
+      <div>
+        <label for="bankRate">商贷执行年利率（%）</label>
+        <input type="number" id="bankRate" value="3.5" min="0.01" max="12" step="0.05">
+      </div>
+      <div>
+        <label for="bankYears">商贷期限（年）</label>
+        <select id="bankYears">
+          <option value="15">15 年</option>
+          <option value="20">20 年</option>
+          <option value="25">25 年</option>
+          <option value="30" selected>30 年</option>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label>还款方式（两段统一）</label>
+      <div class="radio">
+        <label><input type="radio" name="method" value="annuity" checked> 等额本息</label>
+        <label><input type="radio" name="method" value="linear"> 等额本金</label>
+      </div>
+    </div>
+    <button class="btn" id="calc" type="button">计算两段</button>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">合计结果</h2>
+    <table id="comboTable">
+      <thead><tr><th>贷款段</th><th>本金</th><th>年利率</th><th>期限</th><th>月供</th><th>总利息</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="note" id="comboNote">—</p>
+  </div>
+
+  <div class="card rules">
+    <h2 style="margin-top:0">额度上限因城市而异</h2>
+    <ul>
+      <li>公积金贷款额度不由利率决定，而由当地中心的上限、缴存余额、缴存年限、月缴存额和房价成数共同决定，同一个城市对个人和家庭夫妻的限额也不同。</li>
+      <li>常见算法是取几个约束的最小值：城市上限、按余额折算的倍数、按月缴存额折算的还款能力上限、扣除首付后的房价上限。</li>
+      <li>部分城市对多子女家庭、首套房上浮额度上限；异地缴存、组合贷的商贷段比例由银行审批。</li>
+      <li>办理前先在当地公积金中心网站或 12329 热线确认当期上限，不要把这里的默认值当作政策数字。</li>
+      <li>两段提前还款互不影响：公积金段结清后商贷段照常还款，反之亦然。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">公式</h2>
+    <p>两段各自套用同一套公式：月利率 <code>i = 年利率 / 12</code>，期数 <code>n = 期限年数 × 12</code>。</p>
+    <p>等额本息月供 <code>M = P·i·(1+i)^n / ((1+i)^n − 1)</code>；等额本金每期本金 <code>P/n</code>，利息为剩余本金乘以月利率。</p>
+    <p>合计月供 = 两段月供相加；合计利息 = 两段总利息相加。</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">接着看</h2>
+    <ul>
+      <li><a href="./lpr.html">公积金与 LPR 的现行利率</a></li>
+      <li><a href="./index.html">单笔贷款月供计算</a></li>
+      <li><a href="./prepay.html">提前还款两种方式对比</a></li>
+      <li><a href="./schedule.html">逐年还款计划表</a></li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>计算结果仅供参考，实际以银行合同为准；本站不收集个人信息。</p>
+    <nav aria-label="页脚导航">
+      <a href="./index.html">月供计算</a><a href="./prepay.html">提前还款</a><a href="./lpr.html">利率对照</a><a href="./combo.html">组合贷</a><a href="./schedule.html">还款计划表</a>
+    </nav>
+  </div>
+  <a href="https://long-one.run/">站点目录</a>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "组合贷：公积金贷款段与商业贷款段分开计算",
+  "description": "把组合贷拆成公积金段与商贷段，分别用等额本息与等额本金公式计算月供和总利息，再合计；同时说明公积金额度上限因城市而异的影响因素。",
+  "url": "https://fangdai.long-one.run/combo.html",
+  "image": "https://fangdai.long-one.run/og-combo.png",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": { "@type": "Organization", "name": "房贷计算器 LoanCalc" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "房贷计算器 LoanCalc",
+    "url": "https://fangdai.long-one.run/"
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://fangdai.long-one.run/combo.html" },
+  "inLanguage": "zh-CN"
+}
+</script>
+
+<script>
+const MONTHS_PER_YEAR = 12;
+const DEFAULT_COMBO = { fundAmount: 600000, fundRate: 2.6, fundYears: 30, bankAmount: 400000, bankRate: 3.5, bankYears: 30 };
+
+function monthlyRate(annualPercent) {
+  return annualPercent / 100 / MONTHS_PER_YEAR;
+}
+
+function annuityPayment(principal, i, n) {
+  if (n <= 0) return 0;
+  if (i === 0) return principal / n;
+  const pow = Math.pow(1 + i, n);
+  return principal * i * pow / (pow - 1);
+}
+
+function annuityTotalInterest(principal, i, n) {
+  return annuityPayment(principal, i, n) * n - principal;
+}
+
+function linearPayment(principal, i, periodIndex, n) {
+  const principalPart = principal / n;
+  const balance = principal - (periodIndex - 1) * principalPart;
+  return principalPart + balance * i;
+}
+
+function linearTotalInterest(principal, i, n) {
+  return principal * i * (n + 1) / 2;
+}
+
+function partSummary(principal, annualPercent, years, method) {
+  const i = monthlyRate(annualPercent);
+  const n = years * MONTHS_PER_YEAR;
+  const first = method === "linear" ? linearPayment(principal, i, 1, n) : annuityPayment(principal, i, n);
+  const interest = method === "linear" ? linearTotalInterest(principal, i, n) : annuityTotalInterest(principal, i, n);
+  return { principal, annualPercent, years, payment: first, interest };
+}
+
+function formatMoney(value) {
+  return value.toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function render() {
+  const method = document.querySelector("input[name=method]:checked").value;
+  const fund = partSummary(
+    Number(document.getElementById("fundAmount").value),
+    Number(document.getElementById("fundRate").value),
+    Number(document.getElementById("fundYears").value),
+    method
+  );
+  const bank = partSummary(
+    Number(document.getElementById("bankAmount").value),
+    Number(document.getElementById("bankRate").value),
+    Number(document.getElementById("bankYears").value),
+    method
+  );
+
+  const tbody = document.querySelector("#comboTable tbody");
+  tbody.innerHTML = "";
+  [fund, bank].forEach(p => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + (p === fund ? "公积金贷款段" : "商业贷款段") + "</td>"
+      + "<td class=\"num\">" + formatMoney(p.principal) + "</td>"
+      + "<td class=\"num\">" + p.annualPercent.toFixed(2) + "%</td>"
+      + "<td class=\"num\">" + p.years + " 年</td>"
+      + "<td class=\"num\">" + formatMoney(p.payment) + "</td>"
+      + "<td class=\"num\">" + formatMoney(p.interest) + "</td>";
+    tbody.appendChild(tr);
+  });
+
+  const totalRow = document.createElement("tr");
+  totalRow.className = "total";
+  totalRow.innerHTML = "<td>合计</td>"
+    + "<td class=\"num\">" + formatMoney(fund.principal + bank.principal) + "</td>"
+    + "<td class=\"num\">—</td>"
+    + "<td class=\"num\">—</td>"
+    + "<td class=\"num\">" + formatMoney(fund.payment + bank.payment) + "</td>"
+    + "<td class=\"num\">" + formatMoney(fund.interest + bank.interest) + "</td>";
+  tbody.appendChild(totalRow);
+
+  document.getElementById("comboNote").textContent = method === "linear"
+    ? "表内月供为首期月供；等额本金两段都逐月递减，合计月供也逐月下降。合计还款额 = " + formatMoney(fund.principal + bank.principal + fund.interest + bank.interest) + " 元。"
+    : "两段月供各自固定，合计月供 " + formatMoney(fund.payment + bank.payment) + " 元在整个期限内不变。合计还款额 = " + formatMoney(fund.principal + bank.principal + fund.interest + bank.interest) + " 元。";
+}
+
+document.getElementById("calc").addEventListener("click", render);
+document.getElementById("fundYears").addEventListener("change", render);
+document.getElementById("bankYears").addEventListener("change", render);
+document.querySelectorAll("input[name=method]").forEach(el => el.addEventListener("change", render));
+render();
+</script>
+</body>
+</html>

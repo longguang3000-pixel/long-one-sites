@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工资个税计算器_累计预扣法 - 个税计算器 TaxCalc</title>
+<meta name="description" content="输入年度工资、三险一金和各项专项附加扣除，按累计预扣法算出年度应纳税所得额、应纳税额、税后收入与每月平均预扣。计算在本地完成，不上传数据。">
+<link rel="canonical" href="https://gesui.long-one.run/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="工资个税计算器_累计预扣法 - 个税计算器 TaxCalc">
+<meta property="og:description" content="按累计预扣法算出年度应纳税所得额、应纳税额、税后收入与每月平均预扣，附逐月预扣明细。数据依据现行标准，核对日期 2026-12-30。">
+<meta property="og:url" content="https://gesui.long-one.run/">
+<meta property="og:image" content="https://gesui.long-one.run/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="个税计算器 TaxCalc 的工资个税计算界面示意">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="工资个税计算器_累计预扣法 - 个税计算器 TaxCalc">
+<meta name="twitter:description" content="按累计预扣法算出年度应纳税所得额、应纳税额、税后收入与每月平均预扣，附逐月明细。">
+<meta name="twitter:image" content="https://gesui.long-one.run/og.png">
+<style>
+:root{--fg:#1f2430;--muted:#5c6675;--bg:#f6f7f9;--card:#ffffff;--line:#d8dde5;--accent:#155e75;--accent-bg:#e8f2f6;--warn:#8a5a00}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.7;font-size:16px}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .wrap{padding:16px}
+.brand{font-size:20px;font-weight:700;color:var(--accent)}
+.brand small{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+nav.top a{color:var(--fg);text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:14px}
+nav.top a.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+nav.top a:hover{border-color:var(--accent)}
+.crumbs{font-size:13px;color:var(--muted);margin:14px 0 6px}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--accent)}
+.crumbs span{margin:0 6px}
+h1{font-size:26px;margin:6px 0 10px}
+h2{font-size:20px;margin:28px 0 10px}
+p.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}h1{font-size:22px}}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+input[type=number],select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--fg)}
+input[type=number]:focus,select:focus{border-color:var(--accent);outline:none}
+fieldset{border:1px solid var(--line);border-radius:8px;padding:12px;margin:12px 0}
+legend{font-size:14px;color:var(--accent);padding:0 6px}
+.mode{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-bottom:10px}
+.mode label{color:var(--fg);margin:0}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+@media(max-width:720px){.result{grid-template-columns:1fr}}
+.kv{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg)}
+.kv b{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.kv i{font-style:normal;font-size:20px;font-weight:700;color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--accent-bg);color:var(--accent);font-weight:600}
+tbody tr:nth-child(even){background:var(--bg)}
+.note{font-size:13px;color:var(--muted)}
+.warn{color:var(--warn);font-size:13px}
+button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:9px 16px;font-size:15px;cursor:pointer}
+button:hover{opacity:.9}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-top:16px;font-size:13px;color:var(--muted)}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--accent)}
+.flinks{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "个税计算器 TaxCalc 工资个税计算器",
+  "url": "https://gesui.long-one.run/",
+  "description": "按累计预扣法计算工资薪金个税：输入年度工资、三险一金和专项附加扣除，输出年度应纳税所得额、应纳税额、税后收入和每月平均预扣。",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "需要启用 JavaScript",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY",
+    "availability": "https://schema.org/OnlineOnly"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TaxCalc",
+    "url": "https://gesui.long-one.run/"
+  },
+  "featureList": [
+    "累计预扣法逐月预扣明细",
+    "专项附加扣除六项录入",
+    "社保公积金比例换算三险一金",
+    "税率级距与速算扣除数展示"
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div class="brand">个税计算器 TaxCalc<small>纯本地计算，不上传数据</small></div>
+    <nav class="top">
+      <a href="/" class="on">工资个税</a>
+      <a href="/bonus.html">年终奖对比</a>
+      <a href="/table.html">税率表</a>
+      <a href="/faq.html">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="面包屑">
+    <a href="/">个税计算器 TaxCalc</a><span>/</span><em>工资个税计算器</em>
+  </nav>
+
+  <h1>工资个税计算器（累计预扣法）</h1>
+  <p class="sub">算的是居民个人综合所得里工资薪金这一块的税。依据现行标准，核对日期 2026-12-30。</p>
+
+  <div class="card">
+    <h2 style="margin-top:0">1. 输入</h2>
+    <div class="grid">
+      <div>
+        <label for="yearIncome">年度工资收入（元）</label>
+        <input type="number" id="yearIncome" value="200000" min="0" step="1000">
+      </div>
+      <div>
+        <label for="deductionBase">基本减除费用</label>
+        <input type="number" id="deductionBase" value="60000" min="0" step="1000" readonly>
+      </div>
+    </div>
+
+    <fieldset>
+      <legend>三险一金</legend>
+      <div class="mode">
+        <label><input type="radio" name="socialMode" value="amount" checked> 直接填每月金额</label>
+        <label><input type="radio" name="socialMode" value="ratio"> 按社保公积金比例算</label>
+      </div>
+      <div id="amountBox">
+        <label for="socialMonth">每月三险一金（元）</label>
+        <input type="number" id="socialMonth" value="2000" min="0" step="50">
+      </div>
+      <div id="ratioBox" hidden>
+        <div class="grid">
+          <div><label for="pension">养老保险比例（%）</label><input type="number" id="pension" value="8" min="0" step="0.1"></div>
+          <div><label for="medical">医疗保险比例（%）</label><input type="number" id="medical" value="2" min="0" step="0.1"></div>
+          <div><label for="unemployment">失业保险比例（%）</label><input type="number" id="unemployment" value="0.5" min="0" step="0.1"></div>
+          <div><label for="housing">住房公积金比例（%）</label><input type="number" id="housing" value="12" min="0" step="0.5"></div>
+        </div>
+        <p class="note">比例基数按每月工资（年度工资 ÷ 12）计算；实际缴费基数有上下限，以当地当年公布的口径为准。</p>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>专项附加扣除</legend>
+      <div class="grid">
+        <div>
+          <label for="childrenCount">子女教育：在读子女数（每人每月 2000 元）</label>
+          <input type="number" id="childrenCount" value="1" min="0" step="1">
+        </div>
+        <div>
+          <label for="infantCount">3 岁以下婴幼儿照护：人数（每人每月 2000 元）</label>
+          <input type="number" id="infantCount" value="0" min="0" step="1">
+        </div>
+        <div>
+          <label for="elderMode">赡养老人：方式</label>
+          <select id="elderMode">
+            <option value="none">不扣除</option>
+            <option value="only">独生子女（每月 3000 元）</option>
+            <option value="share">非独生子女分摊（每月不超 1500 元）</option>
+          </select>
+        </div>
+        <div>
+          <label for="elderShare">分摊金额（元/月，仅分摊时填写）</label>
+          <input type="number" id="elderShare" value="1500" min="0" step="50">
+        </div>
+        <div>
+          <label for="loanMode">住房贷款利息（每月 1000 元）</label>
+          <select id="loanMode">
+            <option value="no">不扣除</option>
+            <option value="yes">首套住房贷款利息</option>
+          </select>
+        </div>
+        <div>
+          <label for="rentMode">住房租金（按城市 1500 / 1100 / 800 元每月）</label>
+          <select id="rentMode">
+            <option value="no">不扣除</option>
+            <option value="1500">直辖市/省会/计划单列市：1500</option>
+            <option value="1100">人口超百万的其他城市：1100</option>
+            <option value="800">人口不超过百万：800</option>
+          </select>
+        </div>
+        <div>
+          <label for="illAmount">大病医疗：年度目录内自付累计金额（元）</label>
+          <input type="number" id="illAmount" value="0" min="0" step="500">
+        </div>
+        <div>
+          <label>&nbsp;</label>
+          <p class="note">大病医疗在年度汇算时扣除，不参与每月预扣；住房贷款利息与住房租金只能二选一。</p>
+        </div>
+      </div>
+    </fieldset>
+
+    <button id="calcBtn" type="button">计算</button>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">2. 结果</h2>
+    <div class="result">
+      <div class="kv"><b>年度应纳税所得额</b><i id="outTaxable">—</i></div>
+      <div class="kv"><b>年度应纳税额</b><i id="outTax">—</i></div>
+      <div class="kv"><b>税后收入</b><i id="outNet">—</i></div>
+      <div class="kv"><b>每月平均预扣</b><i id="outAvg">—</i></div>
+    </div>
+    <p class="note" id="outBracket">—</p>
+    <p class="warn" id="outWarn"></p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">3. 累计预扣法逐月明细</h2>
+    <p class="note">假设工资按月均匀发放。每月预扣额 = 累计应纳税额 − 以前月份已预扣税额，所以前几个月税率低、后几个月税率跳档，全年合计与年度税额一致。</p>
+    <table id="monthTable">
+      <thead>
+        <tr><th>月份</th><th>累计收入</th><th>累计减除费用</th><th>累计三险一金</th><th>累计专项附加</th><th>累计应纳税所得额</th><th>本月预扣</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">4. 口径说明</h2>
+    <p>年度应纳税所得额 = 年度工资收入 − 60000 元基本减除费用 − 三险一金 − 专项附加扣除。结果为负数时按 0 计税，不产生退税。</p>
+    <p>应纳税额 = 应纳税所得额 × 适用税率 − 速算扣除数。税率按综合所得 7 级累进税率表取值，级距按全年累计额划分，具体数字见 <a href="/table.html">税率表</a>。</p>
+    <p>累计预扣法是单位每月代扣代缴时用的算法：把当年到本月为止的累计收入、累计减除费用（每月 5000 元）、累计三险一金和累计专项附加扣除合并，得到累计应纳税所得额，按同一张年度税率表算出累计应纳税额，再减去此前已经预扣的税额，差额就是本月要扣的税。年度终了后，如果全年收入涉及多处所得或有其他扣除，需要在次年 3 月 1 日至 6 月 30 日办理汇算清缴，多退少补。</p>
+    <p>本页只处理单一工资来源，不含劳务报酬、稿酬和特许权使用费。这几项的计税方式见 <a href="/faq.html">常见问题</a>。</p>
+  </div>
+
+  <footer>
+    <div class="flinks">
+      <a href="/">工资个税</a><a href="/bonus.html">年终奖</a><a href="/table.html">税率表</a><a href="/faq.html">常见问题</a>
+    </div>
+    <p>本站只提供计算与说明，不收集任何个人信息。</p>
+    <p>数据依据现行标准，核对日期 2026-12-30；实际申报以税务机关当年公告为准。</p>
+    <a href="https://long-one.run/">站点目录</a>
+</footer>
+</div>
+
+<script>
+const COMPREHENSIVE_BRACKETS = [
+  {limit: 36000, rate: 0.03, deduction: 0},
+  {limit: 144000, rate: 0.10, deduction: 2520},
+  {limit: 300000, rate: 0.20, deduction: 16920},
+  {limit: 420000, rate: 0.25, deduction: 31920},
+  {limit: 660000, rate: 0.30, deduction: 52920},
+  {limit: 960000, rate: 0.35, deduction: 157920},
+  {limit: Infinity, rate: 0.45, deduction: 181920}
+];
+const BUSINESS_BRACKETS = [
+  {limit: 30000, rate: 0.05, deduction: 0},
+  {limit: 60000, rate: 0.10, deduction: 1500},
+  {limit: 120000, rate: 0.20, deduction: 4500},
+  {limit: 250000, rate: 0.30, deduction: 12500},
+  {limit: Infinity, rate: 0.35, deduction: 42500}
+];
+const MONTHLY_BRACKETS = [
+  {limit: 3000, rate: 0.03, deduction: 0},
+  {limit: 12000, rate: 0.10, deduction: 210},
+  {limit: 25000, rate: 0.20, deduction: 1410},
+  {limit: 35000, rate: 0.25, deduction: 2660},
+  {limit: 55000, rate: 0.30, deduction: 4410},
+  {limit: 80000, rate: 0.35, deduction: 13150},
+  {limit: Infinity, rate: 0.45, deduction: 15160}
+];
+
+function bracketOf(taxable, brackets) {
+  if (taxable <= 0) return brackets[0];
+  for (const b of brackets) {
+    if (taxable <= b.limit) return b;
+  }
+  return brackets[brackets.length - 1];
+}
+
+function taxOf(taxable, brackets) {
+  if (!(taxable > 0)) return 0;
+  const b = bracketOf(taxable, brackets);
+  return Math.max(0, taxable * b.rate - b.deduction);
+}
+
+function annualTax(taxable) {
+  return taxOf(taxable, COMPREHENSIVE_BRACKETS);
+}
+
+function monthlyEquivalentTax(bonus) {
+  if (!(bonus > 0)) return 0;
+  const b = bracketOf(bonus / 12, MONTHLY_BRACKETS);
+  return Math.max(0, bonus * b.rate - b.deduction);
+}
+
+function fmt(n) {
+  const v = Math.round(n * 100) / 100;
+  return v.toLocaleString('zh-CN', {minimumFractionDigits: v % 1 === 0 ? 0 : 2, maximumFractionDigits: 2});
+}
+
+function num(id) {
+  const el = document.getElementById(id);
+  const v = parseFloat(el.value);
+  return Number.isFinite(v) && v >= 0 ? v : 0;
+}
+
+function monthlySocial() {
+  if (document.querySelector('input[name="socialMode"]:checked').value === 'amount') {
+    return num('socialMonth');
+  }
+  const monthPay = num('yearIncome') / 12;
+  const ratio = (num('pension') + num('medical') + num('unemployment') + num('housing')) / 100;
+  return monthPay * ratio;
+}
+
+function monthlySpecialDeduction() {
+  let d = num('childrenCount') * 2000 + num('infantCount') * 2000;
+  const elder = document.getElementById('elderMode').value;
+  if (elder === 'only') d += 3000;
+  else if (elder === 'share') d += Math.min(num('elderShare'), 1500);
+  if (document.getElementById('loanMode').value === 'yes') d += 1000;
+  const rent = document.getElementById('rentMode').value;
+  if (rent !== 'no') d += parseFloat(rent);
+  return d;
+}
+
+function medicalDeduction() {
+  const selfPaid = num('illAmount');
+  return Math.min(Math.max(0, selfPaid - 15000), 80000);
+}
+
+function compute() {
+  const yearIncome = num('yearIncome');
+  const socialYear = monthlySocial() * 12;
+  const specialMonth = monthlySpecialDeduction();
+  const medicalYear = medicalDeduction();
+  const basic = num('deductionBase');
+
+  const taxable = yearIncome - basic - socialYear - specialMonth * 12 - medicalYear;
+  const tax = annualTax(taxable);
+  const net = yearIncome - socialYear - tax;
+
+  const b = taxable > 0 ? bracketOf(taxable, COMPREHENSIVE_BRACKETS) : null;
+  document.getElementById('outTaxable').textContent = fmt(Math.max(0, taxable));
+  document.getElementById('outTax').textContent = fmt(tax);
+  document.getElementById('outNet').textContent = fmt(Math.max(0, net));
+  document.getElementById('outAvg').textContent = tax > 0 ? fmt(tax / 12) : '0';
+  document.getElementById('outBracket').textContent = b
+    ? '适用税率 ' + (b.rate * 100).toFixed(0) + '%，速算扣除数 ' + fmt(b.deduction) + ' 元。'
+    : '扣除后应纳税所得额为 0，无需缴税。';
+
+  const warn = document.getElementById('outWarn');
+  warn.textContent = (document.getElementById('loanMode').value === 'yes' && document.getElementById('rentMode').value !== 'no')
+    ? '注意：住房贷款利息与住房租金不能同时扣除，结果按两项合计偏高，请二选一。' : '';
+
+  const tbody = document.querySelector('#monthTable tbody');
+  tbody.textContent = '';
+  let paid = 0;
+  for (let m = 1; m <= 12; m++) {
+    const cumIncome = yearIncome / 12 * m;
+    const cumBasic = 5000 * m;
+    const cumSocial = monthlySocial() * m;
+    const cumSpecial = specialMonth * m;
+    const cumTaxable = cumIncome - cumBasic - cumSocial - cumSpecial;
+    const cumTax = annualTax(cumTaxable);
+    const thisMonth = Math.max(0, cumTax - paid);
+    paid += thisMonth;
+    const tr = document.createElement('tr');
+    const cells = [m, cumIncome, cumBasic, cumSocial, cumSpecial, Math.max(0, cumTaxable), thisMonth];
+    cells.forEach(function (c, i) {
+      const td = document.createElement('td');
+      td.textContent = i === 0 ? String(c) : fmt(c);
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  }
+}
+
+document.getElementById('calcBtn').addEventListener('click', compute);
+document.querySelectorAll('input[name="socialMode"]').forEach(function (r) {
+  r.addEventListener('change', function () {
+    const useRatio = r.value === 'ratio';
+    document.getElementById('amountBox').hidden = useRatio;
+    document.getElementById('ratioBox').hidden = !useRatio;
+    compute();
+  });
+});
+document.querySelectorAll('select').forEach(function (s) {
+  s.addEventListener('change', compute);
+});
+compute();
+</script>
+</body>
+</html>

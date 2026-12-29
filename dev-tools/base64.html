@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Base64 编码 / 解码（含 URL-safe） — 小工具集 DevTools</title>
+<meta name="description" content="文本与 Base64 双向转换，中文按 UTF-8 逐字节处理不会乱码；支持标准与 URL-safe 两种变体，附字节数、hex 和往返校验，全部本地运行。">
+<link rel="canonical" href="https://devtools.long-one.run/base64.html">
+<meta property="og:site_name" content="小工具集 DevTools">
+<meta property="og:title" content="Base64 编码 / 解码（含 URL-safe） — 小工具集 DevTools">
+<meta property="og:description" content="文本与 Base64 互转，中文按 UTF-8 正确处理，支持标准与 URL-safe 变体。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://devtools.long-one.run/base64.html">
+<meta property="og:image" content="https://devtools.long-one.run/og/base64.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Base64 编解码工具示意图：中文文本与 Base64 字符串互转的结果面板">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Base64 编码 / 解码（含 URL-safe） — 小工具集 DevTools">
+<meta name="twitter:description" content="文本与 Base64 互转，中文按 UTF-8 正确处理，支持标准与 URL-safe 变体。">
+<meta name="twitter:image" content="https://devtools.long-one.run/og/base64.png">
+<meta name="twitter:image:alt" content="Base64 编解码工具示意图：中文文本与 Base64 字符串互转的结果面板">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Base64 编码 / 解码",
+  "url": "https://devtools.long-one.run/base64.html",
+  "description": "把文本编码成 Base64 或把 Base64 解码回文本，中文按 UTF-8 逐字节转换，支持标准变体与 URL-safe 变体，并给出字节数与 hex。",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "浏览器",
+  "browserRequirements": "支持 TextEncoder / TextDecoder 的现代浏览器，无需网络",
+  "featureList": ["UTF-8 中文正确处理", "标准 Base64", "URL-safe Base64", "解码合法性检查", "字节数与 hex", "往返校验"],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f9;color:#1c2330;font:16px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:14px 16px 24px}
+header.site{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-bottom:1px solid #dfe3ea;background:#fff;padding:12px 16px}
+.brand{font-weight:700;color:#1c2330;text-decoration:none}
+nav.tools{display:flex;flex-wrap:wrap;gap:6px}
+nav.tools a{padding:6px 10px;border:1px solid #dfe3ea;border-radius:6px;color:#2b3a52;text-decoration:none;font-size:14px;background:#fff}
+nav.tools a:hover{border-color:#1a6bd6;color:#1a6bd6}
+nav.tools a[aria-current]{background:#eaf3ff;border-color:#1a6bd6;color:#12509f}
+a:focus-visible,button:focus-visible{outline:2px solid #1a6bd6;outline-offset:2px}
+.crumb{font-size:13px;color:#6b7686;padding:10px 0}
+.crumb a{color:#1a6bd6;text-decoration:none}
+h1{font-size:26px;margin:6px 0}
+.lede{color:#5b6675;margin:0 0 18px}
+.card{background:#fff;border:1px solid #dfe3ea;border-radius:10px;padding:16px;margin:0 0 16px}
+textarea{width:100%;min-height:120px;resize:vertical;padding:10px;border:1px solid #cfd6e0;border-radius:8px;background:#fff;color:#1c2330;font:14px/1.6 ui-monospace,Consolas,"Courier New",monospace}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+button{font-size:14px;padding:8px 12px;border:1px solid #cfd6e0;background:#fff;color:#1c2330;border-radius:8px;cursor:pointer}
+button:hover{border-color:#1a6bd6;color:#1a6bd6}
+label{font-size:14px;color:#33404f}
+.out{white-space:pre-wrap;word-break:break-all;background:#0f1720;color:#dce6f0;padding:12px;border-radius:8px;font:14px/1.7 ui-monospace,Consolas,"Courier New",monospace;min-height:44px}
+.meta{font-size:13px;color:#6b7686;margin:8px 0 0}
+.msg{font-size:14px;color:#1f6b46;font-weight:600;margin:10px 0 4px}
+.msg.bad{color:#b3261e}
+.note{font-size:14px;color:#5b6675}
+footer{border-top:1px solid #dfe3ea;margin-top:24px;padding:14px 0;font-size:13px;color:#6b7686;text-align:center}
+@media (max-width:640px){h1{font-size:22px}textarea{min-height:96px}}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="./index.html">小工具集 DevTools</a>
+  <nav class="tools" aria-label="工具导航">
+    <a href="./json.html">JSON</a>
+    <a href="./regex.html">正则</a>
+    <a href="./uuid.html">UUID</a>
+    <a href="./base64.html" aria-current="page">Base64</a>
+    <a href="./timestamp.html">时间戳</a>
+    <a href="./password.html">密码</a>
+  </nav>
+</header>
+<div class="wrap">
+  <nav class="crumb" aria-label="面包屑"><a href="./index.html">首页</a><span> › </span><span aria-current="page">Base64 编解码</span></nav>
+  <h1>Base64 编码 / 解码</h1>
+  <p class="lede">先把文本按 UTF-8 变成字节，再按 Base64 表编码；解码时反过来。中文走的是 <code>TextEncoder</code> / <code>TextDecoder</code>，不会像旧写法那样把中文当成单字节而乱码。</p>
+
+  <div class="card">
+    <label for="plain">文本（要编码的内容）</label>
+    <textarea id="plain" spellcheck="false">小工具集 DevTools，你好 2026</textarea>
+    <div class="row">
+      <label><input type="checkbox" id="urlsafe"> 输出 URL-safe（- 和 _，去掉 = 填充）</label>
+      <button id="enc">编码</button>
+      <button id="copyEnc">复制编码结果</button>
+    </div>
+    <p class="msg" id="encMsg">待编码</p>
+    <pre class="out" id="encOut">(编码结果)</pre>
+    <p class="meta" id="encMeta"></p>
+  </div>
+
+  <div class="card">
+    <label for="b64">Base64 字符串（要解码的内容）</label>
+    <textarea id="b64" spellcheck="false">5bCP5bel5YW36ZuGIERldlRvb2xz77yM5L2g5aW9IDIwMjY=</textarea>
+    <div class="row">
+      <label><input type="checkbox" id="autoUrl"> 自动识别 URL-safe 输入</label>
+      <button id="dec">解码</button>
+      <button id="roundtrip">往返校验（解码后再编码一次）</button>
+    </div>
+    <p class="msg" id="decMsg">待解码</p>
+    <pre class="out" id="decOut">(解码结果)</pre>
+    <p class="meta" id="decMeta"></p>
+  </div>
+
+  <div class="card">
+    <h2 style="font-size:17px;margin:0 0 8px">几点说明</h2>
+    <p class="note">标准 Base64 用字母表 <code>A–Z a–z 0–9 + /</code>，长度一定是 4 的倍数，末尾用 <code>=</code> 补齐。URL-safe（RFC 4648 的 base64url）把 <code>+</code> 换成 <code>-</code>、<code>/</code> 换成 <code>_</code>，通常不带 <code>=</code>，适合放进 query、JWT、Cookie。解码时页面会忽略空白、接受缺失的填充，但遇到非法字符或结尾只剩 6 位余数（长度除 4 余 1）会报错并指出位置。一个汉字在 UTF-8 里通常是 3 字节，所以默认那句「小工具集 DevTools，你好 2026」是 35 字节，编码成 48 个 Base64 字符、末尾 1 个 <code>=</code> 填充。</p>
+  </div>
+
+  <footer>© 2026 小工具集 DevTools · 所有处理都在浏览器本地完成，数据不会上传  <a href="https://long-one.run/">站点目录</a>
+</footer>
+</div>
+<script>
+var ALPH='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+var plain=document.getElementById('plain');
+var b64=document.getElementById('b64');
+var encOut=document.getElementById('encOut');
+var encMeta=document.getElementById('encMeta');
+var encMsg=document.getElementById('encMsg');
+var decOut=document.getElementById('decOut');
+var decMeta=document.getElementById('decMeta');
+var decMsg=document.getElementById('decMsg');
+
+function encodeBytes(bytes){
+  var s='';
+  for(var i=0;i<bytes.length;i+=3){
+    var a=bytes[i];
+    var bb=i+1<bytes.length?bytes[i+1]:0;
+    var c=i+2<bytes.length?bytes[i+2]:0;
+    s+=ALPH[a>>2];
+    s+=ALPH[((a&3)<<4)|(bb>>4)];
+    s+=i+1<bytes.length?ALPH[((bb&15)<<2)|(c>>6)]:'=';
+    s+=i+2<bytes.length?ALPH[c&63]:'=';
+  }
+  return s;
+}
+
+function toUrlSafe(s){
+  return s.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+
+function hexDump(bytes){
+  var parts=[];
+  for(var i=0;i<bytes.length&&i<64;i++){parts.push(bytes[i].toString(16).padStart(2,'0'));}
+  return parts.join(' ')+(bytes.length>64?' …（共 '+bytes.length+' 字节，仅显示前 64）':'');
+}
+
+function decodeToBytes(str,urlSafeInput){
+  var clean=str.replace(/\s+/g,'');
+  if(urlSafeInput){clean=clean.replace(/-/g,'+').replace(/_/g,'/');}
+  var body=clean.replace(/=+$/,'');
+  var bad=/[^A-Za-z0-9+/]/.exec(body);
+  if(bad){
+    throw new Error('第 '+bad.index+' 个字符 "'+bad[0]+'" 不在 Base64 字母表里（片段：'+body.slice(Math.max(0,bad.index-10),bad.index+10)+'）');
+  }
+  var acc=0, bits=0, bytes=[];
+  for(var i=0;i<body.length;i++){
+    acc=(acc<<6)|ALPH.indexOf(body.charAt(i));
+    bits+=6;
+    if(bits>=8){bytes.push((acc>>>(bits-8))&255);bits-=8;}
+  }
+  if(bits===6){
+    throw new Error('结尾不完整：去掉填充后长度 '+body.length+'，除以 4 余 1，不是合法的 Base64 长度');
+  }
+  return bytes;
+}
+
+function doEncode(){
+  var bytes=new TextEncoder().encode(plain.value);
+  var std=encodeBytes(bytes);
+  var urlSafe=document.getElementById('urlsafe').checked;
+  var result=urlSafe?toUrlSafe(std):std;
+  encOut.textContent=result;
+  encMeta.textContent='UTF-8 字节数 '+bytes.length+'｜Base64 字符 '+result.length+'｜标准写法 '+std+'｜hex：'+hexDump(bytes);
+  encMsg.textContent=urlSafe?'已编码为 URL-safe':'已编码为标准 Base64';
+  encMsg.className='msg';
+}
+
+function doDecode(){
+  var bytes;
+  try{
+    bytes=decodeToBytes(b64.value,document.getElementById('autoUrl').checked);
+  }catch(e){
+    decMsg.textContent='解码失败：'+(e&&e.message?e.message:String(e));
+    decMsg.className='msg bad';
+    decOut.textContent='(未解码)';
+    decMeta.textContent='';
+    return;
+  }
+  var text;
+  var lossy=false;
+  try{
+    text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+  }catch(e){
+    text=new TextDecoder('utf-8',{fatal:false}).decode(bytes);
+    lossy=true;
+  }
+  decOut.textContent=text;
+  decMeta.textContent='字节数 '+bytes.length+'｜文本字符数 '+text.length+'｜hex：'+hexDump(bytes)+
+    (lossy?'｜注意：字节不是合法 UTF-8，已按替换字符显示':'');
+  decMsg.textContent=lossy?'已解码（存在无效 UTF-8 字节）':'已解码为 UTF-8 文本';
+  decMsg.className=lossy?'msg bad':'msg';
+}
+
+document.getElementById('enc').addEventListener('click',doEncode);
+document.getElementById('dec').addEventListener('click',doDecode);
+document.getElementById('urlsafe').addEventListener('change',doEncode);
+plain.addEventListener('input',doEncode);
+b64.addEventListener('input',doDecode);
+document.getElementById('autoUrl').addEventListener('change',doDecode);
+
+document.getElementById('roundtrip').addEventListener('click',function(){
+  var bytes;
+  try{bytes=decodeToBytes(b64.value,document.getElementById('autoUrl').checked);}
+  catch(e){decMsg.textContent='往返失败：'+(e&&e.message?e.message:String(e));decMsg.className='msg bad';return;}
+  var std=encodeBytes(bytes);
+  var back=std===b64.value.replace(/\s+/g,'');
+  decMsg.textContent=back?'往返一致：解码后重新编码与原字符串相同':'往返不一致：原字符串带了填充差异或使用了 URL-safe 写法，重新编码得到 '+std;
+  decMsg.className=back?'msg':'msg bad';
+  decOut.textContent='重新编码结果：'+std+'｜URL-safe：'+toUrlSafe(std);
+});
+
+function copyText(text,label){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){encMsg.textContent=label+'已复制到剪贴板';});
+  }else{
+    var sel=document.createElement('textarea');
+    sel.value=text;document.body.appendChild(sel);sel.select();
+    document.execCommand('copy');document.body.removeChild(sel);
+    encMsg.textContent=label+'已复制到剪贴板';
+  }
+}
+document.getElementById('copyEnc').addEventListener('click',function(){copyText(encOut.textContent,'编码结果');});
+
+doEncode();
+doDecode();
+</script>
+</body>
+</html>

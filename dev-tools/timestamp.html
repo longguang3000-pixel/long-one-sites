@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unix 时间戳与日期互转 — 小工具集 DevTools</title>
+<meta name="description" content="时间戳转日期同时给出 UTC 和本地时区，日期转时间戳给出秒与毫秒；附带实时当前时间戳、单位换算、32 位溢出与负值含义说明。">
+<link rel="canonical" href="https://devtools.long-one.run/timestamp.html">
+<meta property="og:site_name" content="小工具集 DevTools">
+<meta property="og:title" content="Unix 时间戳与日期互转 — 小工具集 DevTools">
+<meta property="og:description" content="时间戳与日期双向转换，同时给出 UTC 与本地时区结果，并说明秒、毫秒单位。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://devtools.long-one.run/timestamp.html">
+<meta property="og:image" content="https://devtools.long-one.run/og/timestamp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="时间戳互转工具示意图：当前时间戳与 UTC、本地时区的日期结果">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Unix 时间戳与日期互转 — 小工具集 DevTools">
+<meta name="twitter:description" content="时间戳与日期双向转换，同时给出 UTC 与本地时区结果，并说明秒、毫秒单位。">
+<meta name="twitter:image" content="https://devtools.long-one.run/og/timestamp.png">
+<meta name="twitter:image:alt" content="时间戳互转工具示意图：当前时间戳与 UTC、本地时区的日期结果">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Unix 时间戳与日期互转",
+  "url": "https://devtools.long-one.run/timestamp.html",
+  "description": "把 Unix 时间戳转换成 UTC 与本地时区的日期，或把日期转换成秒与毫秒时间戳，并说明单位、32 位溢出与负值含义。",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "浏览器",
+  "browserRequirements": "支持 Date 与 Intl 的现代浏览器，无需网络",
+  "featureList": ["实时当前时间戳", "时间戳转日期（UTC 与本地）", "日期转时间戳", "秒与毫秒单位切换", "单位与溢出说明"],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f9;color:#1c2330;font:16px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:14px 16px 24px}
+header.site{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-bottom:1px solid #dfe3ea;background:#fff;padding:12px 16px}
+.brand{font-weight:700;color:#1c2330;text-decoration:none}
+nav.tools{display:flex;flex-wrap:wrap;gap:6px}
+nav.tools a{padding:6px 10px;border:1px solid #dfe3ea;border-radius:6px;color:#2b3a52;text-decoration:none;font-size:14px;background:#fff}
+nav.tools a:hover{border-color:#1a6bd6;color:#1a6bd6}
+nav.tools a[aria-current]{background:#eaf3ff;border-color:#1a6bd6;color:#12509f}
+a:focus-visible,button:focus-visible{outline:2px solid #1a6bd6;outline-offset:2px}
+.crumb{font-size:13px;color:#6b7686;padding:10px 0}
+.crumb a{color:#1a6bd6;text-decoration:none}
+h1{font-size:26px;margin:6px 0}
+.lede{color:#5b6675;margin:0 0 18px}
+.card{background:#fff;border:1px solid #dfe3ea;border-radius:10px;padding:16px;margin:0 0 16px}
+input[type=text]{width:100%;padding:10px;border:1px solid #cfd6e0;border-radius:8px;background:#fff;color:#1c2330;font:14px/1.6 ui-monospace,Consolas,"Courier New",monospace}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+button{font-size:14px;padding:8px 12px;border:1px solid #cfd6e0;background:#fff;color:#1c2330;border-radius:8px;cursor:pointer}
+button:hover{border-color:#1a6bd6;color:#1a6bd6}
+select{padding:6px;border:1px solid #cfd6e0;border-radius:6px;background:#fff;color:#1c2330;font-size:14px}
+label{font-size:14px;color:#33404f}
+.out{white-space:pre-wrap;word-break:break-word;background:#0f1720;color:#dce6f0;padding:12px;border-radius:8px;font:14px/1.7 ui-monospace,Consolas,"Courier New",monospace}
+.now{font-size:14px;color:#1f6b46;font-weight:600;margin:10px 0 4px}
+.msg{font-size:14px;color:#1f6b46;font-weight:600;margin:10px 0 4px}
+.msg.bad{color:#b3261e}
+.note{font-size:14px;color:#5b6675}
+footer{border-top:1px solid #dfe3ea;margin-top:24px;padding:14px 0;font-size:13px;color:#6b7686;text-align:center}
+@media (max-width:640px){h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="./index.html">小工具集 DevTools</a>
+  <nav class="tools" aria-label="工具导航">
+    <a href="./json.html">JSON</a>
+    <a href="./regex.html">正则</a>
+    <a href="./uuid.html">UUID</a>
+    <a href="./base64.html">Base64</a>
+    <a href="./timestamp.html" aria-current="page">时间戳</a>
+    <a href="./password.html">密码</a>
+  </nav>
+</header>
+<div class="wrap">
+  <nav class="crumb" aria-label="面包屑"><a href="./index.html">首页</a><span> › </span><span aria-current="page">Unix 时间戳互转</span></nav>
+  <h1>Unix 时间戳与日期互转</h1>
+  <p class="lede">时间戳是「自 1970-01-01T00:00:00Z 起经过的秒数」。页面同时给 UTC 和本地时区两套结果，免得把服务器 UTC 时间当成自己电脑的时间。</p>
+
+  <div class="card">
+    <p class="now" id="now">(正在读取当前时间)</p>
+    <pre class="out" id="nowOut">(当前时间戳与日期)</pre>
+  </div>
+
+  <div class="card">
+    <label for="tsIn">输入时间戳</label>
+    <input type="text" id="tsIn" value="1798591646">
+    <div class="row">
+      <label for="tsUnit">单位</label>
+      <select id="tsUnit"><option value="s">秒</option><option value="ms">毫秒</option></select>
+      <button id="tsBtn">转成日期</button>
+      <button id="useNow">用当前时间戳</button>
+    </div>
+    <p class="msg" id="tsMsg">待转换</p>
+    <pre class="out" id="tsOut">(转换结果)</pre>
+  </div>
+
+  <div class="card">
+    <label for="dateIn">输入日期（YYYY-MM-DD 或 YYYY-MM-DD HH:MM:SS）</label>
+    <input type="text" id="dateIn" value="2026-12-30 00:47:26">
+    <div class="row">
+      <label for="tzMode">按哪个时区解释</label>
+      <select id="tzMode"><option value="utc">UTC</option><option value="local">本机本地时区</option></select>
+      <button id="dateBtn">转成时间戳</button>
+    </div>
+    <p class="msg" id="dateMsg">待转换</p>
+    <pre class="out" id="dateOut">(转换结果)</pre>
+  </div>
+
+  <div class="card">
+    <h2 style="font-size:17px;margin:0 0 8px">常用单位与坑</h2>
+    <p class="note">1 秒 = 1000 毫秒 = 1000000 微秒；<code>Date.now()</code> 给的是毫秒，多数接口字段（JWT 的 <code>exp</code>、HTTP <code>Retry-After</code>）用的是秒。纪元起点是 <code>1970-01-01T00:00:00Z</code>，负数表示它之前。32 位有符号秒的边界：<code>2147483647</code> 对应 <code>2038-01-19T03:24:08Z</code>（著名的 2038 问题），<code>-2147483648</code> 对应 <code>1901-12-13T20:45:52Z</code>；64 位则不受限制。Unix 时间不记录闰秒，闰秒当天会出现时间重复或分钟长度异常。带时区的 ISO 8601 写法是 <code>2026-12-30T00:47:26+08:00</code>，不带后缀的 <code>2026-12-30T00:47:26</code> 含义在各语言里不一致，转换时最好显式声明时区。</p>
+  </div>
+
+  <footer>© 2026 小工具集 DevTools · 所有处理都在浏览器本地完成，数据不会上传  <a href="https://long-one.run/">站点目录</a>
+</footer>
+</div>
+<script>
+var tsIn=document.getElementById('tsIn');
+var tsOut=document.getElementById('tsOut');
+var tsMsg=document.getElementById('tsMsg');
+var dateIn=document.getElementById('dateIn');
+var dateOut=document.getElementById('dateOut');
+var dateMsg=document.getElementById('dateMsg');
+
+function pad(n){return String(n).padStart(2,'0');}
+
+function localIso(d){
+  var off=-d.getTimezoneOffset();
+  var sign=off>=0?'+':'-';
+  var abs=Math.abs(off);
+  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+
+    'T'+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())+
+    sign+pad(Math.floor(abs/60))+':'+pad(abs%60);
+}
+
+function human(d){
+  try{
+    return d.toLocaleString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit',
+      hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZoneName:'longOffset'});
+  }catch(e){
+    return d.toLocaleString('zh-CN');
+  }
+}
+
+function rel(ms){
+  var diff=ms-Date.now();
+  var abs=Math.abs(diff);
+  var days=abs/86400000;
+  var unit=days>=1?days.toFixed(2)+' 天':(abs/3600000).toFixed(2)+' 小时';
+  return (diff>=0?'比现在晚 '+unit:'比现在早 '+unit);
+}
+
+function int32Check(sec){
+  if(sec>2147483647){return '超出 32 位有符号秒上限（2038-01-19T03:24:08Z），存进 int32 会溢出。';}
+  if(sec<-2147483648){return '低于 32 位有符号秒下限（1901-12-13T20:45:52Z），存进 int32 会溢出。';}
+  return '在 32 位有符号范围内。';
+}
+
+function tick(){
+  var ms=Date.now();
+  var d=new Date(ms);
+  document.getElementById('nowOut').textContent=
+    '当前 Unix 秒：'+Math.floor(ms/1000)+'\n当前 Unix 毫秒：'+ms+
+    '\nUTC：'+d.toISOString()+'\n本地：'+localIso(d)+'\n本地可读：'+human(d);
+  document.getElementById('now').textContent='正在计时（每秒刷新）';
+}
+
+function fromTimestamp(){
+  var raw=tsIn.value.trim().replace(/,/g,'');
+  var n=Number(raw);
+  if(!Number.isFinite(n)){
+    tsMsg.textContent='输入不是数字：'+raw;
+    tsMsg.className='msg bad';
+    tsOut.textContent='(未转换)';
+    return;
+  }
+  var unit=document.getElementById('tsUnit').value;
+  var ms=unit==='ms'?n:n*1000;
+  var sec=ms/1000;
+  if(Math.abs(sec)>8640000000000000){
+    tsMsg.textContent='超出 JavaScript Date 可表示范围（±8.64e15 毫秒）';
+    tsMsg.className='msg bad';
+    tsOut.textContent='(未转换)';
+    return;
+  }
+  var d=new Date(ms);
+  tsOut.textContent=
+    '输入 '+raw+'（'+(unit==='ms'?'毫秒':'秒')+'）\n'+
+    'UTC ISO：'+d.toISOString()+'\n'+
+    'UTC 可读：'+d.toUTCString()+'\n'+
+    '本地 ISO：'+localIso(d)+'\n'+
+    '本地可读：'+human(d)+'\n'+
+    '秒 '+Math.floor(sec)+' ｜ 毫秒 '+Math.round(ms)+'\n'+
+    rel(ms)+'\n'+int32Check(sec);
+  tsMsg.textContent='已转换';
+  tsMsg.className='msg';
+}
+
+function fromDate(){
+  var m=/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}):(\d{2}))?$/.exec(dateIn.value.trim());
+  if(!m){
+    dateMsg.textContent='格式应为 YYYY-MM-DD 或 YYYY-MM-DD HH:MM:SS';
+    dateMsg.className='msg bad';
+    dateOut.textContent='(未转换)';
+    return;
+  }
+  var y=+m[1], mo=+m[2], dd=+m[3];
+  var h=m[4]?+m[4]:0, mi=m[5]?+m[5]:0, se=m[6]?+m[6]:0;
+  if(mo<1||mo>12||dd<1||dd>31||h>23||mi>59||se>59){
+    dateMsg.textContent='字段超出范围：月 1–12、日 1–31、时分秒 0–59';
+    dateMsg.className='msg bad';
+    dateOut.textContent='(未转换)';
+    return;
+  }
+  var chk=new Date(Date.UTC(y,mo-1,dd,h,mi,se));
+  if(chk.getUTCMonth()!==mo-1||chk.getUTCDate()!==dd){
+    dateMsg.textContent='这个日期不存在（例如 '+y+'-02-30）';
+    dateMsg.className='msg bad';
+    dateOut.textContent='(未转换)';
+    return;
+  }
+  var mode=document.getElementById('tzMode').value;
+  var ms=mode==='utc'?Date.UTC(y,mo-1,dd,h,mi,se):new Date(y,mo-1,dd,h,mi,se).getTime();
+  var d=new Date(ms);
+  var note=mode==='utc'
+    ?'按 UTC 解释：时间戳与 UTC 日期一一对应。'
+    :'按本机本地时区解释：若该时刻落在夏令时切换的重复或空缺区间，结果由浏览器决定。';
+  dateOut.textContent=
+    '输入 '+dateIn.value.trim()+'（按 '+(mode==='utc'?'UTC':'本地时区')+'）\n'+
+    'Unix 秒 '+Math.floor(ms/1000)+' ｜ Unix 毫秒 '+ms+'\n'+
+    'UTC ISO：'+d.toISOString()+'\n'+
+    '本地 ISO：'+localIso(d)+'\n'+
+    rel(ms)+'\n'+note;
+  dateMsg.textContent='已转换';
+  dateMsg.className='msg';
+}
+
+document.getElementById('tsBtn').addEventListener('click',fromTimestamp);
+tsIn.addEventListener('input',fromTimestamp);
+document.getElementById('tsUnit').addEventListener('change',fromTimestamp);
+document.getElementById('useNow').addEventListener('click',function(){
+  tsIn.value=String(Math.floor(Date.now()/1000));
+  document.getElementById('tsUnit').value='s';
+  fromTimestamp();
+});
+document.getElementById('dateBtn').addEventListener('click',fromDate);
+dateIn.addEventListener('input',fromDate);
+document.getElementById('tzMode').addEventListener('change',fromDate);
+
+tick();
+setInterval(tick,1000);
+fromTimestamp();
+fromDate();
+</script>
+</body>
+</html>

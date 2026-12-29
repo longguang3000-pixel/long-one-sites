@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小工具集 DevTools — 六个本地运行的开发小工具</title>
+<meta name="description" content="JSON 格式化校验、正则测试、UUID 生成、Base64 编解码、时间戳互转、随机密码生成，六个开发小工具全部在浏览器本地完成，不联网、不上传数据，打开就能用。">
+<link rel="canonical" href="https://devtools.long-one.run/">
+<meta property="og:site_name" content="小工具集 DevTools">
+<meta property="og:title" content="小工具集 DevTools — 六个本地运行的开发小工具">
+<meta property="og:description" content="JSON 格式化校验、正则测试、UUID 生成、Base64 编解码、时间戳互转、随机密码生成，全部在浏览器本地完成，不联网、不上传数据。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://devtools.long-one.run/">
+<meta property="og:image" content="https://devtools.long-one.run/og/devtools.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="小工具集 DevTools 首页示意图：六个开发小工具的卡片目录">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="小工具集 DevTools — 六个本地运行的开发小工具">
+<meta name="twitter:description" content="JSON、正则、UUID、Base64、时间戳、密码六个小工具，全部在浏览器本地运行，数据不上传。">
+<meta name="twitter:image" content="https://devtools.long-one.run/og/devtools.png">
+<meta name="twitter:image:alt" content="小工具集 DevTools 首页示意图：六个开发小工具的卡片目录">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://devtools.long-one.run/#website",
+      "name": "小工具集 DevTools",
+      "url": "https://devtools.long-one.run/",
+      "description": "六个常用开发小工具的目录页：JSON 格式化校验、正则测试、UUID 生成、Base64 编解码、时间戳互转、随机密码生成，全部在浏览器本地运行。",
+      "inLanguage": "zh-CN",
+      "hasPart": { "@id": "https://devtools.long-one.run/#tools" }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://devtools.long-one.run/#tools",
+      "name": "小工具集 DevTools 工具列表",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "WebApplication",
+            "name": "JSON 格式化 / 校验 / 压缩",
+            "url": "https://devtools.long-one.run/json.html",
+            "description": "把粘贴的 JSON 整理成缩进可读，压缩成单行，出错时给出行号、列号和出错片段。",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "浏览器"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "WebApplication",
+            "name": "正则表达式测试",
+            "url": "https://devtools.long-one.run/regex.html",
+            "description": "输入正则和测试文本，高亮每个匹配并列出位置与捕获组，附常用正则库一键填入。",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "浏览器"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "WebApplication",
+            "name": "UUID v4 生成器",
+            "url": "https://devtools.long-one.run/uuid.html",
+            "description": "用加密安全随机数批量生成 UUID v4，可复制，并能解析出版本与变体。",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "浏览器"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "WebApplication",
+            "name": "Base64 编码 / 解码",
+            "url": "https://devtools.long-one.run/base64.html",
+            "description": "文本与 Base64 双向转换，中文按 UTF-8 正确处理，支持标准与 URL-safe 两种变体。",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "浏览器"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "WebApplication",
+            "name": "Unix 时间戳与日期互转",
+            "url": "https://devtools.long-one.run/timestamp.html",
+            "description": "时间戳与日期双向转换，同时给出 UTC 与本地时区结果，并说明秒、毫秒单位。",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "浏览器"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "WebApplication",
+            "name": "随机密码生成器",
+            "url": "https://devtools.long-one.run/password.html",
+            "description": "按长度与字符集规则批量生成随机密码，并给出熵值估算，让你知道它有多难猜。",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "浏览器"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f9;color:#1c2330;font:16px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:14px 16px 24px}
+header.site{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-bottom:1px solid #dfe3ea;background:#fff;padding:12px 16px}
+.brand{font-weight:700;color:#1c2330;text-decoration:none}
+nav.tools{display:flex;flex-wrap:wrap;gap:6px}
+nav.tools a{padding:6px 10px;border:1px solid #dfe3ea;border-radius:6px;color:#2b3a52;text-decoration:none;font-size:14px;background:#fff}
+nav.tools a:hover{border-color:#1a6bd6;color:#1a6bd6}
+nav.tools a[aria-current]{background:#eaf3ff;border-color:#1a6bd6;color:#12509f}
+a:focus-visible,button:focus-visible{outline:2px solid #1a6bd6;outline-offset:2px}
+.crumb{font-size:13px;color:#6b7686;padding:10px 0}
+.crumb a{color:#1a6bd6;text-decoration:none}
+h1{font-size:26px;margin:6px 0}
+.lede{color:#5b6675;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #dfe3ea;border-radius:10px;padding:16px}
+.card h2{font-size:17px;margin:0 0 6px}
+.card h2 a{color:#12509f;text-decoration:none}
+.card h2 a:hover{text-decoration:underline}
+.card p{margin:0;font-size:14px;color:#4c5867}
+.note{font-size:14px;color:#5b6675}
+footer{border-top:1px solid #dfe3ea;margin-top:24px;padding:14px 0;font-size:13px;color:#6b7686;text-align:center}
+@media (max-width:640px){h1{font-size:22px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="./index.html">小工具集 DevTools</a>
+  <nav class="tools" aria-label="工具导航">
+    <a href="./json.html">JSON</a>
+    <a href="./regex.html">正则</a>
+    <a href="./uuid.html">UUID</a>
+    <a href="./base64.html">Base64</a>
+    <a href="./timestamp.html">时间戳</a>
+    <a href="./password.html">密码</a>
+  </nav>
+</header>
+<div class="wrap">
+  <nav class="crumb" aria-label="面包屑"><span aria-current="page">首页</span></nav>
+  <h1>小工具集 DevTools</h1>
+  <p class="lede">六个常用的开发小工具，代码都在页面里，不需要联网、不需要安装任何东西，粘贴即处理。</p>
+  <div class="grid">
+    <div class="card">
+      <h2><a href="./json.html">JSON 格式化 / 校验 / 压缩</a></h2>
+      <p>把粘贴进来的 JSON 整理成可读缩进或压成一行，语法错误直接告诉你第几行第几列、错在哪段文字，不用再靠肉眼找括号。</p>
+    </div>
+    <div class="card">
+      <h2><a href="./regex.html">正则表达式测试</a></h2>
+      <p>写一个正则，看它到底匹配了什么：每个匹配的位置、行号、捕获组都列出来，邮箱、手机号、身份证等常用正则可一键填入。</p>
+    </div>
+    <div class="card">
+      <h2><a href="./uuid.html">UUID v4 生成器</a></h2>
+      <p>用浏览器加密安全随机数批量生成 UUID v4，可整批复制，也能解析出版本号、变体和各字段，用来核对格式是否合规。</p>
+    </div>
+    <div class="card">
+      <h2><a href="./base64.html">Base64 编码 / 解码</a></h2>
+      <p>文本与 Base64 双向转换，中文按 UTF-8 逐字节处理，不会乱码；标准变体和 URL-safe 变体都支持，可来回验证。</p>
+    </div>
+    <div class="card">
+      <h2><a href="./timestamp.html">Unix 时间戳与日期互转</a></h2>
+      <p>时间戳转日期同时给出 UTC 和本地时区，日期转时间戳给出秒和毫秒，顺带说明单位、32 位溢出、负值含义。</p>
+    </div>
+    <div class="card">
+      <h2><a href="./password.html">随机密码生成器</a></h2>
+      <p>按长度和字符集规则批量生成随机密码，可排除易混淆字符，并给出熵（bits）与暴力破解耗时估算，让你知道它有多难猜。</p>
+    </div>
+  </div>
+  <p class="note">这些页面都是纯静态 HTML + 原生 JavaScript，没有第三方脚本、外部字体或 CDN；断网也能正常使用。</p>
+  <footer>© 2026 小工具集 DevTools · 所有处理都在浏览器本地完成，数据不会上传  <a href="https://long-one.run/">站点目录</a>
+</footer>
+</div>
+</body>
+</html>

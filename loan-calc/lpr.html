@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LPR 与公积金贷款利率对照（含历史） | 房贷计算器 LoanCalc</title>
+<meta name="description" content="最新 1 年期与 5 年期以上 LPR、历史每期报价、公积金贷款利率（5 年以上与 5 年以下），以及商贷加点减点的解释，核对日期 2026-12-30。">
+<link rel="canonical" href="https://fangdai.long-one.run/lpr.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="房贷计算器 LoanCalc">
+<meta property="og:title" content="LPR 与公积金贷款利率对照（含历史）">
+<meta property="og:description" content="最新 1 年期与 5 年期以上 LPR、历史每期报价、公积金贷款利率与商贷加减点解释，核对日期 2026-12-30。">
+<meta property="og:url" content="https://fangdai.long-one.run/lpr.html">
+<meta property="og:image" content="https://fangdai.long-one.run/og-lpr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LPR 与公积金贷款利率对照表示意">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LPR 与公积金贷款利率对照（含历史）">
+<meta name="twitter:description" content="最新 1 年期与 5 年期以上 LPR、历史每期报价、公积金贷款利率与商贷加减点解释，核对日期 2026-12-30。">
+<meta name="twitter:image" content="https://fangdai.long-one.run/og-lpr.png">
+<meta name="twitter:image:alt" content="LPR 与公积金贷款利率对照表示意">
+<style>
+:root{--ink:#1f2933;--muted:#5c6b7a;--line:#dfe3e8;--accent:#17614a;--bg:#f7f8f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;font-size:16px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line);background:#fff;padding:14px 0}
+.brand{font-weight:700;font-size:18px;margin:0}
+.brand span{color:var(--muted);font-weight:400;font-size:14px;margin-left:6px}
+nav ol{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:10px 0 0;padding:0}
+nav a{color:var(--accent);text-decoration:none;font-size:14px}
+nav a:hover{text-decoration:underline}
+main{padding:24px 0 8px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:14px}
+.crumb a{color:var(--muted)}
+h1{font-size:26px;margin:0 0 10px}
+h2{font-size:19px;margin:26px 0 10px}
+p.lead{margin:0 0 20px;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:20px}
+.now{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fbfcfd}
+.kpi b{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.kpi em{font-style:normal;font-size:22px;font-weight:700}
+.stamp{font-size:13px;color:var(--muted);margin:12px 0 0}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px}
+th{background:#eef1f4;font-weight:600}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.rules{font-size:14px}
+.rules ul{margin:8px 0;padding-left:20px}
+.calcrow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+input[type=number],select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--ink)}
+.btn{display:inline-block;margin-top:14px;padding:10px 18px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:6px;font-size:15px;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:26px;padding:16px 0;font-size:13px;color:var(--muted)}
+footer nav{margin-top:8px}
+footer nav a{color:var(--accent);margin-right:12px;font-size:13px;text-decoration:none}
+@media (max-width:640px){.now,.calcrow{grid-template-columns:1fr}h1{font-size:22px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="brand">房贷计算器 LoanCalc<span>月供、利息与还款计划</span></p>
+    <nav aria-label="站点导航">
+      <ol>
+        <li><a href="./index.html">月供计算</a></li>
+        <li><a href="./prepay.html">提前还款</a></li>
+        <li><a href="./lpr.html">利率对照</a></li>
+        <li><a href="./combo.html">组合贷</a></li>
+        <li><a href="./schedule.html">还款计划表</a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumb"><a href="./index.html">首页</a> / 利率对照</div>
+  <h1>贷款利率对照</h1>
+  <p class="lead">商贷按 LPR 加减点定价，公积金贷款有自己的利率表。下面是最新报价、历史走势与两者的关系，数值按官方公布整理。</p>
+
+  <div class="card">
+    <h2 style="margin-top:0">当前利率</h2>
+    <div class="now">
+      <div class="kpi"><b>1 年期 LPR</b><em>3.00%</em></div>
+      <div class="kpi"><b>5 年期以上 LPR</b><em>3.50%</em></div>
+      <div class="kpi"><b>公积金首套 5 年以上</b><em>2.60%</em></div>
+    </div>
+    <p class="stamp">核对日期 2026-12-30。LPR 最新一期公布日为 2026-12-21（中国人民银行授权全国银行间同业拆借中心公布），下一次发布前有效。</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">最近 12 期 LPR 报价</h2>
+    <table>
+      <thead><tr><th>公布日期</th><th>1 年期</th><th>5 年期以上</th><th>较上期变动</th></tr></thead>
+      <tbody>
+        <tr><td>2026-12-21</td><td class="num">3.00%</td><td class="num">3.50%</td><td class="num">不变</td></tr>
+        <tr><td>2026-11-20</td><td class="num">3.00%</td><td class="num">3.50%</td><td class="num">不变</td></tr>
+        <tr><td>2026-10-20</td><td class="num">3.00%</td><td class="num">3.50%</td><td class="num">不变</td></tr>
+        <tr><td>2026-09-20</td><td class="num">3.00%</td><td class="num">3.50%</td><td class="num">不变</td></tr>
+        <tr><td>2026-08-20</td><td class="num">3.00%</td><td class="num">3.50%</td><td class="num">不变</td></tr>
+        <tr><td>2026-07-20</td><td class="num">3.00%</td><td class="num">3.50%</td><td class="num">不变</td></tr>
+        <tr><td>2026-06-22</td><td class="num">3.00%</td><td class="num">3.50%</td><td class="num">不变</td></tr>
+        <tr><td>2026-05-20</td><td class="num">3.00%</td><td class="num">3.50%</td><td class="num">不变</td></tr>
+        <tr><td>2026-04-20</td><td class="num">3.00%</td><td class="num">3.50%</td><td class="num">不变</td></tr>
+        <tr><td>2026-03-20</td><td class="num">3.00%</td><td class="num">3.50%</td><td class="num">不变</td></tr>
+        <tr><td>2026-02-24</td><td class="num">3.00%</td><td class="num">3.50%</td><td class="num">不变</td></tr>
+        <tr><td>2026-01-20</td><td class="num">3.00%</td><td class="num">3.50%</td><td class="num">不变</td></tr>
+      </tbody>
+    </table>
+    <p class="note">报价行每月 20 日（遇节假日顺延）报价，去掉最高和最低后取算术平均，LPR 含 1 年期与 5 年期以上两个品种。</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">历史上的下调节点</h2>
+    <table>
+      <thead><tr><th>公布日期</th><th>1 年期</th><th>5 年期以上</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>2025-05-20</td><td class="num">3.00%</td><td class="num">3.50%</td><td>双双下调 0.10 个百分点</td></tr>
+        <tr><td>2025-04-21</td><td class="num">3.10%</td><td class="num">3.60%</td><td>下调前最后一期</td></tr>
+        <tr><td>2024-10-21</td><td class="num">3.10%</td><td class="num">3.60%</td><td>双双下调 0.25 个百分点</td></tr>
+        <tr><td>2024-07-22</td><td class="num">3.35%</td><td class="num">3.85%</td><td>双双下调 0.10 个百分点</td></tr>
+        <tr><td>2024-02-20</td><td class="num">3.45%</td><td class="num">3.95%</td><td>5 年期以上下调 0.25 个百分点</td></tr>
+        <tr><td>2023-08-21</td><td class="num">3.45%</td><td class="num">4.20%</td><td>1 年期下调 0.10 个百分点</td></tr>
+        <tr><td>2023-06-20</td><td class="num">3.55%</td><td class="num">4.20%</td><td>双双下调 0.10 个百分点</td></tr>
+        <tr><td>2022-08-22</td><td class="num">3.65%</td><td class="num">4.30%</td><td>双双下调 0.05 个百分点</td></tr>
+        <tr><td>2022-05-20</td><td class="num">3.70%</td><td class="num">4.45%</td><td>5 年期以上下调 0.15 个百分点</td></tr>
+        <tr><td>2019-08-20</td><td class="num">4.25%</td><td class="num">4.85%</td><td>LPR 改革后首次报价</td></tr>
+      </tbody>
+    </table>
+    <p class="note">房贷执行利率挂钩 5 年期以上品种，因此下调节点直接决定存量房贷在下一次重定价时的变化。</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">公积金贷款利率</h2>
+    <table>
+      <thead><tr><th>类别</th><th>5 年以下（含 5 年）</th><th>5 年以上</th></tr></thead>
+      <tbody>
+        <tr><td>首套住房</td><td class="num">2.10%</td><td class="num">2.60%</td></tr>
+        <tr><td>第二套住房</td><td class="num">2.60%</td><td class="num">3.10%</td></tr>
+      </tbody>
+    </table>
+    <p class="note">现行利率自 2025-05-08 起执行：2025-05-07 中国人民银行宣布个人住房公积金贷款利率下调 0.25 个百分点，五年期以上首套由 2.85% 降至 2.6%，其他期限同步调整。第二套住房在首套基础上上浮 0.5 个百分点，各地执行口径以当地住房公积金管理中心公布为准。历史参考：2024-05-18 首套为 2.35%（5 年以下）与 2.85%（5 年以上）；2022-10-01 首套为 2.6% 与 3.1%。</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">商贷的加点与减点</h2>
+    <div class="rules">
+      <ul>
+        <li>执行利率 = 5 年期以上 LPR + 加点（或 − 减点）。加点写在合同里，不随 LPR 变动，所以同一天两个人利率可能不同。</li>
+        <li>常见区间：首套多为减点或小幅加点（例如 −0.20% 到 +0.20%），二套多为加点 0.20% 到 0.60%，具体由各行定价。</li>
+        <li>重定价周期：多数合同为 1 年，到期按最近一期 LPR 重新算月供；也有按月或按季重定价的合同。</li>
+        <li>存量房贷利率调整：当执行利率明显高于新发放利率水平时，银行会按政策批量下调加点，把加点压到当地下限。</li>
+        <li>固定利率合同不挂钩 LPR，利率全程不变，也就没有重定价。</li>
+        <li>公积金与商贷拼成的组合贷，两段利率各自独立：公积金段用上面的表，商贷段用 LPR 加减点。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">把利率换成月供</h2>
+    <div class="calcrow">
+      <div>
+        <label for="principal">贷款金额（元）</label>
+        <input type="number" id="principal" value="1000000" min="1" step="1000">
+      </div>
+      <div>
+        <label for="basis">利率基准</label>
+        <select id="basis">
+          <option value="3.5">5 年期以上 LPR（3.50%）</option>
+          <option value="3">1 年期 LPR（3.00%）</option>
+          <option value="2.6">公积金首套 5 年以上（2.60%）</option>
+          <option value="3.1">公积金二套 5 年以上（3.10%）</option>
+        </select>
+      </div>
+      <div>
+        <label for="spread">加点 / 减点（百分点）</label>
+        <input type="number" id="spread" value="0" min="-3" max="3" step="0.05">
+      </div>
+      <div>
+        <label for="years">期限（年）</label>
+        <select id="years">
+          <option value="20">20 年</option>
+          <option value="25">25 年</option>
+          <option value="30" selected>30 年</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" id="calc" type="button">算月供</button>
+    <table id="rateTable" style="margin-top:14px">
+      <thead><tr><th>执行年利率</th><th>等额本息月供</th><th>总利息</th><th>等额本金首期</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">接着看</h2>
+    <ul>
+      <li><a href="./index.html">月供计算：等额本息与等额本金</a></li>
+      <li><a href="./combo.html">组合贷：公积金段与商贷段</a></li>
+      <li><a href="./prepay.html">提前还款两种方式对比</a></li>
+      <li><a href="./schedule.html">逐年还款计划表</a></li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>计算结果仅供参考，实际以银行合同为准；本站不收集个人信息。</p>
+    <nav aria-label="页脚导航">
+      <a href="./index.html">月供计算</a><a href="./prepay.html">提前还款</a><a href="./lpr.html">利率对照</a><a href="./combo.html">组合贷</a><a href="./schedule.html">还款计划表</a>
+    </nav>
+  </div>
+  <a href="https://long-one.run/">站点目录</a>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "LPR 与公积金贷款利率对照",
+  "description": "整理最新 1 年期与 5 年期以上 LPR 报价、历史下调节点、公积金贷款利率（5 年以下与 5 年以上），并解释商贷执行利率的加点减点与重定价周期。核对日期 2026-12-30。",
+  "url": "https://fangdai.long-one.run/lpr.html",
+  "image": "https://fangdai.long-one.run/og-lpr.png",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": { "@type": "Organization", "name": "房贷计算器 LoanCalc" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "房贷计算器 LoanCalc",
+    "url": "https://fangdai.long-one.run/"
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://fangdai.long-one.run/lpr.html" },
+  "inLanguage": "zh-CN"
+}
+</script>
+
+<script>
+const MONTHS_PER_YEAR = 12;
+const RATE_TABLE = {
+  lpr5: 3.5,
+  lpr1: 3.0,
+  fundFirstOver5: 2.6,
+  fundSecondOver5: 3.1
+};
+
+function monthlyRate(annualPercent) {
+  return annualPercent / 100 / MONTHS_PER_YEAR;
+}
+
+function annuityPayment(principal, i, n) {
+  if (n <= 0) return 0;
+  if (i === 0) return principal / n;
+  const pow = Math.pow(1 + i, n);
+  return principal * i * pow / (pow - 1);
+}
+
+function annuityTotalInterest(principal, i, n) {
+  return annuityPayment(principal, i, n) * n - principal;
+}
+
+function linearFirstPayment(principal, i, n) {
+  return principal / n + principal * i;
+}
+
+function formatMoney(value) {
+  return value.toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function render() {
+  const principal = Number(document.getElementById("principal").value);
+  const years = Number(document.getElementById("years").value);
+  const spread = Number(document.getElementById("spread").value);
+  const annual = Number(document.getElementById("basis").value) + spread;
+  const i = monthlyRate(annual);
+  const n = years * MONTHS_PER_YEAR;
+
+  const tbody = document.querySelector("#rateTable tbody");
+  tbody.innerHTML = "";
+  const tr = document.createElement("tr");
+  tr.innerHTML = "<td>" + annual.toFixed(2) + "%</td>"
+    + "<td class=\"num\">" + formatMoney(annuityPayment(principal, i, n)) + "</td>"
+    + "<td class=\"num\">" + formatMoney(annuityTotalInterest(principal, i, n)) + "</td>"
+    + "<td class=\"num\">" + formatMoney(linearFirstPayment(principal, i, n)) + "</td>";
+  tbody.appendChild(tr);
+}
+
+document.getElementById("calc").addEventListener("click", render);
+document.getElementById("basis").addEventListener("change", render);
+document.getElementById("years").addEventListener("change", render);
+render();
+</script>
+</body>
+</html>

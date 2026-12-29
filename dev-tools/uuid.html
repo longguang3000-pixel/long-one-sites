@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UUID v4 生成器 — 小工具集 DevTools</title>
+<meta name="description" content="用加密安全随机数批量生成 UUID v4，可整批复制，也能解析出版本号、变体和各字段；附格式说明与碰撞概率，本地运行不联网。">
+<link rel="canonical" href="https://devtools.long-one.run/uuid.html">
+<meta property="og:site_name" content="小工具集 DevTools">
+<meta property="og:title" content="UUID v4 生成器 — 小工具集 DevTools">
+<meta property="og:description" content="批量生成 UUID v4，可复制，并解析出版本号、变体与字段含义。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://devtools.long-one.run/uuid.html">
+<meta property="og:image" content="https://devtools.long-one.run/og/uuid.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="UUID 生成器示意图：批量生成的 UUID 列表与版本、变体解析结果">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UUID v4 生成器 — 小工具集 DevTools">
+<meta name="twitter:description" content="批量生成 UUID v4，可复制，并解析出版本号、变体与字段含义。">
+<meta name="twitter:image" content="https://devtools.long-one.run/og/uuid.png">
+<meta name="twitter:image:alt" content="UUID 生成器示意图：批量生成的 UUID 列表与版本、变体解析结果">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "UUID v4 生成器",
+  "url": "https://devtools.long-one.run/uuid.html",
+  "description": "使用浏览器加密安全随机数批量生成 UUID v4，支持整批复制，并能解析出 UUID 的版本号、变体与各个字段。",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "浏览器",
+  "browserRequirements": "支持 crypto.getRandomValues 的现代浏览器，无需网络",
+  "featureList": ["批量生成 UUID v4", "整批复制", "版本与变体解析", "字段拆分", "格式说明"],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f9;color:#1c2330;font:16px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:14px 16px 24px}
+header.site{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-bottom:1px solid #dfe3ea;background:#fff;padding:12px 16px}
+.brand{font-weight:700;color:#1c2330;text-decoration:none}
+nav.tools{display:flex;flex-wrap:wrap;gap:6px}
+nav.tools a{padding:6px 10px;border:1px solid #dfe3ea;border-radius:6px;color:#2b3a52;text-decoration:none;font-size:14px;background:#fff}
+nav.tools a:hover{border-color:#1a6bd6;color:#1a6bd6}
+nav.tools a[aria-current]{background:#eaf3ff;border-color:#1a6bd6;color:#12509f}
+a:focus-visible,button:focus-visible{outline:2px solid #1a6bd6;outline-offset:2px}
+.crumb{font-size:13px;color:#6b7686;padding:10px 0}
+.crumb a{color:#1a6bd6;text-decoration:none}
+h1{font-size:26px;margin:6px 0}
+.lede{color:#5b6675;margin:0 0 18px}
+.card{background:#fff;border:1px solid #dfe3ea;border-radius:10px;padding:16px;margin:0 0 16px}
+input[type=text]{width:100%;padding:10px;border:1px solid #cfd6e0;border-radius:8px;background:#fff;color:#1c2330;font:14px/1.6 ui-monospace,Consolas,"Courier New",monospace}
+input[type=number]{width:90px;padding:6px;border:1px solid #cfd6e0;border-radius:6px;background:#fff;color:#1c2330;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+button{font-size:14px;padding:8px 12px;border:1px solid #cfd6e0;background:#fff;color:#1c2330;border-radius:8px;cursor:pointer}
+button:hover{border-color:#1a6bd6;color:#1a6bd6}
+label{font-size:14px;color:#33404f}
+.out{background:#0f1720;color:#dce6f0;padding:12px;border-radius:8px;font:14px/1.7 ui-monospace,Consolas,"Courier New",monospace;white-space:pre-wrap;word-break:break-all}
+.u{cursor:pointer;color:#cfe6ff}
+.u:hover{background:#23445f}
+.parsed{font:13px/1.8 ui-monospace,Consolas,"Courier New",monospace;color:#33404f;white-space:pre-wrap;word-break:break-all}
+.msg{font-size:14px;color:#1f6b46;font-weight:600;margin:10px 0 4px}
+.msg.bad{color:#b3261e}
+.note{font-size:14px;color:#5b6675}
+footer{border-top:1px solid #dfe3ea;margin-top:24px;padding:14px 0;font-size:13px;color:#6b7686;text-align:center}
+@media (max-width:640px){h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="./index.html">小工具集 DevTools</a>
+  <nav class="tools" aria-label="工具导航">
+    <a href="./json.html">JSON</a>
+    <a href="./regex.html">正则</a>
+    <a href="./uuid.html" aria-current="page">UUID</a>
+    <a href="./base64.html">Base64</a>
+    <a href="./timestamp.html">时间戳</a>
+    <a href="./password.html">密码</a>
+  </nav>
+</header>
+<div class="wrap">
+  <nav class="crumb" aria-label="面包屑"><a href="./index.html">首页</a><span> › </span><span aria-current="page">UUID 生成器</span></nav>
+  <h1>UUID v4 生成器</h1>
+  <p class="lede">随机 UUID 由浏览器加密安全随机数产生，不是 <code>Math.random()</code>。批量生成后可以整批复制；点任意一条能解析出版本号、变体和字段拆分。</p>
+
+  <div class="card">
+    <div class="row">
+      <label for="count">生成数量</label>
+      <input type="number" id="count" value="5" min="1" max="2000">
+      <button id="gen">生成</button>
+      <button id="copyAll">复制全部</button>
+    </div>
+    <p class="msg" id="msg">尚未生成</p>
+    <div class="out" id="out">(生成的 UUID 会列在这里，点击任意一条可解析)</div>
+  </div>
+
+  <div class="card">
+    <label for="probe">解析任意 UUID</label>
+    <input type="text" id="probe" value="550e8400-e29b-41d4-a716-446655440000">
+    <div class="row"><button id="parse">解析</button></div>
+    <p class="parsed" id="parsed"></p>
+  </div>
+
+  <div class="card">
+    <h2 style="font-size:17px;margin:0 0 8px">UUID 格式说明</h2>
+    <p class="note">标准写法是 <code>8-4-4-4-12</code> 共 32 个十六进制字符。<strong>版本号</strong>取第 13 个十六进制字符（第三段首位）：1 是时间+MAC、2 是 DCE 安全随机、3 是 MD5、4 是随机、5 是 SHA-1。<strong>变体</strong>看第 17 个字符对应字节的高两位：<code>10xx</code> 是 RFC 4122（最常见），<code>11xx</code> 是 Microsoft/早期遗留格式，<code>00xx</code> 与 <code>01xx</code> 是保留的 NCS 格式。v4 只有 6 位固定（版本 4 与变体 10xx），其余 122 位是随机，所以理论空间是 2<sup>122</sup>，在实际规模下碰撞概率极低。Windows 里叫 GUID，内容与 UUID 相同。</p>
+  </div>
+
+  <footer>© 2026 小工具集 DevTools · 所有处理都在浏览器本地完成，数据不会上传  <a href="https://long-one.run/">站点目录</a>
+</footer>
+</div>
+<script>
+var out=document.getElementById('out');
+var msg=document.getElementById('msg');
+var probe=document.getElementById('probe');
+var parsed=document.getElementById('parsed');
+
+function hex2(b){return b.toString(16).padStart(2,'0');}
+
+function uuidv4(){
+  var b=crypto.getRandomValues(new Uint8Array(16));
+  b[6]=(b[6]&0x0f)|0x40;
+  b[8]=(b[8]&0x3f)|0x80;
+  var h='';
+  for(var i=0;i<16;i++){h+=hex2(b[i]);}
+  return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20,32);
+}
+
+function variantName(byte8){
+  var top=byte8>>6;
+  if(top===2){return 'RFC 4122 / DCE 1.1（高位 10xx）';}
+  if(top===1){return '保留：NCS 旧格式（高位 01xx）';}
+  if(top===0){return '保留：NCS 旧格式（高位 00xx）';}
+  return '将来定义 / Microsoft 遗留（高位 11xx）';
+}
+
+function versionName(v){
+  var names={1:'时间 + MAC（v1）',2:'DCE 安全随机（v2）',3:'MD5 命名空间（v3）',4:'随机（v4）',5:'SHA-1 命名空间（v5）',6:'Unix 时间（v6）',7:'Unix 毫秒 + 随机（v7）',8:'可排序（v8）',9:'版本 9'};
+  return names[v]||('未定义版本 '+v);
+}
+
+function parseUuid(s){
+  var clean=s.trim().replace(/[{}]/g,'').replace(/-/g,'');
+  if(!/^[0-9a-fA-F]{32}$/.test(clean)){
+    return {ok:false,reason:'不是 32 位十六进制字符（当前长度 '+clean.length+'）'};
+  }
+  var hex=clean.toLowerCase();
+  var byte8=parseInt(hex.slice(16,18),16);
+  var version=parseInt(hex.slice(12,14),16);
+  var nibble=parseInt(hex.slice(12,13),16);
+  var lines=[
+    '规范化：'+hex.slice(0,8)+'-'+hex.slice(8,12)+'-'+hex.slice(12,16)+'-'+hex.slice(16,20)+'-'+hex.slice(20,32),
+    '版本号：'+version+' → '+versionName(version),
+    '变体：'+variantName(byte8),
+    'time_low：'+hex.slice(0,8),
+    'time_mid：'+hex.slice(8,12),
+    'time_hi_and_version：'+hex.slice(12,16)+'（该段首字符 '+hex.slice(12,13)+' 即版本 nibble '+nibble+'）',
+    'clock_seq：'+hex.slice(16,18)+'（高 2 位是变体 bits）',
+    'node：'+hex.slice(18,32)
+  ];
+  if(version===4){
+    lines.push('v4 说明：除版本 4 与变体 10xx 这 6 位外，其余 122 位均为随机。');
+  }else if(version===1){
+    var ticks=parseInt(hex.slice(0,8)+hex.slice(8,12)+hex.slice(12,16),16);
+    lines.push('v1 说明：时间字段（100 纳秒为单位，自 1582-10-15）为 '+ticks+'。');
+  }else{
+    lines.push('这条不是 v4；上面的版本名与变体按同一规则解析。');
+  }
+  return {ok:true,text:lines.join('\n')};
+}
+
+function copyText(text){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){msg.textContent='已复制 '+text.split('\n').length+' 行到剪贴板';});
+  }else{
+    var sel=document.createElement('textarea');
+    sel.value=text;document.body.appendChild(sel);sel.select();
+    document.execCommand('copy');document.body.removeChild(sel);
+    msg.textContent='已复制到剪贴板';
+  }
+}
+
+var current=[];
+document.getElementById('gen').addEventListener('click',function(){
+  var n=Number(document.getElementById('count').value);
+  if(!Number.isFinite(n)||n<1){msg.textContent='数量必须是 1 以上的数字';msg.className='msg bad';return;}
+  n=Math.min(Math.floor(n),2000);
+  current=[];
+  var rows=[];
+  for(var i=0;i<n;i++){
+    var u=uuidv4();
+    current.push(u);
+    rows.push('<span class="u" data-u="'+u+'">'+u+'</span>');
+  }
+  out.innerHTML=rows.join('\n');
+  msg.textContent='已生成 '+n+' 个 UUID v4';
+  msg.className='msg';
+});
+
+out.addEventListener('click',function(e){
+  var t=e.target;
+  if(t&&t.classList&&t.classList.contains('u')){
+    probe.value=t.getAttribute('data-u');
+    doParse();
+  }
+});
+
+function doParse(){
+  var r=parseUuid(probe.value);
+  if(!r.ok){
+    parsed.textContent='解析失败：'+r.reason;
+    msg.textContent='解析失败';
+    msg.className='msg bad';
+    return;
+  }
+  parsed.textContent=r.text;
+  msg.textContent='解析成功';
+  msg.className='msg';
+}
+
+document.getElementById('parse').addEventListener('click',doParse);
+probe.addEventListener('input',doParse);
+document.getElementById('copyAll').addEventListener('click',function(){
+  if(!current.length){msg.textContent='还没有生成任何 UUID';msg.className='msg bad';return;}
+  copyText(current.join('\n'));
+});
+
+out.innerHTML='<span class="u" data-u="550e8400-e29b-41d4-a716-446655440000">550e8400-e29b-41d4-a716-446655440000</span>';
+current=['550e8400-e29b-41d4-a716-446655440000'];
+msg.textContent='已放一条示例，点它可直接解析；点「生成」产生新的随机 UUID';
+msg.className='msg';
+doParse();
+</script>
+</body>
+</html>

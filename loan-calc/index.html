@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>房贷月供计算器 - 等额本息与等额本金 | 房贷计算器 LoanCalc</title>
+<meta name="description" content="输入贷款金额、年利率、期限和还款方式，算出首期月供、逐月变化、总利息与总还款额。公式公开可核对，等额本金另给前 12 期明细。">
+<link rel="canonical" href="https://fangdai.long-one.run/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="房贷计算器 LoanCalc">
+<meta property="og:title" content="房贷月供计算器 - 等额本息与等额本金">
+<meta property="og:description" content="输入贷款金额、年利率、期限和还款方式，算出首期月供、逐月变化、总利息与总还款额，公式公开可核对。">
+<meta property="og:url" content="https://fangdai.long-one.run/">
+<meta property="og:image" content="https://fangdai.long-one.run/og-index.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="房贷月供计算器界面示意，显示月供与总利息结果">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="房贷月供计算器 - 等额本息与等额本金">
+<meta name="twitter:description" content="输入贷款金额、年利率、期限和还款方式，算出首期月供、逐月变化、总利息与总还款额，公式公开可核对。">
+<meta name="twitter:image" content="https://fangdai.long-one.run/og-index.png">
+<meta name="twitter:image:alt" content="房贷月供计算器界面示意，显示月供与总利息结果">
+<style>
+:root{--ink:#1f2933;--muted:#5c6b7a;--line:#dfe3e8;--accent:#17614a;--bg:#f7f8f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;font-size:16px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line);background:#fff;padding:14px 0}
+.brand{font-weight:700;font-size:18px;margin:0}
+.brand span{color:var(--muted);font-weight:400;font-size:14px;margin-left:6px}
+nav ol{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:10px 0 0;padding:0}
+nav a{color:var(--accent);text-decoration:none;font-size:14px}
+nav a:hover{text-decoration:underline}
+main{padding:24px 0 8px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:14px}
+.crumb a{color:var(--muted)}
+h1{font-size:26px;margin:0 0 10px}
+h2{font-size:19px;margin:26px 0 10px}
+p.lead{margin:0 0 20px;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+input[type=text],input[type=number],select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--ink)}
+.radio{display:flex;gap:14px;margin-top:6px;font-size:15px}
+.radio label{margin:0;color:var(--ink)}
+.btn{display:inline-block;margin-top:14px;padding:10px 18px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:6px;font-size:15px;cursor:pointer}
+.result{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:6px}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fbfcfd}
+.kpi b{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.kpi em{font-style:normal;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px}
+th{background:#eef1f4;font-weight:600}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.formula{font-size:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px}
+.formula code{font-size:13px}
+footer{border-top:1px solid var(--line);margin-top:26px;padding:16px 0;font-size:13px;color:var(--muted)}
+footer nav{margin-top:8px}
+footer nav a{color:var(--accent);margin-right:12px;font-size:13px;text-decoration:none}
+@media (max-width:640px){.grid,.result{grid-template-columns:1fr}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="brand">房贷计算器 LoanCalc<span>月供、利息与还款计划</span></p>
+    <nav aria-label="站点导航">
+      <ol>
+        <li><a href="./index.html">月供计算</a></li>
+        <li><a href="./prepay.html">提前还款</a></li>
+        <li><a href="./lpr.html">利率对照</a></li>
+        <li><a href="./combo.html">组合贷</a></li>
+        <li><a href="./schedule.html">还款计划表</a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumb"><a href="./index.html">首页</a></div>
+  <h1>房贷月供计算器</h1>
+  <p class="lead">填贷款金额、年利率、期限，选还款方式，即得首期月供、逐月变化、总利息和总还款额。两种还款方式的公式都写在页面下方，可与本地表格对照。</p>
+
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label for="principal">贷款金额（元）</label>
+        <input type="number" id="principal" value="1000000" min="1" step="1000">
+      </div>
+      <div>
+        <label for="rate">年利率（%）</label>
+        <input type="number" id="rate" value="3.5" min="0.01" max="20" step="0.05">
+      </div>
+      <div>
+        <label for="years">期限（年）</label>
+        <select id="years">
+          <option value="10">10 年（120 期）</option>
+          <option value="15">15 年（180 期）</option>
+          <option value="20">20 年（240 期）</option>
+          <option value="25">25 年（300 期）</option>
+          <option value="30" selected>30 年（360 期）</option>
+        </select>
+      </div>
+      <div>
+        <label>还款方式</label>
+        <div class="radio">
+          <label><input type="radio" name="method" value="annuity" checked> 等额本息</label>
+          <label><input type="radio" name="method" value="linear"> 等额本金</label>
+        </div>
+      </div>
+    </div>
+    <button class="btn" id="calc" type="button">计算</button>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">计算结果</h2>
+    <div class="result" id="kpi">
+      <div class="kpi"><b>首期月供</b><em id="firstPay">—</em></div>
+      <div class="kpi"><b>末期月供</b><em id="lastPay">—</em></div>
+      <div class="kpi"><b>总利息</b><em id="totalInterest">—</em></div>
+      <div class="kpi"><b>总还款额</b><em id="totalPaid">—</em></div>
+    </div>
+    <p class="note" id="methodNote">等额本息每月还款额固定；等额本金每期本金相同，利息随剩余本金递减，月供逐月下降。</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">前 12 期月供明细</h2>
+    <table id="firstTable">
+      <thead>
+        <tr><th>期数</th><th>本金</th><th>利息</th><th>月供</th><th>剩余本金</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p class="note">等额本息前 12 期本金占比逐步上升、利息逐步下降；等额本金每期本金固定，月供按月递减。</p>
+  </div>
+
+  <div class="formula">
+    <h2 style="margin-top:0">公式</h2>
+    <p>月利率 <code>i = 年利率 / 12</code>，期数 <code>n = 期限年数 × 12</code>。</p>
+    <p>等额本息月供：<code>M = P·i·(1+i)^n / ((1+i)^n − 1)</code>；总利息 = <code>M·n − P</code>。</p>
+    <p>等额本金：每期本金 = <code>P / n</code>；第 k 期利息 = <code>剩余本金 × i</code>；总利息 = <code>P·i·(n + 1) / 2</code>。</p>
+    <p>计算不考虑起贷日、按月付息与提前结清手续费，银行实际账单可能因计息天数与首期不对齐有小幅差异。</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">接着看</h2>
+    <ul>
+      <li><a href="./prepay.html">提前还款：缩短期限还是减少月供</a></li>
+      <li><a href="./lpr.html">LPR 与公积金利率对照，含核对日期</a></li>
+      <li><a href="./combo.html">组合贷：公积金部分与商贷部分分开算</a></li>
+      <li><a href="./schedule.html">逐年还款计划表</a></li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>计算结果仅供参考，实际以银行合同为准；本站不收集个人信息。</p>
+    <nav aria-label="页脚导航">
+      <a href="./index.html">月供计算</a><a href="./prepay.html">提前还款</a><a href="./lpr.html">利率对照</a><a href="./combo.html">组合贷</a><a href="./schedule.html">还款计划表</a>
+    </nav>
+  </div>
+  <a href="https://long-one.run/">站点目录</a>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "房贷计算器 LoanCalc",
+  "url": "https://fangdai.long-one.run/",
+  "description": "房贷月供计算器：输入贷款金额、年利率、期限与还款方式，输出首期月供、逐月变化、总利息和总还款额；另有提前还款对比、利率对照、组合贷与逐年还款计划表。",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "需要支持 JavaScript 的现代浏览器，无需插件",
+  "isAccessibleForFree": true,
+  "inLanguage": "zh-CN",
+  "image": "https://fangdai.long-one.run/og-index.png",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY",
+    "availability": "https://schema.org/OnlineOnly",
+    "offerCount": 1
+  },
+  "featureList": [
+    "等额本息与等额本金月供计算",
+    "前 12 期月供明细表",
+    "总利息与总还款额",
+    "提前还款缩短期限与减少月供对比",
+    "LPR 与公积金贷款利率对照",
+    "组合贷两段合计",
+    "等额本息逐年还款计划表"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "房贷计算器 LoanCalc",
+    "url": "https://fangdai.long-one.run/"
+  }
+}
+</script>
+
+<script>
+const MONTHS_PER_YEAR = 12;
+const DEFAULTS = { principal: 1000000, annualRate: 3.5, years: 30, method: "annuity" };
+
+function monthlyRate(annualPercent) {
+  return annualPercent / 100 / MONTHS_PER_YEAR;
+}
+
+function annuityPayment(principal, i, n) {
+  if (n <= 0) return 0;
+  if (i === 0) return principal / n;
+  const pow = Math.pow(1 + i, n);
+  return principal * i * pow / (pow - 1);
+}
+
+function annuityTotalInterest(principal, i, n) {
+  return annuityPayment(principal, i, n) * n - principal;
+}
+
+function linearFirstPayment(principal, i, n) {
+  return principal / n + principal * i;
+}
+
+function linearTotalInterest(principal, i, n) {
+  return principal * i * (n + 1) / 2;
+}
+
+function remainingAfterAnnuity(principal, i, n, paid, payment) {
+  if (i === 0) return principal - payment * paid;
+  const pow = Math.pow(1 + i, paid);
+  return principal * pow - payment * (pow - 1) / i;
+}
+
+function formatMoney(value) {
+  return value.toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function buildSchedule(principal, i, n, method) {
+  const rows = [];
+  let balance = principal;
+  for (let k = 1; k <= n; k++) {
+    let principalPart, interestPart;
+    if (method === "linear") {
+      principalPart = principal / n;
+      interestPart = balance * i;
+      balance -= principalPart;
+    } else {
+      const payment = annuityPayment(principal, i, n);
+      interestPart = balance * i;
+      principalPart = k === n ? balance : payment - interestPart;
+      balance -= principalPart;
+    }
+    rows.push({ k, principalPart, interestPart, payment: principalPart + interestPart, balance });
+  }
+  return rows;
+}
+
+function render() {
+  const principal = Number(document.getElementById("principal").value);
+  const annualRate = Number(document.getElementById("rate").value);
+  const years = Number(document.getElementById("years").value);
+  const method = document.querySelector("input[name=method]:checked").value;
+  const i = monthlyRate(annualRate);
+  const n = years * MONTHS_PER_YEAR;
+  const rows = buildSchedule(principal, i, n, method);
+  const totalInterest = method === "linear"
+    ? linearTotalInterest(principal, i, n)
+    : annuityTotalInterest(principal, i, n);
+
+  document.getElementById("firstPay").textContent = formatMoney(rows[0].payment) + " 元";
+  document.getElementById("lastPay").textContent = formatMoney(rows[n - 1].payment) + " 元";
+  document.getElementById("totalInterest").textContent = formatMoney(totalInterest) + " 元";
+  document.getElementById("totalPaid").textContent = formatMoney(principal + totalInterest) + " 元";
+  document.getElementById("methodNote").textContent = method === "linear"
+    ? "等额本金：每期本金 " + formatMoney(principal / n) + " 元，首期月供最高，之后每月减少 " + formatMoney((principal / n) * i) + " 元。"
+    : "等额本息：每月还款额固定为 " + formatMoney(rows[0].payment) + " 元，前期利息占比大、后期本金占比大。";
+
+  const tbody = document.querySelector("#firstTable tbody");
+  tbody.innerHTML = "";
+  rows.slice(0, 12).forEach(r => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + r.k + "</td>"
+      + "<td class=\"num\">" + formatMoney(r.principalPart) + "</td>"
+      + "<td class=\"num\">" + formatMoney(r.interestPart) + "</td>"
+      + "<td class=\"num\">" + formatMoney(r.payment) + "</td>"
+      + "<td class=\"num\">" + formatMoney(r.balance) + "</td>";
+    tbody.appendChild(tr);
+  });
+}
+
+document.getElementById("calc").addEventListener("click", render);
+document.getElementById("years").addEventListener("change", render);
+document.querySelectorAll("input[name=method]").forEach(el => el.addEventListener("change", render));
+render();
+</script>
+</body>
+</html>
