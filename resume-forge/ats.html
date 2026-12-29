@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATS 体检 · 先给现有简历打个分（免费，不用先做新简历）</title>
+<meta name="description" content="把你现在的简历文字粘进来，立刻给出总分、八维诊断、逐条修法和 ATS 解析预览；也可一键进编辑器继续改写。免费，数据只存本机。">
+<meta property="og:title" content="ATS 体检 · 先给现有简历打个分">
+<meta property="og:description" content="粘贴简历文字 → 总分 + 八维诊断 + 逐条修法 + ATS 实际读到的文本。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kingkong.long-one.run/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kingkong.long-one.run/ats.html">
+<link rel="icon" href="./favicon.svg">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./assets/base.css">
+<script src="./assets/pwa.js" defer></script>
+<link rel="stylesheet" href="./assets/templates.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "ATS 体检 · 给现有简历打分",
+      "url": "https://kingkong.long-one.run/ats.html",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "粘贴现有简历文字，立刻给出总分、八维诊断、逐条修法和 ATS 实际读到的文本；可一键进编辑器继续改写。免费，数据只存本机。",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CNY"
+      },
+      "featureList": [
+        "总分与八维诊断",
+        "逐条修法建议",
+        "ATS 解析预览",
+        "一键转入编辑器"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://kingkong.long-one.run/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ATS 体检",
+          "item": "https://kingkong.long-one.run/ats.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <div class="brand"><span class="brand-mark">RF</span>ResumeForge 简历工坊</div>
+    <div class="nav-links">
+      <a href="./index.html">首页</a>
+      <a href="./ats.html" aria-current="page">ATS 体检</a>
+      <a href="./builder.html">编辑器</a>
+      <a href="./guide.html">求职指南</a>
+      <a href="./mp/resume-h5.html">手机版</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero" style="padding:26px 0 10px">
+    <div class="hero-kicker">ATS Check</div>
+    <h1 style="font-size:26px">先别重做，先看看你这份能得几分</h1>
+    <p class="hero-sub">粘贴现有简历（Word / PDF 里的文字整段复制即可），工具解析后给出总分、八个维度、逐条修法，并展示 ATS 读到的纯文本长什么样 —— 解析乱不乱，一眼可见。</p>
+  </section>
+
+  <div class="editor">
+    <div>
+      <div class="form-panel">
+        <div class="panel-head">
+          <h2>粘贴你的简历</h2>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-sm btn-ghost" id="load-demo">载入弱简历示例</button>
+          </div>
+        </div>
+        <div class="label">简历正文</div>
+        <textarea class="textarea" id="resume-text" style="min-height:260px" placeholder="粘贴你现在的简历。段落标题（工作经历 / 项目 / 教育 / 技能）会被自动识别。"></textarea>
+        <div class="label" style="margin-top:14px">岗位描述 JD（可选，用于关键词命中）</div>
+        <textarea class="textarea" id="jd-text" style="min-height:120px" placeholder="把「岗位职责 / 任职要求」整段粘进来"></textarea>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" id="run-check">开始体检</button>
+          <button class="btn btn-sm" id="goto-editor">进编辑器继续改（保留解析结果）</button>
+          <button class="btn btn-sm btn-ghost" id="export-report">导出体检报告 TXT</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-panel">
+      <div class="score-card">
+        <div class="score-top">
+          <div class="score-num" id="score-num">—</div>
+          <div class="score-grade" id="score-grade">未体检</div>
+          <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
+            <select class="input" id="tpl-select" style="width:auto"></select>
+            <select class="input" id="lang-select" style="width:auto">
+              <option value="cn">中文排版</option>
+              <option value="en">English 排版</option>
+            </select>
+          </div>
+        </div>
+        <div class="label" id="idle-hint">左边粘贴简历文本（或点「载入弱简历示例」），体检后这里出现总分、八维、逐条修法和机器读到的文本。</div>
+        <div class="dims" id="dims" hidden></div>
+        <div class="label" id="page-hint" style="margin:0 0 8px"></div>
+        <div class="label" id="verdict" style="margin:0 0 8px"></div>
+        <div id="issues"></div>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn btn-sm" id="apply-rewrite">把弱句批量改写（数字留占位符）</button>
+        </div>
+      </div>
+
+      <div class="drawer" id="jd-panel" hidden>
+        <div class="label">JD 关键词命中</div>
+        <div id="jd-out"></div>
+      </div>
+
+      <div class="drawer" id="ats-panel" style="margin-top:16px" hidden>
+        <div class="label">ATS 实际读到的文本（这就是机器眼里的你）</div>
+        <pre id="ats-text" style="white-space:pre-wrap;font-size:12px;line-height:1.6;color:var(--ink-2);margin-top:8px"></pre>
+      </div>
+
+      <div class="drawer" id="preview-box" style="margin-top:16px" hidden>
+        <div class="label">解析后的简历预览（模板可切换）</div>
+        <div class="preview-scroll" style="max-height:420px"><div id="preview"></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-links"><a href="./builder.html">编辑器</a><a href="./guide.html">求职指南</a><a href="./mp/resume-h5.html">手机版</a></div>
+    <p>ResumeForge · 纯前端，无服务端；粘贴内容只存在你这台设备。</p>
+  </div>
+</footer>
+
+<script type="module">
+import { renderResumeHTML, TEMPLATES, toPlainText } from './assets/render.js';
+import { scoreResume, matchJD } from './assets/scoring.js';
+import { parsePlain, parseSummary } from './assets/parser.js';
+import { rewriteBullet } from './assets/content.js';
+import { downloadBlob } from './assets/export.js';
+import { fitPreview, watchPreview } from './assets/fit.js';
+
+const STORE_KEY = 'rf.resume.v1';
+const NAMES = { completeness: '结构完整', quantification: '量化程度', actionStructure: '动词与成果', relevance: '岗位相关', concision: '篇幅精炼', chronology: '时间线', signals: '负信号', readability: 'ATS 排版' };
+
+let resume = null;
+let tpl = 'clean';
+let lang = 'cn';
+
+const tplSel = document.getElementById('tpl-select');
+TEMPLATES.forEach(t => {
+  const o = document.createElement('option'); o.value = t.key; o.textContent = t.name; tplSel.appendChild(o);
+});
+tplSel.addEventListener('change', () => { tpl = tplSel.value; paint(); });
+document.getElementById('lang-select').addEventListener('change', e => { lang = e.target.value; paint(); });
+
+const WEAK_RESUME_TEXT = [
+  '张三',
+  '求职意向：运营专员',
+  '电话：13800001234  邮箱：zhangsan@mail.com  成都',
+  '',
+  '自我评价：',
+  '本人工作认真负责，吃苦耐劳，沟通能力强，具有良好的团队合作精神。',
+  '',
+  '工作经历：',
+  '某科技有限公司 运营专员 2021.07-至今',
+  '负责公众号运营，参与活动策划，协助完成日常内容发布。',
+  '配合部门领导安排的其他工作。',
+  '',
+  '教育经历：',
+  '某大学 本科 市场营销专业 2016-2020',
+].join('\n');
+
+document.getElementById('load-demo').addEventListener('click', () => {
+  document.getElementById('resume-text').value = WEAK_RESUME_TEXT;
+  document.getElementById('jd-text').value = '任职要求：负责公众号与短视频内容选题，建立内容体系，具备数据复盘能力，能独立策划活动，3 年以上运营经验优先。';
+  run();
+});
+
+document.getElementById('run-check').addEventListener('click', run);
+
+function run() {
+  const text = document.getElementById('resume-text').value;
+  if (!text.trim()) { document.getElementById('issues').innerHTML = '<div class="issue error">先粘贴一段简历文本再体检。</div>'; return; }
+  resume = parsePlain(text);
+  paint();
+}
+
+function paint() {
+  if (!resume) return;
+  const jd = document.getElementById('jd-text').value;
+  const res = scoreResume(resume, jd);
+
+  document.getElementById('idle-hint').hidden = true;
+  document.getElementById('dims').hidden = false;
+  document.getElementById('jd-panel').hidden = !jd.trim();
+  document.getElementById('ats-panel').hidden = false;
+  document.getElementById('preview-box').hidden = false;
+
+  const num = document.getElementById('score-num');
+  const grade = document.getElementById('score-grade');
+  num.textContent = res.total;
+  grade.textContent = res.grade;
+  num.style.color = res.total >= 85 ? 'var(--ok)' : res.total >= 70 ? 'var(--brand)' : res.total >= 55 ? 'var(--warn)' : 'var(--bad)';
+
+  const hint = document.getElementById('page-hint');
+  hint.textContent = `解析：${parseSummary(resume).join(' ／ ')}`;
+
+  const verdict = document.getElementById('verdict');
+  const errs = res.issues.filter(i => i.level === 'error').length;
+  verdict.textContent = res.total >= 85
+    ? '结论：这版可以直接投。'
+    : res.total >= 70
+      ? `结论：能投，但先补掉下面 ${errs || 0} 条必填和 2 条量化建议。`
+      : `结论：先别投 —— ${errs} 条必填问题会直接被筛掉，按下面的修法改完再投。`;
+  verdict.style.color = res.total >= 85 ? 'var(--ok)' : res.total >= 70 ? 'var(--brand)' : 'var(--bad)';
+
+  const dims = document.getElementById('dims');
+  dims.innerHTML = '';
+  for (const [k, v] of Object.entries(res.dims)) {
+    const d = document.createElement('div'); d.className = 'dim';
+    const label = document.createElement('span'); label.textContent = NAMES[k];
+    const bar = document.createElement('div'); bar.className = 'dim-bar';
+    const fill = document.createElement('div'); fill.className = 'dim-fill';
+    fill.style.width = Math.round(v.score / v.max * 100) + '%';
+    fill.style.background = v.score / v.max >= .8 ? 'var(--ok)' : v.score / v.max >= .5 ? 'var(--brand)' : 'var(--warn)';
+    bar.appendChild(fill);
+    const val = document.createElement('span'); val.textContent = `${v.score}/${v.max}`;
+    d.append(label, bar, val);
+    dims.appendChild(d);
+  }
+
+  const issues = document.getElementById('issues');
+  issues.innerHTML = '';
+  if (!res.issues.length) issues.appendChild(Object.assign(document.createElement('div'), { className: 'issue fix', textContent: '没有明显问题：这版可以直接投。' }));
+  const showIssue = is => {
+    issues.appendChild(Object.assign(document.createElement('div'), { className: 'issue ' + (is.level === 'error' ? 'error' : ''), textContent: is.msg }));
+    if (is.fix) issues.appendChild(Object.assign(document.createElement('div'), { className: 'issue fix', textContent: '修法：' + is.fix }));
+  };
+  res.issues.filter(i => i.level === 'error').slice(0, 6).forEach(showIssue);
+  const rest = res.issues.filter(i => i.level !== 'error');
+  if (rest.length) {
+    const more = document.createElement('button');
+    more.className = 'fold'; more.type = 'button';
+    more.innerHTML = `<b>改进建议</b><span class="cnt">${rest.length} 条</span>`;
+    const box = document.createElement('div'); box.hidden = true;
+    more.addEventListener('click', () => {
+      box.hidden = !box.hidden;
+      more.querySelector('.cnt').textContent = box.hidden ? `${rest.length} 条` : '收起';
+    });
+    rest.forEach(is => box.appendChild(Object.assign(document.createElement('div'), {
+      className: 'issue ' + (is.level === 'warn' ? '' : 'fix'),
+      textContent: is.msg + (is.fix ? `　修法：${is.fix}` : '')
+    })));
+    issues.appendChild(more);
+    issues.appendChild(box);
+  }
+
+  const jdOut = document.getElementById('jd-out');
+  jdOut.innerHTML = '';
+  if (!jd.trim()) {
+    jdOut.dataset.percent = '0';
+    jdOut.appendChild(Object.assign(document.createElement('p'), { className: 'sec-sub', textContent: '粘贴 JD 后这里给出命中率、缺失词与投放建议。' }));
+  } else {
+    const m = matchJD(resume, jd);
+    jdOut.dataset.percent = String(m.percent);
+    jdOut.dataset.hit = String(m.hit.length);
+    const top = document.createElement('div'); top.className = 'score-top';
+    const n = document.createElement('div'); n.className = 'score-num'; n.textContent = m.percent + '%';
+    n.style.color = m.percent >= 60 ? 'var(--ok)' : m.percent >= 35 ? 'var(--warn)' : 'var(--bad)';
+    const g = document.createElement('span'); g.className = 'score-grade'; g.textContent = m.verdict;
+    top.append(n, g);
+    jdOut.appendChild(top);
+    const chips = document.createElement('div'); chips.className = 'kw-chips';
+    m.hit.slice(0, 24).forEach(k => chips.appendChild(Object.assign(document.createElement('span'), { className: 'chip', textContent: k })));
+    m.miss.slice(0, 24).forEach(k => {
+      const c = Object.assign(document.createElement('span'), { className: 'chip miss', textContent: k });
+      c.style.cursor = 'pointer';
+      c.title = '点击写进技能栏（只填你真的能被追问的）';
+      c.addEventListener('click', () => {
+        const ta = document.getElementById('resume-text');
+        const word = k;
+        if (!ta.value.trim()) { toast('先粘贴简历文本'); return; }
+        if (ta.value.includes(word)) { toast('文本里已经有了'); return; }
+        let t = ta.value;
+        const m = t.match(/\n[^\n]*\n\s*(技能|Skills)\s*\n/);
+        if (m) {
+          const at = m.index + m[0].length;
+          t = t.slice(0, at) + word + '\n' + t.slice(at);
+        } else {
+          t = t.replace(/\s+$/, '') + '\n技能\n' + word + '\n';
+        }
+        ta.value = t;
+        run();
+        toast(`已把「${word}」写进技能段（没做过就删掉）`);
+      });
+      chips.appendChild(c);
+    });
+    jdOut.appendChild(chips);
+    if (m.miss.length) {
+      const allBtn = document.createElement('button');
+      allBtn.className = 'btn btn-sm'; allBtn.type = 'button';
+      allBtn.textContent = `把 ${m.miss.length} 个缺失词一次写进技能段`;
+      allBtn.title = '只填你真的能被追问的；写完把没做过的删掉';
+      allBtn.addEventListener('click', () => {
+        const ta = document.getElementById('resume-text');
+        if (!ta.value.trim()) { toast('先粘贴简历文本'); return; }
+        let t = ta.value;
+        const fresh = m.miss.filter(w => !t.includes(w));
+        if (!fresh.length) { toast('这些词文本里都有了'); return; }
+        const mm = t.match(/\n[^\n]*\n\s*(技能|Skills)\s*\n/);
+        if (mm) {
+          const at = mm.index + mm[0].length;
+          t = t.slice(0, at) + fresh.join('\n') + '\n' + t.slice(at);
+        } else {
+          t = t.replace(/\s+$/, '') + '\n技能\n' + fresh.join('\n') + '\n';
+        }
+        ta.value = t;
+        run();
+        toast(`已写入 ${fresh.length} 个词（没做过的删掉，别写假技能）`);
+      });
+      jdOut.appendChild(allBtn);
+    }
+    const ul = document.createElement('ul'); ul.className = 'checklist';
+    m.advice.forEach(a => ul.appendChild(Object.assign(document.createElement('li'), { textContent: a })));
+    jdOut.appendChild(ul);
+  }
+
+  document.getElementById('ats-text').textContent = toPlainText(resume, lang);
+  document.getElementById('preview').innerHTML = renderResumeHTML(resume, tpl, lang);
+  fitPreview(document.getElementById('preview'));
+}
+watchPreview(document.getElementById('preview'));
+
+document.getElementById('goto-editor').addEventListener('click', () => {
+  if (!resume) { run(); if (!resume) return; }
+  localStorage.setItem(STORE_KEY, JSON.stringify(resume));
+  location.href = './builder.html';
+});
+
+function toast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2400);
+}
+
+document.getElementById('apply-rewrite').addEventListener('click', () => {
+  if (!resume) { run(); if (!resume) return; }
+  const jd = document.getElementById('jd-text').value;
+  const before = scoreResume(resume, jd).total;
+  let changed = 0;
+  const walk = arr => arr.forEach(it => (it.bullets || []).forEach((b, i) => {
+    const nb = rewriteBullet(b, lang);
+    if (nb && nb !== b) { it.bullets[i] = nb; changed++; }
+  }));
+  walk(resume.sections.experience);
+  walk(resume.sections.projects);
+  paint();
+  const after = scoreResume(resume, jd).total;
+  toast(changed ? `已改写 ${changed} 条要点：${before} → ${after} 分；把 ____ 换成你的真实数字还能再涨` : '没有需要改写的弱句');
+});
+
+document.getElementById('export-report').addEventListener('click', () => {
+  if (!resume) { run(); if (!resume) return; }
+  const jd = document.getElementById('jd-text').value;
+  const res = scoreResume(resume, jd);
+  const lines = [];
+  lines.push('ResumeForge 体检报告', '');
+  lines.push(`总分 ${res.total} / 100，等级 ${res.grade}，排版约 ${res.pages} 页，要点 ${res.bulletsCount} 条`);
+  lines.push('');
+  lines.push('维度：');
+  for (const [k, v] of Object.entries(res.dims)) lines.push(`  ${NAMES[k]}：${v.score}/${v.max}`);
+  lines.push('');
+  lines.push('问题与修法：');
+  res.issues.forEach(is => { lines.push(`  [${is.level === 'error' ? '严重' : '建议'}] ${is.msg}`); if (is.fix) lines.push(`    修法：${is.fix}`); });
+  if (jd.trim()) {
+    const m = matchJD(resume, jd);
+    lines.push('');
+    lines.push(`JD 命中率 ${m.percent}%（${m.verdict}）`);
+    lines.push(`  命中：${m.hit.join('、') || '无'}`);
+    lines.push(`  缺失：${m.miss.join('、') || '无'}`);
+    lines.push('  建议：');
+    m.advice.forEach(a => lines.push(`    ${a}`));
+  }
+  lines.push('', '--- ATS 读到的文本 ---', toPlainText(resume, lang));
+  downloadBlob(new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' }), '简历体检报告.txt');
+});
+
+document.getElementById('resume-text').addEventListener('input', () => {
+  if (resume) run();
+});
+</script>
+</body>
+</html>

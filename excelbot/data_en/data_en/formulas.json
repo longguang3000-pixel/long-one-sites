@@ -1,0 +1,518 @@
+﻿[
+    {
+        "id":  "vlookup",
+        "title_en":  "Exact lookup with VLOOKUP",
+        "explain_en":  "Searches the first column of a range for an exact match and returns another column; FALSE enforces exact matching.",
+        "detail_en":  "VLOOKUP only looks to the right, so the key must sit in the leftmost column. The third argument is a column number and shifts when columns are inserted, so INDEX+MATCH or XLOOKUP is safer under reordering."
+    },
+    {
+        "id":  "xlookup",
+        "title_en":  "Two-way lookup with XLOOKUP",
+        "explain_en":  "Looks left or right, matches exactly by default, and returns a label instead of #N/A.",
+        "detail_en":  "Available on Excel 2021/365 and Google Sheets. The fourth argument is the not-found value, so no IFERROR wrapper is needed."
+    },
+    {
+        "id":  "indexmatch",
+        "title_en":  "Row and column lookup with INDEX plus MATCH",
+        "explain_en":  "MATCH locates the row, INDEX takes the value from any column, so direction and column order never break it.",
+        "detail_en":  "Two MATCH calls resolve both row and column from headers, which survives inserts. Works in Excel and Sheets."
+    },
+    {
+        "id":  "sumif",
+        "title_en":  "Conditional sum with SUMIF",
+        "explain_en":  "Adds values where one condition matches; argument order is range, criteria, sum range.",
+        "detail_en":  "Swapping the criteria range and the sum range is the most common silent error. Keep ranges bounded to the data block."
+    },
+    {
+        "id":  "sumifs",
+        "title_en":  "Conditional sum with several conditions",
+        "explain_en":  "Adds values where multiple conditions all match; the sum range comes first.",
+        "detail_en":  "Up to 127 condition pairs. Operators go inside the criterion string, and concatenated bounds come from cells."
+    },
+    {
+        "id":  "countif",
+        "title_en":  "Conditional count",
+        "explain_en":  "Counts cells matching one condition.",
+        "detail_en":  "COUNTIF ignores type differences less than you expect: text numbers do not match numeric criteria. Bound the range."
+    },
+    {
+        "id":  "countifs",
+        "title_en":  "Counting with several conditions",
+        "explain_en":  "Counts rows where all conditions match, mirroring SUMIFS argument order.",
+        "detail_en":  "Use it to verify how many rows a conditional sum actually covers before trusting the total."
+    },
+    {
+        "id":  "if",
+        "title_en":  "Branching with IF",
+        "explain_en":  "Returns one of two results depending on a condition.",
+        "detail_en":  "Nested IF works but reads poorly past three levels; IFS or a LOOKUP boundary array is clearer for bands."
+    },
+    {
+        "id":  "iferror",
+        "title_en":  "Suppressing errors with IFERROR",
+        "explain_en":  "Returns a fallback when the inner formula errors.",
+        "detail_en":  "Fix the cause first, then guard. A column of labels can infect downstream summaries."
+    },
+    {
+        "id":  "rank",
+        "title_en":  "Ranking values",
+        "explain_en":  "RANK.EQ ranks a value within a range; 0 sorts descending.",
+        "detail_en":  "Ties receive the same rank and the next rank is skipped. For dense ranking use COUNTIF of distinct values."
+    },
+    {
+        "id":  "round",
+        "title_en":  "Rounding to fixed decimals",
+        "explain_en":  "ROUND(x, 2) keeps two decimal places as a number, unlike formatting which only changes display.",
+        "detail_en":  "Use ROUND when the rounded value is what downstream calculations should see; use TEXT for display strings."
+    },
+    {
+        "id":  "percent",
+        "title_en":  "Percentage share",
+        "explain_en":  "Divides by the total and formats as a percentage string.",
+        "detail_en":  "TEXT multiplies by 100, so feed a fraction. The result is text; keep the numeric ratio beside it."
+    },
+    {
+        "id":  "concat",
+        "title_en":  "Joining fields",
+        "explain_en":  "The \u0026 operator concatenates values into one string.",
+        "detail_en":  "TEXTJOIN with a delimiter and TRUE to skip blanks is cleaner for many fields."
+    },
+    {
+        "id":  "left-right-mid",
+        "title_en":  "Taking characters by position",
+        "explain_en":  "LEFT, RIGHT and MID extract a fixed span of characters.",
+        "detail_en":  "Position extraction breaks when the layout changes; validate length or switch to delimiter-based FIND."
+    },
+    {
+        "id":  "email_domain",
+        "title_en":  "Extracting an email domain",
+        "explain_en":  "MID starts after the @ and runs to the end of the string.",
+        "detail_en":  "Guard with IFERROR: a cell without @ makes FIND return #VALUE!."
+    },
+    {
+        "id":  "dedupe_flag",
+        "title_en":  "Flagging duplicates without deleting",
+        "explain_en":  "A growing COUNTIF marks every repeat after the first occurrence.",
+        "detail_en":  "Nothing is removed, so totals stay intact and the flag can drive conditional formatting."
+    },
+    {
+        "id":  "age",
+        "title_en":  "Age in whole years",
+        "explain_en":  "DATEDIF with the Y unit returns whole years between a date and today.",
+        "detail_en":  "A future date returns #NUM!, so wrap it. Month and day remainders use YM and MD."
+    },
+    {
+        "id":  "date_diff",
+        "title_en":  "Days between two dates",
+        "explain_en":  "DATEDIF with the D unit counts calendar days; subtraction works too but inherits a date format.",
+        "detail_en":  "Use NETWORKDAYS when holidays and weekends must be excluded."
+    },
+    {
+        "id":  "weekday",
+        "title_en":  "Weekday name",
+        "explain_en":  "TEXT with a weekday code renders the day name in the workbook locale.",
+        "detail_en":  "English files show Monday, ddd gives the short form. Locale follows the file, not the viewer."
+    },
+    {
+        "id":  "text_date",
+        "title_en":  "Date as text",
+        "explain_en":  "TEXT with yyyy-mm-dd produces an ISO grouping key.",
+        "detail_en":  "Keys are strings, so they group correctly in COUNTIFS and pivot-style reports."
+    },
+    {
+        "id":  "rand",
+        "title_en":  "Random integers",
+        "explain_en":  "RANDBETWEEN returns a random integer in a range and recalculates on any edit.",
+        "detail_en":  "It is volatile; paste values if the sample must stay fixed."
+    },
+    {
+        "id":  "running_total",
+        "title_en":  "Running total down a column",
+        "explain_en":  "SUM(B$2:B2) anchors the start row and moves the end row as the formula is filled down.",
+        "detail_en":  "The dollar sign on the row is what keeps the window growing."
+    },
+    {
+        "id":  "sumproduct",
+        "title_en":  "Sum with a boolean condition",
+        "explain_en":  "SUMPRODUCT multiplies a TRUE/FALSE array by values and adds the result.",
+        "detail_en":  "Use it for OR logic and per-row expressions; keep ranges bounded or it scans the sheet."
+    },
+    {
+        "id":  "top_n",
+        "title_en":  "Largest value",
+        "explain_en":  "LARGE(range, 1) returns the biggest value; n picks the nth largest.",
+        "detail_en":  "For top rows use SORT on Excel 365 or Sheets rather than repeated LARGE calls."
+    },
+    {
+        "id":  "trim_clean",
+        "title_en":  "Cleaning text",
+        "explain_en":  "TRIM removes extra spaces, CLEAN removes non-printable characters.",
+        "detail_en":  "Non-breaking space needs SUBSTITUTE with CHAR(160) on Excel, or the \\u00a0 form on Sheets."
+    },
+    {
+        "id":  "phone_extract",
+        "title_en":  "Grabbing the last digits",
+        "explain_en":  "RIGHT(x, 4) takes the final four characters when the number sits at the end.",
+        "detail_en":  "If position varies, use a bounded MID or Sheets REGEXEXTRACT."
+    },
+    {
+        "id":  "text_replace",
+        "title_en":  "Replacing a substring",
+        "explain_en":  "SUBSTITUTE replaces every occurrence of a literal string.",
+        "detail_en":  "No wildcards: an asterisk is literal. Pattern work needs Sheets regex or FIND plus MID on Excel."
+    },
+    {
+        "id":  "filter",
+        "title_en":  "Filtering rows",
+        "explain_en":  "FILTER returns the rows matching a condition and spills them into neighbouring cells.",
+        "detail_en":  "Give the third argument to avoid #CALM! when nothing matches; clear the spill area to avoid #SPILL!."
+    },
+    {
+        "id":  "sort",
+        "title_en":  "Sorting a block",
+        "explain_en":  "SORT orders a range by a column index; -1 means descending.",
+        "detail_en":  "SORTBY sorts by an array outside the block, so the source order never has to change."
+    },
+    {
+        "id":  "unique_sequence",
+        "title_en":  "Generating row numbers",
+        "explain_en":  "SEQUENCE(ROWS(range)) produces one number per row.",
+        "detail_en":  "Useful for numbering, month series and stand-in ranges while sizing formulas."
+    },
+    {
+        "id":  "grade_map",
+        "title_en":  "Mapping a score to a grade band",
+        "explain_en":  "LOOKUP against an ascending boundary array returns the band a value falls into.",
+        "detail_en":  "The boundary array must be sorted; values below the first boundary return the first label. Works in Excel and Sheets."
+    },
+    {
+        "id":  "conditional_color",
+        "title_en":  "Conditional formatting driven by a formula",
+        "explain_en":  "The rule formula returns TRUE for rows to highlight, such as amount above a threshold in a given department.",
+        "detail_en":  "Apply the rule across the full row and lock the driving column with $ so the whole row colours, not just one cell."
+    },
+    {
+        "id":  "sheet_cross",
+        "title_en":  "Reading another sheet",
+        "explain_en":  "A sheet prefix points the reference at another worksheet, as in Sheet2!B2.",
+        "detail_en":  "Quoting is needed when the sheet name contains spaces; cross-workbook references require the source file open."
+    },
+    {
+        "id":  "list_dropdown",
+        "title_en":  "Dropdowns and cascading lists",
+        "explain_en":  "Data validation takes a bounded list source, and INDIRECT resolves a dependent list named after the parent choice.",
+        "detail_en":  "Names cannot contain spaces, so normalise the parent value with SUBSTITUTE before INDIRECT. INDIRECT is volatile."
+    },
+    {
+        "id":  "lookup_fuzzy",
+        "title_en":  "Substring lookup",
+        "explain_en":  "Wrapping the key with asterisks matches any cell containing it.",
+        "detail_en":  "Excel interprets wildcards in criteria and escapes literals with ~; Sheets treats criteria literally."
+    },
+    {
+        "id":  "month_group",
+        "title_en":  "Summing one month",
+        "explain_en":  "Two SUMIFS bounds built with DATE() cover exactly one calendar month.",
+        "detail_en":  "Never compare dates against a literal string; locale decides whether the comparison works."
+    },
+    {
+        "id":  "days_until_due",
+        "title_en":  "Overdue or days remaining",
+        "explain_en":  "Compares a due date with TODAY() and reports overdue days or days left.",
+        "detail_en":  "TODAY() is volatile: put it in one cell and reference it if many rows use it. State whether the due date itself counts."
+    },
+    {
+        "id":  "weighted_avg",
+        "title_en":  "Weighted average",
+        "explain_en":  "SUMPRODUCT of values and weights divided by the sum of weights.",
+        "detail_en":  "Guard with IFERROR so an empty weight column does not divide by zero."
+    },
+    {
+        "id":  "text_number_fix",
+        "title_en":  "Converting exported text to numbers",
+        "explain_en":  "VALUE after TRIM and CLEAN turns padded text digits into numbers.",
+        "detail_en":  "Text to Columns does the whole column in one pass and also sets the target type."
+    },
+    {
+        "id":  "spill_array",
+        "title_en":  "Element-wise multiplication",
+        "explain_en":  "A2:A100*2 spills one result per row on Excel 365.",
+        "detail_en":  "Sheets needs ARRAYFORMULA around it; Excel 2010-2019 needs Ctrl+Shift+Enter."
+    },
+    {
+        "id":  "sum_distinct",
+        "title_en":  "Counting each group once",
+        "explain_en":  "A growing COUNTIF keeps only the first occurrence of each key, so the sum counts each group once.",
+        "detail_en":  "A helper flag column is clearer and cheaper on wide sheets."
+    },
+    {
+        "id":  "lookup_two_criteria",
+        "title_en":  "Lookup on two keys",
+        "explain_en":  "Concatenating the two columns builds a composite key that MATCH can locate.",
+        "detail_en":  "Needs array context: Excel 365 spills, Sheets wraps in ARRAYFORMULA, older Excel uses a helper key column."
+    },
+    {
+        "id":  "first_last_value",
+        "title_en":  "Last non-blank value",
+        "explain_en":  "LOOKUP(2, 1/(range\u003c\u003e\"\"), range) walks to the final non-empty cell.",
+        "detail_en":  "A classic idiom; XLOOKUP with reverse search mode is the modern equivalent."
+    },
+    {
+        "id":  "moving_avg",
+        "title_en":  "Three-point moving average",
+        "explain_en":  "AVERAGE over OFFSET of the previous three rows averages a rolling window.",
+        "detail_en":  "OFFSET is volatile; compute the window in a helper column when it is used widely."
+    },
+    {
+        "id":  "text_case",
+        "title_en":  "Title case",
+        "explain_en":  "PROPER capitalises each word.",
+        "detail_en":  "It also lowercases acronyms, so clean known names separately."
+    },
+    {
+        "id":  "len_count",
+        "title_en":  "Character count",
+        "explain_en":  "LEN counts characters including spaces.",
+        "detail_en":  "Clean first, otherwise invisible characters inflate the count."
+    },
+    {
+        "id":  "hyperlink",
+        "title_en":  "Clickable link built from data",
+        "explain_en":  "HYPERLINK concatenates a base URL with a row value and shows a label.",
+        "detail_en":  "The link is not clickable to keyboard users in some viewers; keep the plain URL in a column too."
+    },
+    {
+        "id":  "transposed_table",
+        "title_en":  "Transposing a block",
+        "explain_en":  "TRANSPOSE flips rows and columns and spills the result.",
+        "detail_en":  "Keep the spill area clear; on older Excel use Paste Special transpose."
+    },
+    {
+        "id":  "sum_if_blank",
+        "title_en":  "Filling blanks with a label",
+        "explain_en":  "ISBLANK decides whether to show a label or the value.",
+        "detail_en":  "A formula returning an empty string is not blank, so ISBLANK is false on calculated cells."
+    },
+    {
+        "id":  "subtotal_visible",
+        "title_en":  "Totals that follow filtering",
+        "explain_en":  "SUBTOTAL(9, range) sums only visible rows after filtering.",
+        "detail_en":  "Function 100 excludes nested subtotals; use 9 for SUM on a filtered list."
+    },
+    {
+        "id":  "date_text_split",
+        "title_en":  "Year, month and day separately",
+        "explain_en":  "YEAR, MONTH and DAY pull components out of a date serial.",
+        "detail_en":  "Use them for grouping keys, not for arithmetic; subtract dates instead."
+    },
+    {
+        "id":  "pmt_loan",
+        "title_en":  "Monthly loan payment",
+        "explain_en":  "PMT with a monthly rate, term and a negative principal returns the payment as a positive number.",
+        "detail_en":  "Signs matter: principal negative gives a positive payment. Rates must be divided by 12 for monthly cycles."
+    },
+    {
+        "id":  "npv_irr",
+        "title_en":  "Net present value",
+        "explain_en":  "NPV discounts a cash-flow range and the initial outlay is added outside the function.",
+        "detail_en":  "NPV treats the first value as occurring one period from now, so subtract the upfront cost separately."
+    },
+    {
+        "id":  "status_dashboard",
+        "title_en":  "Completion rate",
+        "explain_en":  "COUNTIF of a status column divided by COUNTA gives a share, formatted as a percentage.",
+        "detail_en":  "Guard the division so an empty status column returns zero rather than an error."
+    },
+    {
+        "id":  "text_to_columns",
+        "title_en":  "Splitting delimited text",
+        "explain_en":  "MID plus FIND takes the token after a delimiter; TEXTJOIN rebuilds tokens.",
+        "detail_en":  "For bulk splitting, Text to Columns is faster and writes typed columns."
+    },
+    {
+        "id":  "duplicate_rows",
+        "title_en":  "Detecting duplicates across two columns",
+        "explain_en":  "COUNTIFS with both columns greater than one marks rows repeated on the pair.",
+        "detail_en":  "Define the key explicitly, otherwise amount-based matching destroys real records."
+    },
+    {
+        "id":  "conditional_count_pct",
+        "title_en":  "Share of matching rows",
+        "explain_en":  "COUNTIF divided by COUNTA gives the share of rows meeting a condition.",
+        "detail_en":  "COUNTA counts non-empty cells; use COUNTBLANK separately when gaps matter."
+    },
+    {
+        "id":  "lookup_name_last",
+        "title_en":  "Last record for a key",
+        "explain_en":  "LOOKUP(2, 1/(key range = key), value range) returns the final matching row.",
+        "detail_en":  "Useful when a key appears repeatedly and the newest row is the one you want."
+    },
+    {
+        "id":  "excel_vs_sheets",
+        "title_en":  "Array wrapping in Google Sheets",
+        "explain_en":  "ARRAYFORMULA makes a single-cell formula operate over a range.",
+        "detail_en":  "Do not wrap SUMIF, SUMIFS or COUNTIF: they already handle ranges, and wrapping only adds cost."
+    },
+    {
+        "id":  "time_add",
+        "title_en":  "Adding time and measuring duration",
+        "explain_en":  "NOW plus TIME shifts a timestamp; duration between two times is multiplied by 24 for hours.",
+        "detail_en":  "Times are fractions of a day, so the multiplication is what turns them into hours."
+    },
+    {
+        "id":  "percentile",
+        "title_en":  "Percentile of a range",
+        "explain_en":  "PERCENTILE.INC returns the value at a given percentile, including both endpoints.",
+        "detail_en":  "Use QUARTILE.INC for the standard four cuts; percentile ranks need PERCENTRANK.INC."
+    },
+    {
+        "id":  "conditional_text_flag",
+        "title_en":  "Multi-band text flag",
+        "explain_en":  "IFS picks the first true condition, with TRUE as the catch-all band.",
+        "detail_en":  "IFS needs Excel 2016 or later and Sheets; older Excel nests IF or uses a LOOKUP boundary array."
+    },
+    {
+        "id":  "sum_two_columns",
+        "title_en":  "Sum of a product per row",
+        "explain_en":  "SUMPRODUCT of two columns adds each row\u0027s multiplication.",
+        "detail_en":  "Bounded ranges keep it cheap; whole-column SUMPRODUCT expands to the full grid."
+    },
+    {
+        "id":  "lookup_header",
+        "title_en":  "Taking a column by header name",
+        "explain_en":  "INDEX with MATCH on the header row resolves the column by name instead of a fixed number.",
+        "detail_en":  "This survives inserts and renames, which is why header-based lookups beat hardcoded column indices."
+    },
+    {
+        "id":  "date_to_month_start",
+        "title_en":  "Month boundaries",
+        "explain_en":  "EOMONTH with 0 gives the last day of the month; EOMONTH(-1)+1 gives the first day.",
+        "detail_en":  "EDATE moves whole months but keeps the day-of-month, so it is not a boundary function."
+    },
+    {
+        "id":  "text_count_keyword",
+        "title_en":  "Counting occurrences of a word",
+        "explain_en":  "The length difference after SUBSTITUTE divided by the keyword length counts occurrences.",
+        "detail_en":  "SUBSTITUTE matches literal text only, so case and punctuation must match the keyword."
+    },
+    {
+        "id":  "lookup_running_flag",
+        "title_en":  "Running total against a limit",
+        "explain_en":  "A running SUM compared with a threshold flags rows past the limit.",
+        "detail_en":  "The anchored start row is what makes the window grow; keep the threshold in a cell."
+    },
+    {
+        "id":  "concat_date_text",
+        "title_en":  "As-of line built from data",
+        "explain_en":  "Concatenates a formatted today\u0027s date with a row count into one display string.",
+        "detail_en":  "TODAY() is volatile; reference one cell if many rows display it."
+    },
+    {
+        "id":  "indirect_dynamic",
+        "title_en":  "Building a reference from text",
+        "explain_en":  "INDIRECT turns a constructed address into a real reference.",
+        "detail_en":  "It is volatile and does not recalculate when the referenced sheet changes; prefer direct references where possible."
+    },
+    {
+        "id":  "weighted_mean",
+        "title_en":  "Weighted mean with a guard",
+        "explain_en":  "SUMPRODUCT of values and weights over the sum of weights, wrapped so empty weights return blank.",
+        "detail_en":  "Without the guard an empty weight column produces #DIV/0!."
+    },
+    {
+        "id":  "running_pct",
+        "title_en":  "Running share of a total",
+        "explain_en":  "The running sum divided by the fixed grand total, formatted as a percentage.",
+        "detail_en":  "Lock the total range with $ so it does not shrink as the formula fills down."
+    },
+    {
+        "id":  "top_n_sum",
+        "title_en":  "Sum of the top n values",
+        "explain_en":  "LARGE called for each rank through INDIRECT sums the n biggest values.",
+        "detail_en":  "Needs array context on older Excel; Excel 365 spills naturally."
+    },
+    {
+        "id":  "rolling_avg3",
+        "title_en":  "Rolling three-row average",
+        "explain_en":  "AVERAGE over the three rows ending at the current one, blank until row three.",
+        "detail_en":  "OFFSET is volatile; a helper column of the window average is cheaper."
+    },
+    {
+        "id":  "month_over_month",
+        "title_en":  "Month-over-month change",
+        "explain_en":  "Current month sum divided by previous month sum minus one, guarded against zero.",
+        "detail_en":  "Month keys built with TEXT keep the two windows separate; dates through DATE avoid locale problems."
+    },
+    {
+        "id":  "concat_condition",
+        "title_en":  "Joining fields with a delimiter",
+        "explain_en":  "TEXTJOIN skips blanks and joins values with a chosen separator.",
+        "detail_en":  "Clean each part first; a hidden space inside a key silently changes grouping."
+    },
+    {
+        "id":  "extract_number",
+        "title_en":  "Pulling a number out of text",
+        "explain_en":  "VALUE applied to MID after the first space converts the trailing token to a number.",
+        "detail_en":  "Sheets can use REGEXEXTRACT; Excel needs delimiter-based extraction because it has no regex."
+    },
+    {
+        "id":  "pad_zero",
+        "title_en":  "Zero-padded identifiers",
+        "explain_en":  "TEXT with 00000 pads a number so IDs align and sort correctly.",
+        "detail_en":  "The output is text, so keep the numeric id in its own column."
+    },
+    {
+        "id":  "count_blank",
+        "title_en":  "Counting blanks against filled cells",
+        "explain_en":  "COUNTBLANK counts empty cells and COUNTIF with \u003c\u003e counts filled ones.",
+        "detail_en":  "COUNTA counts non-empty values including formula results that return an empty string."
+    },
+    {
+        "id":  "overdue_flag",
+        "title_en":  "Overdue flag with day count",
+        "explain_en":  "Compares the due date with today and prints overdue days or days remaining.",
+        "detail_en":  "Freeze TODAY() in one cell; state whether the due date itself counts as overdue."
+    },
+    {
+        "id":  "age_calc",
+        "title_en":  "Age and tenure in one line",
+        "explain_en":  "Two DATEDIF calls concatenate years of age and years of tenure into one display.",
+        "detail_en":  "Both are text results; keep the numeric years separately for sorting."
+    },
+    {
+        "id":  "work_hours",
+        "title_en":  "Hours worked across a midnight boundary",
+        "explain_en":  "Subtracts start from end, adding one day when the end time is earlier, then multiplies by 24.",
+        "detail_en":  "Times are fractions of a day, so the multiplication is what produces hours."
+    },
+    {
+        "id":  "grade_band",
+        "title_en":  "Letter grades from thresholds",
+        "explain_en":  "IFS picks A, B or C against descending checks.",
+        "detail_en":  "Order matters: test the highest band first, and end with TRUE as the catch-all."
+    },
+    {
+        "id":  "unique_count",
+        "title_en":  "Distinct count",
+        "explain_en":  "SUMPRODUCT of 1 over COUNTIF counts each distinct value once.",
+        "detail_en":  "Concatenate an empty string in the COUNTIF argument and exclude empty cells, otherwise #DIV/0! appears."
+    },
+    {
+        "id":  "loan_interest_split",
+        "title_en":  "Interest and principal of one payment",
+        "explain_en":  "IPMT and PPMT split a single payment into interest and principal for the given period.",
+        "detail_en":  "Use the same monthly rate, period number and term for both functions, with the principal negative."
+    },
+    {
+        "id":  "array_mult_column",
+        "title_en":  "Column product total",
+        "explain_en":  "SUMPRODUCT over two bounded columns totals row-wise products without a helper column.",
+        "detail_en":  "Whole-column versions scan the entire grid; bound both columns to the same rows."
+    },
+    {
+        "id":  "array_mult_sheets",
+        "title_en":  "Ratio per row in Google Sheets",
+        "explain_en":  "ARRAYFORMULA divides two columns row by row and blanks failures with IFERROR.",
+        "detail_en":  "On Excel 365 the same expression spills without wrapping; older Excel needs Ctrl+Shift+Enter."
+    }
+]

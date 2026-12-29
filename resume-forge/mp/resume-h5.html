@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>免费做简历 · 公众号版（手机 5 分钟出一份能投的简历）</title>
+<meta name="description" content="手机上分步填写，自动生成专业简历并打分；导出图片可直接在微信里长按发送，也可下载 DOCX。免费，数据只存本机。">
+<meta property="og:title" content="免费做简历 · 手机版">
+<meta property="og:description" content="分步填写 → 自动评分 → 生成图片，微信里直接发给 HR。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kingkong.long-one.run/og-image.png">
+<link rel="canonical" href="https://kingkong.long-one.run/mp/resume-h5.html">
+<link rel="icon" href="../favicon.svg">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/templates.css">
+<link rel="stylesheet" href="./mp.css">
+<script src="../assets/pwa.js" defer></script>
+</head>
+<body>
+
+<div class="m-top">
+  <div class="m-brand">ResumeForge <span>简历工坊</span></div>
+  <div class="m-sub">免费 · 数据只存本机</div>
+</div>
+
+<div class="m-wrap">
+  <div class="steps" id="dots"></div>
+  <div id="step-body"></div>
+  <div class="m-card" id="img-out"></div>
+  <div class="m-card">
+    <div class="m-title">没思路？先载入一份示例改</div>
+    <div class="m-hint">示例是完整可投的简历，把它换成你的事实即可。</div>
+    <button class="m-btn ghost" id="load-sample">载入示例简历（内容运营）</button>
+  </div>
+  <div class="m-card">
+    <div class="m-title">已有简历？粘贴文字直接改写</div>
+    <div class="m-hint">把 Word / PDF 里的简历文字整段粘进来，工具拆成结构化内容，再按评分建议逐条改。</div>
+    <textarea class="m-area" id="import-text" placeholder="粘贴你现在的简历文本"></textarea>
+    <button class="m-btn primary" id="parse-import">解析并载入</button>
+    <div id="parse-out" class="m-tip"></div>
+  </div>
+</div>
+
+<div class="m-nav">
+  <button class="m-btn ghost" id="prev">上一步</button>
+  <button class="m-btn primary" id="next">下一步</button>
+</div>
+
+<script type="module" src="./mp.js"></script>
+</body>
+</html>

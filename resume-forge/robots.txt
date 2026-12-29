@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /test/
+Disallow: /docs/
+Disallow: /deploy/
+Sitemap: https://kingkong.long-one.run/sitemap.xml

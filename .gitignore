@@ -1,0 +1,11 @@
+*.bak
+*.bak_*
+__pycache__/
+*.pyc
+node_modules/
+*.log
+*.db
+orders.json
+keys.json
+*orders*.json
+*keys*.json

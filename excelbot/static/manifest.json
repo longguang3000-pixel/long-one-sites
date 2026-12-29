@@ -1,0 +1,23 @@
+{
+  "name": "FormulaBot — Excel & Google Sheets formula generator",
+  "short_name": "FormulaBot",
+  "description": "Describe a spreadsheet job in one sentence and get a paste-ready Excel or Google Sheets formula, plus SQL, algorithms and document conversion.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f8fc",
+  "theme_color": "#2f6bff",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "/static/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/static/og.png", "sizes": "1200x630", "type": "image/png", "purpose": "any" },
+    { "src": "/static/og.png", "sizes": "1200x630", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Document converter", "url": "/convert", "description": "PDF, Word, Excel, Markdown, JSON, EPUB and ZIP conversions" },
+    { "name": "Formula library", "url": "/formulas", "description": "Scenario formulas with worked examples" },
+    { "name": "SQL generator", "url": "/sql", "description": "Query templates rewritten for four dialects" }
+  ]
+}

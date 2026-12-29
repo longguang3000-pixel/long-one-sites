@@ -1,0 +1,797 @@
+﻿[
+    {
+        "name":  "VLOOKUP",
+        "note_en":  "The lookup column must be the first column of the range; FALSE gives exact matching, and a column index shifts when columns are inserted.",
+        "example_en":  "=VLOOKUP(\"Alex\",A2:C100,3,FALSE)"
+    },
+    {
+        "name":  "XLOOKUP",
+        "note_en":  "Looks left or right, matches exactly by default, and returns the fourth argument instead of #N/A. Excel 2021/365 and Sheets.",
+        "example_en":  "=XLOOKUP(\"Alex\",A2:A100,B2:B100,\"Not found\")"
+    },
+    {
+        "name":  "INDEX",
+        "note_en":  "Takes a value by row and optional column number; combine with MATCH to resolve both from headers.",
+        "example_en":  "=INDEX(B2:D10,3,2)"
+    },
+    {
+        "name":  "MATCH",
+        "note_en":  "Returns the position of a value in a list; 0 means exact match and works in either direction.",
+        "example_en":  "=MATCH(\"Alex\",A2:A100,0)"
+    },
+    {
+        "name":  "ROWS",
+        "note_en":  "Counts rows in a range or array.",
+        "example_en":  "=ROWS(A1:A10)"
+    },
+    {
+        "name":  "COLUMNS",
+        "note_en":  "Counts columns in a range or array.",
+        "example_en":  "=COLUMNS(A1:C5)"
+    },
+    {
+        "name":  "CELL",
+        "note_en":  "Returns information about a cell, such as its address or format code. Volatile.",
+        "example_en":  "=CELL(\"address\",B5)"
+    },
+    {
+        "name":  "TRANSPOSE",
+        "note_en":  "Flips a range so rows become columns.",
+        "example_en":  "=TRANSPOSE(A1:A5)"
+    },
+    {
+        "name":  "HYPERLINK",
+        "note_en":  "Builds a clickable link from a URL plus a display label.",
+        "example_en":  "=HYPERLINK(\"https://example.com\",\"Site\")"
+    },
+    {
+        "name":  "INDIRECT",
+        "note_en":  "Turns a text address into a real reference. Volatile and does not notice sheet renames until recalculation.",
+        "example_en":  "=INDIRECT(\"A\"\u0026ROW())"
+    },
+    {
+        "name":  "OFFSET",
+        "note_en":  "Returns a range shifted from an anchor, with optional height and width. Volatile, so use it sparingly.",
+        "example_en":  "=OFFSET(A1,1,1,3,2)"
+    },
+    {
+        "name":  "FILTER",
+        "note_en":  "Returns the rows matching a condition and spills them. Give the third argument for an empty result.",
+        "example_en":  "=FILTER(A2:C10,B2:B10=\"East\")"
+    },
+    {
+        "name":  "SORT",
+        "note_en":  "Sorts an array by column index; -1 sorts descending.",
+        "example_en":  "=SORT(A2:C10,2,-1)"
+    },
+    {
+        "name":  "SORTUNIQUE",
+        "note_en":  "Sheets function that returns distinct values already sorted.",
+        "example_en":  "=SORTUNIQUE(B2:B100,1,1)"
+    },
+    {
+        "name":  "UNIQUE",
+        "note_en":  "Returns distinct values from a range; the third argument can keep only values occurring once.",
+        "example_en":  "=UNIQUE(B2:B100)"
+    },
+    {
+        "name":  "SEQUENCE",
+        "note_en":  "Generates a numeric series by rows and columns, with a start and step.",
+        "example_en":  "=SEQUENCE(5,1,10,2)"
+    },
+    {
+        "name":  "TAKE",
+        "note_en":  "Takes the first or last n rows and columns of a spill.",
+        "example_en":  "=TAKE(A2:C100,3)"
+    },
+    {
+        "name":  "DROP",
+        "note_en":  "Removes the first or last n rows and columns of a spill.",
+        "example_en":  "=DROP(A2:C100,2)"
+    },
+    {
+        "name":  "XMATCH",
+        "note_en":  "MATCH with explicit match modes and reverse search; returns a position.",
+        "example_en":  "=XMATCH(\"Alex\",A2:A100)"
+    },
+    {
+        "name":  "ARRAYFORMULA",
+        "note_en":  "Google Sheets only: makes a single-cell formula operate over a range. Unnecessary for SUMIF, SUMIFS and COUNTIF.",
+        "example_en":  "=ARRAYFORMULA(A2:A10*B2:B10)"
+    },
+    {
+        "name":  "SUM",
+        "note_en":  "Adds numbers; text values are ignored, which is why exported text digits give zero totals.",
+        "example_en":  "=SUM(A1:A10)"
+    },
+    {
+        "name":  "SUMIF",
+        "note_en":  "Sum rows matching one condition; the sum range may differ from the criteria range. Text-stored digits are ignored, so clean them first.",
+        "example_en":  "=SUMIF(B2:B100,\"East\",C2:C100)"
+    },
+    {
+        "name":  "SUMIFS",
+        "note_en":  "Sum rows matching several conditions; the sum range comes first, unlike SUMIF.",
+        "example_en":  "=SUMIFS(D2:D100,B2:B100,\"East\",C2:C100,\"\u003e1000\")"
+    },
+    {
+        "name":  "PRODUCT",
+        "note_en":  "Multiplies values; an empty cell is treated as blank rather than zero.",
+        "example_en":  "=PRODUCT(A1:A5)"
+    },
+    {
+        "name":  "ROUND",
+        "note_en":  "Rounds to a fixed number of decimal places as a number, unlike display formatting.",
+        "example_en":  "=ROUND(3.14159,2)"
+    },
+    {
+        "name":  "ROUNDUP",
+        "note_en":  "Rounds away from zero at the given decimal place.",
+        "example_en":  "=ROUNDUP(3.14159,2)"
+    },
+    {
+        "name":  "ROUNDDOWN",
+        "note_en":  "Rounds toward zero at the given decimal place.",
+        "example_en":  "=ROUNDDOWN(3.999,1)"
+    },
+    {
+        "name":  "CEILING",
+        "note_en":  "Rounds up to the nearest multiple of a significance value.",
+        "example_en":  "=CEILING(7.2,1)"
+    },
+    {
+        "name":  "FLOOR",
+        "note_en":  "Rounds down to the nearest multiple of a significance value.",
+        "example_en":  "=FLOOR(7.8,0.5)"
+    },
+    {
+        "name":  "INT",
+        "note_en":  "Truncates to an integer, rounding down toward negative infinity for negatives.",
+        "example_en":  "=INT(8.9)"
+    },
+    {
+        "name":  "ABS",
+        "note_en":  "Returns the magnitude without a sign.",
+        "example_en":  "=ABS(-7)"
+    },
+    {
+        "name":  "POWER",
+        "note_en":  "Raises a base to an exponent.",
+        "example_en":  "=POWER(2,10)"
+    },
+    {
+        "name":  "SQRT",
+        "note_en":  "Square root; a negative argument returns #NUM!.",
+        "example_en":  "=SQRT(16)"
+    },
+    {
+        "name":  "MOD",
+        "note_en":  "Remainder after division; useful for alternating rows and cycle checks.",
+        "example_en":  "=MOD(10,3)"
+    },
+    {
+        "name":  "SUMPRODUCT",
+        "note_en":  "Multiplies arrays element by element and adds the result; carries boolean conditions and OR logic.",
+        "example_en":  "=SUMPRODUCT(B2:B10,C2:C10)"
+    },
+    {
+        "name":  "SUMSQ",
+        "note_en":  "Sum of squares.",
+        "example_en":  "=SUMSQ(A1:A5)"
+    },
+    {
+        "name":  "AGGREGATE",
+        "note_en":  "Aggregates with options to ignore hidden rows and errors; 9 is SUM, 6 ignores errors.",
+        "example_en":  "=AGGREGATE(9,6,B2:B100)"
+    },
+    {
+        "name":  "SUBTOTAL",
+        "note_en":  "Aggregates only visible rows after filtering; function 9 is SUM, 100 excludes nested subtotals.",
+        "example_en":  "=SUBTOTAL(9,B2:B100)"
+    },
+    {
+        "name":  "RANK.EQ",
+        "note_en":  "Rank within a range; ties share a rank and the next rank is skipped.",
+        "example_en":  "=RANK.EQ(B2,B2:B100,0)"
+    },
+    {
+        "name":  "RANK.AVG",
+        "note_en":  "Average rank for ties.",
+        "example_en":  "=RANK.AVG(B2,B2:B100,0)"
+    },
+    {
+        "name":  "LARGE",
+        "note_en":  "The k-th largest value; drive it with ROW for a top-n list.",
+        "example_en":  "=LARGE(B2:B100,2)"
+    },
+    {
+        "name":  "SMALL",
+        "note_en":  "The k-th smallest value.",
+        "example_en":  "=SMALL(B2:B100,3)"
+    },
+    {
+        "name":  "MEDIAN",
+        "note_en":  "Middle value, robust against a single outlier.",
+        "example_en":  "=MEDIAN(B2:B100)"
+    },
+    {
+        "name":  "MODE",
+        "note_en":  "Most frequent value; returns #N/A when no value repeats.",
+        "example_en":  "=MODE(B2:B100)"
+    },
+    {
+        "name":  "MULT",
+        "note_en":  "Google Sheets multiplication of two values.",
+        "example_en":  "=MULT(A1,B1)"
+    },
+    {
+        "name":  "EXP",
+        "note_en":  "E raised to a power.",
+        "example_en":  "=EXP(2)"
+    },
+    {
+        "name":  "LN",
+        "note_en":  "Natural logarithm; zero or negative arguments return #NUM!.",
+        "example_en":  "=LN(10)"
+    },
+    {
+        "name":  "LOG10",
+        "note_en":  "Base-10 logarithm.",
+        "example_en":  "=LOG10(100)"
+    },
+    {
+        "name":  "COUNT",
+        "note_en":  "Counts numeric cells only, so text digits are excluded.",
+        "example_en":  "=COUNT(A1:A20)"
+    },
+    {
+        "name":  "COUNTA",
+        "note_en":  "Counts non-empty cells including text and formula results.",
+        "example_en":  "=COUNTA(A1:A20)"
+    },
+    {
+        "name":  "COUNTIF",
+        "note_en":  "Counts cells matching one condition; operators go inside the criterion string.",
+        "example_en":  "=COUNTIF(B2:B100,\"East\")"
+    },
+    {
+        "name":  "COUNTIFS",
+        "note_en":  "Counts rows where all conditions match.",
+        "example_en":  "=COUNTIFS(B2:B100,\"East\",C2:C100,\"\u003e1000\")"
+    },
+    {
+        "name":  "COUNTBLANK",
+        "note_en":  "Counts empty cells; a formula returning an empty string counts as blank here.",
+        "example_en":  "=COUNTBLANK(A1:A20)"
+    },
+    {
+        "name":  "AVERAGE",
+        "note_en":  "Mean of numeric cells; text values are skipped, and blanks do not count toward the divisor.",
+        "example_en":  "=AVERAGE(B2:B100)"
+    },
+    {
+        "name":  "AVERAGEIF",
+        "note_en":  "Mean over rows matching one condition.",
+        "example_en":  "=AVERAGEIF(B2:B100,\"East\",C2:C100)"
+    },
+    {
+        "name":  "AVERAGEIFS",
+        "note_en":  "Mean over rows matching several conditions; the average range comes first.",
+        "example_en":  "=AVERAGEIFS(D2:D100,B2:B100,\"East\",C2:C100,\"\u003e1000\")"
+    },
+    {
+        "name":  "MAX",
+        "note_en":  "Largest numeric value; text is ignored.",
+        "example_en":  "=MAX(B2:B100)"
+    },
+    {
+        "name":  "MIN",
+        "note_en":  "Smallest numeric value.",
+        "example_en":  "=MIN(B2:B100)"
+    },
+    {
+        "name":  "MAXIFS",
+        "note_en":  "Largest value among rows matching conditions. Excel 2016 and later.",
+        "example_en":  "=MAXIFS(D2:D100,B2:B100,\"East\")"
+    },
+    {
+        "name":  "MINIFS",
+        "note_en":  "Smallest value among rows matching conditions.",
+        "example_en":  "=MINIFS(D2:D100,B2:B100,\"East\")"
+    },
+    {
+        "name":  "STDEV",
+        "note_en":  "Sample standard deviation, treating the range as a sample.",
+        "example_en":  "=STDEV(B2:B100)"
+    },
+    {
+        "name":  "STDEV.P",
+        "note_en":  "Population standard deviation.",
+        "example_en":  "=STDEV.P(B2:B100)"
+    },
+    {
+        "name":  "VAR",
+        "note_en":  "Sample variance.",
+        "example_en":  "=VAR(B2:B100)"
+    },
+    {
+        "name":  "VAR.P",
+        "note_en":  "Population variance.",
+        "example_en":  "=VAR.P(B2:B100)"
+    },
+    {
+        "name":  "PERCENTILE",
+        "note_en":  "Value at a percentile, inclusive of both endpoints; QUARTILE.INC gives the four cuts.",
+        "example_en":  "=PERCENTILE(B2:B100,0.9)"
+    },
+    {
+        "name":  "TEXT",
+        "note_en":  "Returns formatted text, not a number. 0 pads digits, # prints significant digits, percent codes multiply by 100.",
+        "example_en":  "=TEXT(A1,\"yyyy-mm-dd\")"
+    },
+    {
+        "name":  "CONCATENATE",
+        "note_en":  "Legacy join; use the \u0026 operator or TEXTJOIN instead.",
+        "example_en":  "=CONCATENATE(A1,\" \",B1)"
+    },
+    {
+        "name":  "TEXTJOIN",
+        "note_en":  "Joins values with a delimiter and can skip blanks; takes ranges directly.",
+        "example_en":  "=TEXTJOIN(\",\",TRUE,B2:B10)"
+    },
+    {
+        "name":  "LEFT",
+        "note_en":  "Takes characters from the start; positions break when the layout changes.",
+        "example_en":  "=LEFT(A1,3)"
+    },
+    {
+        "name":  "RIGHT",
+        "note_en":  "Takes characters from the end.",
+        "example_en":  "=RIGHT(A1,4)"
+    },
+    {
+        "name":  "MID",
+        "note_en":  "Takes a span starting at a position; pair it with FIND for delimiter-based extraction.",
+        "example_en":  "=MID(A1,2,3)"
+    },
+    {
+        "name":  "LEN",
+        "note_en":  "Counts characters including invisible ones, so clean before counting.",
+        "example_en":  "=LEN(A1)"
+    },
+    {
+        "name":  "TRIM",
+        "note_en":  "Removes leading, trailing and repeated spaces; does not remove non-breaking spaces.",
+        "example_en":  "=TRIM(A1)"
+    },
+    {
+        "name":  "CLEAN",
+        "note_en":  "Removes non-printable characters carried by exports.",
+        "example_en":  "=CLEAN(A1)"
+    },
+    {
+        "name":  "PROPER",
+        "note_en":  "Capitalises each word, which also lowercases acronyms.",
+        "example_en":  "=PROPER(\"hello world\")"
+    },
+    {
+        "name":  "UPPER",
+        "note_en":  "Upper case.",
+        "example_en":  "=UPPER(A1)"
+    },
+    {
+        "name":  "LOWER",
+        "note_en":  "Lower case.",
+        "example_en":  "=LOWER(A1)"
+    },
+    {
+        "name":  "REPLACE",
+        "note_en":  "Replaces characters at a fixed position rather than by content.",
+        "example_en":  "=REPLACE(A1,1,3,\"XYZ\")"
+    },
+    {
+        "name":  "SUBSTITUTE",
+        "note_en":  "Replaces literal text, optionally the nth occurrence. No wildcards; use CHAR(160) for non-breaking spaces.",
+        "example_en":  "=SUBSTITUTE(A1,\"Ltd\",\"Inc\")"
+    },
+    {
+        "name":  "VALUE",
+        "note_en":  "Converts a numeric string to a number; fails on strings that still contain noise.",
+        "example_en":  "=VALUE(\"1,234\")"
+    },
+    {
+        "name":  "FIND",
+        "note_en":  "Case-sensitive position of a substring; returns #VALUE! when absent, so guard it.",
+        "example_en":  "=FIND(\"-\",A1)"
+    },
+    {
+        "name":  "SEARCH",
+        "note_en":  "Case-insensitive position and accepts wildcards on Excel.",
+        "example_en":  "=SEARCH(\"-\",A1)"
+    },
+    {
+        "name":  "EXACT",
+        "note_en":  "TRUE only when two strings match character for character, including case.",
+        "example_en":  "=EXACT(A1,B1)"
+    },
+    {
+        "name":  "CODE",
+        "note_en":  "Character code of the first character; used to detect hidden characters.",
+        "example_en":  "=CODE(\"A\")"
+    },
+    {
+        "name":  "T",
+        "note_en":  "Returns the text if the value is text, otherwise an empty string.",
+        "example_en":  "=T(A1)"
+    },
+    {
+        "name":  "IF",
+        "note_en":  "Branches on a condition; nesting past three levels reads badly, so use IFS or a LOOKUP boundary array.",
+        "example_en":  "=IF(B2\u003e=60,\"Pass\",\"Fail\")"
+    },
+    {
+        "name":  "IFS",
+        "note_en":  "Picks the first true test; end with TRUE as the catch-all. Excel 2016 and later.",
+        "example_en":  "=IFS(B2\u003e=90,\"A\",B2\u003e=60,\"C\",TRUE,\"F\")"
+    },
+    {
+        "name":  "IFERROR",
+        "note_en":  "Returns a fallback for any error. Fix the cause before guarding.",
+        "example_en":  "=IFERROR(VLOOKUP(A2,D2:F100,3,FALSE),\"n/a\")"
+    },
+    {
+        "name":  "IFNA",
+        "note_en":  "Catches only #N/A, leaving other errors visible for diagnosis.",
+        "example_en":  "=IFNA(MATCH(A2,B2:B100,0),0)"
+    },
+    {
+        "name":  "AND",
+        "note_en":  "TRUE when every argument is true.",
+        "example_en":  "=AND(B2\u003e0,C2\u003e0)"
+    },
+    {
+        "name":  "OR",
+        "note_en":  "TRUE when any argument is true.",
+        "example_en":  "=OR(B2=\"East\",C2=\"South\")"
+    },
+    {
+        "name":  "NOT",
+        "note_en":  "Inverts a logical value.",
+        "example_en":  "=NOT(ISBLANK(A1))"
+    },
+    {
+        "name":  "ISBLANK",
+        "note_en":  "TRUE for an empty cell; a formula returning an empty string is not blank.",
+        "example_en":  "=ISBLANK(A1)"
+    },
+    {
+        "name":  "ISNUMBER",
+        "note_en":  "TRUE for numbers; the fastest check for text-stored digits.",
+        "example_en":  "=ISNUMBER(A1)"
+    },
+    {
+        "name":  "ISTEXT",
+        "note_en":  "TRUE for text values.",
+        "example_en":  "=ISTEXT(A1)"
+    },
+    {
+        "name":  "ISERROR",
+        "note_en":  "TRUE for any error value.",
+        "example_en":  "=ISERROR(A1/B2)"
+    },
+    {
+        "name":  "ISODD",
+        "note_en":  "TRUE for odd integers.",
+        "example_en":  "=ISODD(A1)"
+    },
+    {
+        "name":  "ISEVEN",
+        "note_en":  "TRUE for even integers.",
+        "example_en":  "=ISEVEN(A1)"
+    },
+    {
+        "name":  "ERROR.TYPE",
+        "note_en":  "Returns a number identifying which error value is present.",
+        "example_en":  "=ERROR.TYPE(A1)"
+    },
+    {
+        "name":  "SWITCH",
+        "note_en":  "Matches an expression against several values with a default result. Excel 2016 and later.",
+        "example_en":  "=SWITCH(A1,\"A\",1,\"B\",2,0)"
+    },
+    {
+        "name":  "TODAY",
+        "note_en":  "Returns today as a date serial. Volatile: any edit recalculates the sheet, so keep it in one cell.",
+        "example_en":  "=TODAY()"
+    },
+    {
+        "name":  "NOW",
+        "note_en":  "Returns date and time. Volatile.",
+        "example_en":  "=NOW()"
+    },
+    {
+        "name":  "DATE",
+        "note_en":  "Builds a date from year, month and day; use it in criteria instead of date strings.",
+        "example_en":  "=DATE(2026,12,7)"
+    },
+    {
+        "name":  "DATEVALUE",
+        "note_en":  "Converts a date written as text into a serial; depends on locale.",
+        "example_en":  "=DATEVALUE(\"2026-12-07\")"
+    },
+    {
+        "name":  "YEAR",
+        "note_en":  "Extracts the year from a serial.",
+        "example_en":  "=YEAR(A1)"
+    },
+    {
+        "name":  "MONTH",
+        "note_en":  "Extracts the month number.",
+        "example_en":  "=MONTH(A1)"
+    },
+    {
+        "name":  "DAY",
+        "note_en":  "Extracts the day of month.",
+        "example_en":  "=DAY(A1)"
+    },
+    {
+        "name":  "HOUR",
+        "note_en":  "Extracts the hour from a datetime.",
+        "example_en":  "=HOUR(A1)"
+    },
+    {
+        "name":  "WEEKDAY",
+        "note_en":  "Day-of-week number; return type 2 makes Monday 1.",
+        "example_en":  "=WEEKDAY(A1,2)"
+    },
+    {
+        "name":  "WEEKNUM",
+        "note_en":  "Week number within the year; return type selects the convention.",
+        "example_en":  "=WEEKNUM(A1,2)"
+    },
+    {
+        "name":  "EOMONTH",
+        "note_en":  "Last day of the month offset by a number of months; 0 is the current month.",
+        "example_en":  "=EOMONTH(A1,3)"
+    },
+    {
+        "name":  "DATEDIF",
+        "note_en":  "Difference in years, months or days. YD is undocumented but useful; a reversed order returns #NUM!.",
+        "example_en":  "=DATEDIF(A1,B1,\"Y\")"
+    },
+    {
+        "name":  "EDATE",
+        "note_en":  "Moves whole months forward or back, keeping the day of month.",
+        "example_en":  "=EDATE(A1,2)"
+    },
+    {
+        "name":  "NETWORKDAYS",
+        "note_en":  "Workdays between two dates, with an optional holiday range.",
+        "example_en":  "=NETWORKDAYS(A1,B1,H2:H10)"
+    },
+    {
+        "name":  "WORKDAY",
+        "note_en":  "The date n business days after a start date.",
+        "example_en":  "=WORKDAY(A1,10,H2:H10)"
+    },
+    {
+        "name":  "PMT",
+        "note_en":  "Periodic payment for a loan: monthly rate, number of periods, and principal entered negative for a positive result.",
+        "example_en":  "=PMT(0.05/12,60,-100000)"
+    },
+    {
+        "name":  "PV",
+        "note_en":  "Present value of a series of payments.",
+        "example_en":  "=PV(0.05/12,60,1500)"
+    },
+    {
+        "name":  "FV",
+        "note_en":  "Future value of payments plus an initial balance.",
+        "example_en":  "=FV(0.04/12,36,1000,-20000)"
+    },
+    {
+        "name":  "PPMT",
+        "note_en":  "Principal part of a single payment in a given period.",
+        "example_en":  "=PPMT(0.05/12,60,-100000,1)"
+    },
+    {
+        "name":  "IPMT",
+        "note_en":  "Interest part of a single payment in a given period.",
+        "example_en":  "=IPMT(0.05/12,60,-100000,1)"
+    },
+    {
+        "name":  "NPV",
+        "note_en":  "Discounts a cash-flow range one period ahead; subtract the upfront cost outside the function.",
+        "example_en":  "=NPV(0.08,B2:B10)-50000"
+    },
+    {
+        "name":  "IRR",
+        "note_en":  "Internal rate of return; cash flows must include both signs or it returns #NUM!.",
+        "example_en":  "=IRR(B2:B10)"
+    },
+    {
+        "name":  "MIRR",
+        "note_en":  "Modified internal rate using separate finance and reinvest rates.",
+        "example_en":  "=MIRR(B2:B10,0.1,0.08)"
+    },
+    {
+        "name":  "RATE",
+        "note_en":  "Solves the periodic rate for a known payment and term.",
+        "example_en":  "=RATE(60,1500,-100000)"
+    },
+    {
+        "name":  "CUMPRINC",
+        "note_en":  "Cumulative principal repaid between two periods.",
+        "example_en":  "=CUMPRINC(0.05/12,60,-100000,1,12,1)"
+    },
+    {
+        "name":  "CUMIPMT",
+        "note_en":  "Cumulative interest paid between two periods.",
+        "example_en":  "=CUMIPMT(0.05/12,60,-100000,1,12,1)"
+    },
+    {
+        "name":  "SLN",
+        "note_en":  "Straight-line depreciation per period.",
+        "example_en":  "=SLN(50000,5000,5)"
+    },
+    {
+        "name":  "INFORMATION",
+        "note_en":  "Google Sheets: reports cell properties such as whether it is blank or an error.",
+        "example_en":  "=INFORMATION(1,A1)"
+    },
+    {
+        "name":  "ISREF",
+        "note_en":  "TRUE when the argument is a reference.",
+        "example_en":  "=ISREF(A1)"
+    },
+    {
+        "name":  "LAMBDA",
+        "note_en":  "Defines a reusable function from parameters and an expression; Excel 365.",
+        "example_en":  "=LAMBDA(x,y,x+y)(3,4)"
+    },
+    {
+        "name":  "MAKEARRAY",
+        "note_en":  "Builds a two-dimensional array by calling a LAMBDA for each cell.",
+        "example_en":  "=MAKEARRAY(3,2,LAMBDA(r,c,r*c))"
+    },
+    {
+        "name":  "BYROW",
+        "note_en":  "Applies a LAMBDA to each row and returns one result per row.",
+        "example_en":  "=BYROW(A2:C10,LAMBDA(row,SUM(row)))"
+    },
+    {
+        "name":  "ISNA",
+        "note_en":  "Checks for #N/A only; use ISERROR for every other error. Narrower than IFERROR, which also swallows #REF! and #VALUE!.",
+        "example_en":  "=IF(ISNA(VLOOKUP(E2,A2:C100,3,FALSE)),\"not found\",VLOOKUP(E2,A2:C100,3,FALSE))"
+    },
+    {
+        "name":  "CHAR",
+        "note_en":  "Codes 65-90 are uppercase letters, 97-122 lowercase, 48-57 digits. Code 160 is a non-breaking space that TRIM leaves behind - strip it with SUBSTITUTE(A2,CHAR(160),\"\").",
+        "example_en":  "=CHAR(65)\u0026\"-\"\u0026CHAR(97)"
+    },
+    {
+        "name":  "TRUNC",
+        "note_en":  "Truncation, not rounding: TRUNC gives 12.98 while ROUND gives 12.99. Negative numbers truncate toward zero, so TRUNC(-3.7) is -3. Use it for billable hours.",
+        "example_en":  "=TRUNC(12.987,2)"
+    },
+    {
+        "name":  "SORTBY",
+        "note_en":  "Sorts by another column while returning the original columns; the result spills. The sort array must be the same length as the data. Google Sheets only has SORT.",
+        "example_en":  "=SORTBY(A2:C40,C2:C40,-1)"
+    },
+    {
+        "name":  "SCAN",
+        "note_en":  "Accumulates step by step and replaces a helper column of running totals: _1 is the running value, _2 the current one. Pair it with a LAMBDA for a rolling maximum. Not in Sheets.",
+        "example_en":  "=SCAN(+,B2:B10,0)"
+    },
+    {
+        "name":  "TEXTSPLIT",
+        "note_en":  "Splits into columns and spills. Several delimiters can be given and any of them splits; when none is found the whole string comes back as one column. Sheets uses SPLIT.",
+        "example_en":  "=TEXTSPLIT(\"a,b,c\",\",\")"
+    },
+    {
+        "name":  "TEXTAFTER",
+        "note_en":  "Everything after the delimiter. Returns #N/A when the delimiter is absent, so wrap it in IFERROR; instance_num=-1 takes the last segment of a date string.",
+        "example_en":  "=TEXTAFTER(B2,\"-\")"
+    },
+    {
+        "name":  "TEXTBEFORE",
+        "note_en":  "Everything before the delimiter. Pick which occurrence with instance_num when the delimiter appears more than once, and wrap in IFERROR for a default value.",
+        "example_en":  "=TEXTBEFORE(B2,\"-\")"
+    },
+    {
+        "name":  "CONCAT",
+        "note_en":  "Same as \u0026 but it also accepts a whole range, which \u0026 cannot do. CONCATENATE is the old name and still works.",
+        "example_en":  "=CONCAT(A2,\" \",B2)"
+    },
+    {
+        "name":  "NUMBERVALUE",
+        "note_en":  "Declares the decimal and group separators explicitly, so amounts imported from another locale parse correctly. VALUE returns #VALUE! on a thousands separator. Sheets has no equivalent; strip separators with SUBSTITUTE first.",
+        "example_en":  "=NUMBERVALUE(\"1.234,56\",\",\",\".\")"
+    },
+    {
+        "name":  "ROW",
+        "note_en":  "Returns the row number. Combine with MATCH to report where a lookup landed: =ROW(INDEX(A:A,MATCH(E2,A:A,0))). With no argument it depends on the formula\u0027s own position and is volatile.",
+        "example_en":  "=ROW(A42)"
+    },
+    {
+        "name":  "COLUMN",
+        "note_en":  "Returns the column number, A being 1. Pair it with MATCH to find a header\u0027s position and hand that number to INDEX. Volatile when the argument is omitted.",
+        "example_en":  "=COLUMN(C4)"
+    },
+    {
+        "name":  "ADDRESS",
+        "note_en":  "Builds a reference as text ($B$3) and hands it to INDIRECT for dynamic references. abs_num=4 omits the dollar signs; pass the sheet name as the fifth argument.",
+        "example_en":  "=ADDRESS(3,2,4)"
+    },
+    {
+        "name":  "FORMULATEXT",
+        "note_en":  "Reads a formula back as text, useful for reviewing a template or spotting a wrong form. Returns #N/A when the cell holds no formula or the formula is hidden. Not available in Sheets.",
+        "example_en":  "=FORMULATEXT(B10)"
+    },
+    {
+        "name":  "ISFORMULA",
+        "note_en":  "The argument must be a cell reference, not a formula. Use it to separate typed values from computed ones when auditing which cells were hand-edited. Works in Sheets.",
+        "example_en":  "=IF(ISFORMULA(B10),\"formula\",\"value\")"
+    },
+    {
+        "name":  "QUARTILE.INC",
+        "note_en":  "Inclusive quartile algorithm, the same as the legacy QUARTILE. QUARTILE.EXC excludes the endpoints and can give a different answer, so state which one a report used. Sheets has only QUARTILE.",
+        "example_en":  "=QUARTILE.INC(C2:C200,3)"
+    },
+    {
+        "name":  "MODE.SNGL",
+        "note_en":  "Returns a single mode. Use MODE.MULT when several values tie. With no repeated value it returns #N/A, which is not zero. Sheets has only MODE.",
+        "example_en":  "=MODE.SNGL(B2:B100)"
+    },
+    {
+        "name":  "CHOOSE",
+        "note_en":  "An index beyond the candidate list returns #REF!. It can also select a column: =CHOOSE(3,A:C) reads the third column, which is how month switching is usually built.",
+        "example_en":  "=CHOOSE(2,\"Jan\",\"Feb\",\"Mar\")"
+    },
+    {
+        "name":  "TOCOL",
+        "note_en":  "Flattens a two-dimensional range into one spilled column; TOROW flattens into a row. ignore=1 skips blanks and ignore=2 skips errors. Combine with TEXTJOIN to turn a block into one string.",
+        "example_en":  "=TOCOL(A2:C20)"
+    },
+    {
+        "name":  "CHOOSECOLS",
+        "note_en":  "Picks columns by position and spills. Positions drift when a column is inserted, so locate by header with INDEX when the sheet will be edited. CHOOSEROWS picks rows.",
+        "example_en":  "=CHOOSECOLS(A2:D50,1,3)"
+    },
+    {
+        "name":  "SPLIT",
+        "note_en":  "Sheets only; Excel uses TEXTSPLIT. In regex mode \\s+ splits on any whitespace and [\\n]+ splits multi-line text. The parts stay text, so wrap in VALUE before calculating.",
+        "example_en":  "=SPLIT(B2,\",\")"
+    },
+    {
+        "name":  "REGEXMATCH",
+        "note_en":  "Sheets only, returns TRUE or FALSE - the usual way to validate codes, phone numbers and email shapes. Excel has no regex match; SEARCH with wildcards is only an approximation.",
+        "example_en":  "=IF(REGEXMATCH(A2,\"^[0-9]{3}-[0-9]{4}$\"),\"valid\",\"invalid\")"
+    },
+    {
+        "name":  "REGEXREPLACE",
+        "note_en":  "Sheets only. Strips every non-digit, then VALUE makes the result summable. Excel needs one SUBSTITUTE call per separator, which gets long when several characters appear.",
+        "example_en":  "=REGEXREPLACE(A2,\"[^0-9]\",\"\")"
+    },
+    {
+        "name":  "COUNTUNIQUE",
+        "note_en":  "Sheets only; counts distinct values directly. The Excel equivalent is SUMPRODUCT(1/COUNTIF(B2:B200,B2:B200)), which returns #DIV/0! if the range contains blank cells.",
+        "example_en":  "=COUNTUNIQUE(B2:B200)"
+    },
+    {
+        "name":  "IMPORTRANGE",
+        "note_en":  "Sheets only; the first use needs an allow-access click. The import is a spilled range, not a single cell. Excel\u0027s cross-workbook form is =\u0027[Book.xlsx]Sheet1\u0027!A1.",
+        "example_en":  "=IMPORTRANGE(\"https://docs.google.com/spreadsheets/d/FILE_ID\",\"Sales!A2:C100\")"
+    },
+    {
+        "name":  "ORD",
+        "note_en":  "Sheets only; returns the character code of the first character, and with CHAR it can do a simple shift. Excel\u0027s counterpart is CODE().",
+        "example_en":  "=ORD(A1)"
+    },
+    {
+        "name":  "MINUTE",
+        "note_en":  "Sheets only; returns 0-59. HOUR and SECOND exist there too. Excel has no MINUTE - read minutes with TEXT(NOW(),\"mm\") while HOUR does work.",
+        "example_en":  "=MINUTE(NOW())"
+    }
+]

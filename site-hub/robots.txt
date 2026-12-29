@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://long-one.run/sitemap.xml

@@ -1,0 +1,29 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0f131b"/>
+  <rect x="60" y="60" width="480" height="510" rx="14" fill="#ffffff"/>
+  <rect x="96" y="96" width="200" height="26" rx="4" fill="#0f131b"/>
+  <rect x="96" y="132" width="140" height="12" rx="3" fill="#2563eb"/>
+  <rect x="96" y="160" width="360" height="8" rx="3" fill="#d8dde5"/>
+  <rect x="96" y="176" width="330" height="8" rx="3" fill="#d8dde5"/>
+  <rect x="96" y="208" width="120" height="14" rx="3" fill="#2563eb"/>
+  <rect x="96" y="232" width="380" height="8" rx="3" fill="#c9d1dc"/>
+  <rect x="96" y="248" width="360" height="8" rx="3" fill="#c9d1dc"/>
+  <rect x="96" y="264" width="300" height="8" rx="3" fill="#c9d1dc"/>
+  <rect x="96" y="300" width="120" height="14" rx="3" fill="#2563eb"/>
+  <rect x="96" y="324" width="390" height="8" rx="3" fill="#c9d1dc"/>
+  <rect x="96" y="340" width="340" height="8" rx="3" fill="#c9d1dc"/>
+  <rect x="96" y="376" width="120" height="14" rx="3" fill="#2563eb"/>
+  <rect x="96" y="400" width="360" height="8" rx="3" fill="#c9d1dc"/>
+  <rect x="96" y="416" width="280" height="8" rx="3" fill="#c9d1dc"/>
+  <text x="600" y="150" font-family="Microsoft YaHei, sans-serif" font-size="56" font-weight="700" fill="#ffffff">不会写简历，不是不会工作</text>
+  <text x="600" y="215" font-family="Microsoft YaHei, sans-serif" font-size="26" fill="#a9b4c4">把脑子里的事实，变成 HR 与 ATS 读得懂的一页纸</text>
+  <text x="600" y="285" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#e6ebf2">免费 · 无需注册 · 数据只存本机</text>
+  <rect x="600" y="320" width="240" height="60" rx="12" fill="url(#g)"/>
+  <text x="636" y="358" font-family="Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#ffffff">开始做简历</text>
+  <text x="600" y="430" font-family="Microsoft YaHei, sans-serif" font-size="18" fill="#8b939f">评分 · JD 关键词匹配 · PDF/DOCX/PNG 导出</text>
+</svg>

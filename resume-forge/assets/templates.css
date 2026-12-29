@@ -1,0 +1,87 @@
+/* ============================================================
+ * ResumeForge 简历模板（6 套）· 单栏 ATS 友好 · A4 打印安全
+ * ============================================================ */
+
+:root {
+  --ink: #14161a;
+  --ink-soft: #4a505b;
+  --ink-faint: #8b939f;
+  --rule: #d8dde5;
+  --paper: #ffffff;
+}
+
+.rf-doc {
+  --accent: #2563eb;
+  background: var(--paper);
+  color: var(--ink);
+  width: 210mm;
+  min-height: 297mm;
+  padding: 18mm 16mm;
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.55;
+  box-shadow: 0 10px 40px rgba(15, 20, 30, .12);
+  border: 1px solid var(--rule);
+}
+
+.rf-doc * { box-sizing: border-box; }
+
+.rf-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--accent); }
+.rf-name { margin: 0; font-size: 26pt; font-weight: 700; letter-spacing: .5px; }
+.rf-title { margin: 4px 0 0; font-size: 12pt; color: var(--accent); font-weight: 600; }
+.rf-contact { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 9.5pt; color: var(--ink-soft); text-align: right; max-width: 60%; }
+
+.rf-sec { margin-top: 16px; }
+.rf-h { margin: 0 0 8px; font-size: 11.5pt; font-weight: 700; color: var(--accent); letter-spacing: 1.2px; text-transform: uppercase; }
+.rf-p { margin: 0; color: var(--ink-soft); }
+.rf-meta { margin: 2px 0 0; font-size: 9pt; color: var(--ink-faint); }
+.rf-impact { margin: 4px 0 0; font-size: 10pt; color: var(--accent); font-weight: 600; }
+
+.rf-item { margin-bottom: 11px; }
+.rf-row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.rf-strong { font-weight: 650; }
+.rf-org { color: var(--ink-soft); font-weight: 500; }
+.rf-date { font-size: 9pt; color: var(--ink-faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.rf-ul { margin: 5px 0 0; padding-left: 15px; }
+.rf-ul li { margin: 3px 0; color: var(--ink); }
+
+.rf-tags { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px; }
+.rf-tags span { font-size: 8.5pt; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 3px; padding: 1px 6px; }
+
+.rf-skill-grid { display: grid; gap: 6px; }
+.rf-skill-group { display: grid; grid-template-columns: 90px 1fr; gap: 10px; }
+.rf-skill-name { font-weight: 650; color: var(--ink); }
+.rf-skill-list { color: var(--ink-soft); }
+
+/* ---------- 模板差异 ---------- */
+
+.rf-tpl-editorial { font-family: "Noto Serif SC", "Songti SC", Georgia, serif; }
+.rf-tpl-editorial .rf-name { font-size: 24pt; letter-spacing: 2px; }
+.rf-tpl-editorial .rf-h { text-transform: none; letter-spacing: 3px; font-family: "Microsoft YaHei", sans-serif; font-size: 10pt; }
+.rf-tpl-editorial .rf-head { border-bottom: 1px solid var(--ink); }
+
+.rf-tpl-classic { --accent: #1f2d3d; }
+.rf-tpl-classic .rf-head { border-bottom: 3px double var(--accent); }
+.rf-tpl-classic .rf-h { color: var(--ink); border-left: 4px solid var(--accent); padding-left: 8px; text-transform: none; letter-spacing: 2px; }
+
+.rf-tpl-compact { font-size: 9.6pt; padding: 14mm 14mm; }
+.rf-tpl-compact .rf-item { margin-bottom: 8px; }
+.rf-tpl-compact .rf-skill-grid { grid-template-columns: 1fr 1fr; }
+.rf-tpl-compact .rf-name { font-size: 22pt; }
+
+.rf-tpl-tech .rf-sec { border-left: 2px solid color-mix(in srgb, var(--accent) 22%, transparent); padding-left: 12px; }
+.rf-tpl-tech .rf-ul li { font-size: 10pt; }
+.rf-tpl-tech .rf-tags span { font-family: ui-monospace, Consolas, monospace; }
+
+.rf-tpl-fresh .rf-head { border-bottom: none; padding-bottom: 4px; }
+.rf-tpl-fresh .rf-sec:first-of-type { background: color-mix(in srgb, var(--accent) 8%, #fff); padding: 10px 12px; border-radius: 6px; }
+.rf-tpl-fresh .rf-h { font-size: 10.5pt; }
+
+/* ---------- 打印 ---------- */
+
+@media print {
+  .rf-doc { box-shadow: none; border: 0; width: auto; min-height: 0; padding: 0; }
+  .rf-item { break-inside: avoid; }
+  .rf-sec { break-inside: avoid; }
+}

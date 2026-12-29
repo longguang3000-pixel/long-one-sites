@@ -1,0 +1,15 @@
+﻿[
+ {"code":"#N/A","title":"找不到匹配值","cause":"VLOOKUP/MATCH 找不到目标，或查找值带空格、类型不一致（文本 1001 与数值 1001）。","fix":"包一层 IFERROR，并统一类型与去空格：=IFERROR(VLOOKUP(TRIM(A2),B:C,2,FALSE),\"未找到\")","example":"=IFERROR(VLOOKUP(E2,A:C,2,FALSE),\"未找到\")"},
+ {"code":"#VALUE!","title":"类型不匹配","cause":"文本与数值混算，或把数组公式当普通公式提交。","fix":"先转数值再运算：=VALUE(TRIM(CLEAN(A2)))*B2；旧 Excel 数组公式用 Ctrl+Shift+Enter。","example":"=VALUE(TRIM(CLEAN(A2)))*B2"},
+ {"code":"#REF!","title":"引用无效","cause":"删除或移动了被引用的行列，或跨工作簿引用失效。","fix":"重建引用；避免整列引用被删列影响，改用命名区域：=SUM(金额列)","example":"=SUM('Sheet2'!B:B)"},
+ {"code":"#DIV/0!","title":"除以零","cause":"分母为 0 或空。","fix":"判断分母或用 IFERROR：=IF(B2=0,\"\",A2/B2)","example":"=IFERROR(A2/B2,\"\")"},
+ {"code":"#NAME?","title":"函数名不认识","cause":"函数名拼错，或用了当前版本没有的函数（如 IFS、XLOOKUP 在旧 Excel）。","fix":"改正拼写；旧版本改用兼容写法：=IF(C2>=90,\"优\",IF(C2>=60,\"及格\",\"不及格\"))","example":"=IF(C2>=60,\"及格\",\"不及格\")"},
+ {"code":"#NULL!","title":"交集为空","cause":"写了两个不相交区域的交集，如 =A1:B2 C3:D4（空格是交集运算符）。","fix":"改成逗号或显式区域：=SUM(A1:B2,C3:D4)","example":"=SUM(A1:B2,C3:D4)"},
+ {"code":"#NUM!","title":"数值不合法","cause":"DATEDIF 结束早于开始、IRR 现金流无正负、PMT 参数越界。","fix":"校正顺序或现金流符号：=DATEDIF(B2,C2,\"D\") 需 C2≥B2","example":"=DATEDIF(B2,C2,\"D\")"},
+ {"code":"#SPILL!","title":"溢出区域被占用","cause":"动态数组结果要展开的空间里有内容。","fix":"清空被占用单元格，或用 INDEX 取单个值：=INDEX(FILTER(A:C,B:B=\"销售\"),1)","example":"=INDEX(FILTER(A2:C50,B2:B50=\"销售\"),1)"},
+ {"code":"#CALM!","title":"数组结果为空","cause":"FILTER 没有任何符合条件的行。","fix":"兜底：=IFERROR(FILTER(A:C,B:B=\"销售\"),\"无数据\")","example":"=IFERROR(FILTER(A2:C50,B2:B50=\"销售\"),\"无数据\")"},
+ {"code":"结果全是 0","title":"求和把文本当 0","cause":"导出数据的数字是文本型（带空格、全角字符或前导单引号）。","fix":"批量转数值：数据 → 分列 → 完成；公式写法 =VALUE(TRIM(CLEAN(A2)))","example":"=SUM(VALUE(TRIM(CLEAN(A2))))"},
+ {"code":"日期显示成数字","title":"日期变成了序列号","cause":"单元格格式是常规，日期被当成序列号。","fix":"设为日期格式，或输出文本：=TEXT(B2,\"yyyy-mm-dd\")","example":"=TEXT(B2,\"yyyy年m月d日\")"},
+ {"code":"公式拖动后错位","title":"下拉或复制后引用偏移","cause":"引用没有加 $ 锁定时，复制或下拉时行列偏移。","fix":"需要固定的部分加 $：累计求和 =SUM(B$2:B2)","example":"=SUM(B$2:B2)"}
+]
+

@@ -1,0 +1,877 @@
+﻿[
+ {
+  "id": "quick-sort",
+  "cat": "排序",
+  "name_zh": "快速排序",
+  "name_en": "Quick sort",
+  "desc_zh": "分治排序，平均最快，原地或分区皆可。",
+  "desc_en": "Divide-and-conquer sort, fastest on average.",
+  "impl": {
+   "python": "def quick_sort(nums):\n    \"\"\"返回排序后的新列表。\"\"\"\n    if len(nums) <= 1:\n        return list(nums)\n    pivot = nums[len(nums) // 2]\n    left = [x for x in nums if x < pivot]\n    mid = [x for x in nums if x == pivot]\n    right = [x for x in nums if x > pivot]\n    return quick_sort(left) + mid + quick_sort(right)",
+   "javascript": "function quickSort(nums) {\n  if (nums.length <= 1) return nums.slice();\n  const pivot = nums[Math.floor(nums.length / 2)];\n  const left = [], mid = [], right = [];\n  for (const x of nums) {\n    if (x < pivot) left.push(x);\n    else if (x === pivot) mid.push(x);\n    else right.push(x);\n  }\n  return quickSort(left).concat(mid, quickSort(right));\n}",
+   "go": "package main\n\nfunc quickSort(nums []int) []int {\n\tif len(nums) <= 1 {\n\t\treturn nums\n\t}\n\tpivot := nums[len(nums)/2]\n\tleft, mid, right := []int{}, []int{}, []int{}\n\tfor _, x := range nums {\n\t\tswitch {\n\t\tcase x < pivot:\n\t\t\tleft = append(left, x)\n\t\tcase x == pivot:\n\t\t\tmid = append(mid, x)\n\t\tdefault:\n\t\t\tright = append(right, x)\n\t\t}\n\t}\n\treturn append(append(quickSort(left), mid...), quickSort(right)...)\n"
+  },
+  "complexity": {
+   "time": "O(n log n) 平均 / O(n^2) 最坏",
+   "space": "O(n)",
+   "note_zh": "已排序输入配合坏基准会退化。",
+   "note_en": "Degenerates on already-sorted input with a bad pivot."
+  },
+  "usage_zh": "quick_sort([3,1,2]) → [1,2,3]",
+  "usage_en": "quick_sort([3,1,2]) → [1,2,3]",
+  "keywords_zh": [
+   "快速排序",
+   "排序",
+   "quicksort",
+   "sort"
+  ],
+  "keywords_en": [
+   "quick sort",
+   "sort",
+   "quicksort"
+  ],
+  "test_js": "const r = quickSort([3,1,4,1,2]); if (JSON.stringify(r) !== '[1,1,2,3,4]') throw new Error('bad'); return 'ok';"
+ },
+ {
+  "id": "merge-sort",
+  "cat": "排序",
+  "name_zh": "归并排序（稳定）",
+  "name_en": "Merge sort (stable)",
+  "desc_zh": "需要稳定排序或外部排序时用。",
+  "desc_en": "Use when stability or external sorting matters.",
+  "impl": {
+   "python": "def merge_sort(nums):\n    \"\"\"稳定排序，返回新列表。\"\"\"\n    if len(nums) <= 1:\n        return list(nums)\n    mid = len(nums) // 2\n    a, b = merge_sort(nums[:mid]), merge_sort(nums[mid:])\n    out = []\n    i = j = 0\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            out.append(a[i]); i += 1\n        else:\n            out.append(b[j]); j += 1\n    out.extend(a[i:]); out.extend(b[j:])\n    return out",
+   "javascript": "function mergeSort(nums) {\n  if (nums.length <= 1) return nums.slice();\n  const mid = Math.floor(nums.length / 2);\n  const a = mergeSort(nums.slice(0, mid));\n  const b = mergeSort(nums.slice(mid));\n  const out = []; let i = 0, j = 0;\n  while (i < a.length && j < b.length) {\n    if (a[i] <= b[j]) out.push(a[i++]);\n    else out.push(b[j++]);\n  }\n  return out.concat(a.slice(i), b.slice(j));\n}",
+   "go": "package main\n\nfunc mergeSort(nums []int) []int {\n\tif len(nums) <= 1 {\n\t\treturn nums\n\t}\n\tmid := len(nums) / 2\n\ta, b := mergeSort(nums[:mid]), mergeSort(nums[mid:])\n\tout := make([]int, 0, len(nums))\n\ti, j := 0, 0\n\tfor i < len(a) && j < len(b) {\n\t\tif a[i] <= b[j] {\n\t\t\tout = append(out, a[i]); i++\n\t\t} else {\n\t\t\tout = append(out, b[j]); j++\n\t\t}\n\t}\n\tout = append(out, a[i:]...)\n\tout = append(out, b[j:]...)\n\treturn out\n"
+  },
+  "complexity": {
+   "time": "O(n log n)",
+   "space": "O(n)",
+   "note_zh": "相等元素保持原顺序，所以稳定。",
+   "note_en": "Equal elements keep their original order, so it is stable."
+  },
+  "usage_zh": "merge_sort([2,1,3]) → [1,2,3]",
+  "usage_en": "merge_sort([2,1,3]) → [1,2,3]",
+  "keywords_zh": [
+   "归并排序",
+   "稳定排序",
+   "merge sort"
+  ],
+  "keywords_en": [
+   "merge sort",
+   "stable sort"
+  ],
+  "test_js": "const r = mergeSort([5,2,2,1]); if (JSON.stringify(r) !== '[1,2,2,5]') throw new Error('bad'); return 'ok';"
+ },
+ {
+  "id": "heap-topk",
+  "cat": "排序",
+  "name_zh": "取前 K 大（堆）",
+  "name_en": "Top K largest with a heap",
+  "desc_zh": "只取前 K 个，不需要全排序。",
+  "desc_en": "Get the K largest without sorting everything.",
+  "impl": {
+   "python": "import heapq\n\ndef top_k(nums, k):\n    \"\"\"返回最大的 k 个，降序。\"\"\"\n    return sorted(heapq.nlargest(k, nums), reverse=True)",
+   "javascript": "function topK(nums, k) {\n  return nums.slice().sort((a, b) => b - a).slice(0, k);\n}",
+   "go": "package main\n\nimport \"sort\"\n\nfunc topK(nums []int, k int) []int {\n\tc := append([]int(nil), nums...)\n\tsort.Sort(c)\n\tif k > len(c) {\n\t\tk = len(c)\n\t}\n\tout := make([]int, 0, k)\n\tfor i := len(c) - 1; i >= len(c)-k; i-- {\n\t\tout = append(out, c[i])\n\t}\n\treturn out\n"
+  },
+  "complexity": {
+   "time": "O(n log k)",
+   "space": "O(k)",
+   "note_zh": "k 接近 n 时直接排序更划算。",
+   "note_en": "When k is close to n, sorting outright is cheaper."
+  },
+  "usage_zh": "top_k([3,7,1,9], 2) → [9,7]",
+  "usage_en": "top_k([3,7,1,9], 2) → [9,7]",
+  "keywords_zh": [
+   "前k大",
+   "最大的几个",
+   "top k",
+   "堆"
+  ],
+  "keywords_en": [
+   "top k",
+   "k largest",
+   "heap"
+  ],
+  "test_js": "const r = topK([3,7,1,9], 2); if (JSON.stringify(r) !== '[9,7]') throw new Error('bad'); return 'ok';"
+ },
+ {
+  "id": "counting-sort",
+  "cat": "排序",
+  "name_zh": "计数排序（整数范围小）",
+  "name_en": "Counting sort",
+  "desc_zh": "整数取值范围有限时线性排序。",
+  "desc_en": "Linear sort when integer values are bounded.",
+  "impl": {
+   "python": "def counting_sort(nums):\n    \"\"\"仅适用于非负整数。\"\"\"\n    if not nums:\n        return []\n    m = max(nums)\n    cnt = [0] * (m + 1)\n    for x in nums:\n        cnt[x] += 1\n    out = []\n    for v, c in enumerate(cnt):\n        out.extend([v] * c)\n    return out",
+   "javascript": "function countingSort(nums) {\n  if (!nums.length) return [];\n  const m = Math.max(...nums);\n  const cnt = new Array(m + 1).fill(0);\n  for (const x of nums) cnt[x] += 1;\n  const out = [];\n  for (let v = 0; v <= m; v++) for (let c = 0; c < cnt[v]; c++) out.push(v);\n  return out;\n}",
+   "go": "package main\n\nfunc countingSort(nums []int) []int {\n\tif len(nums) == 0 {\n\t\treturn nil\n\t}\n\tm := nums[0]\n\tfor _, x := range nums {\n\t\tif x > m {\n\t\t\tm = x\n\t\t}\n\t}\n\tcnt := make([]int, m+1)\n\tfor _, x := range nums {\n\t\tcnt[x]++\n\t}\n\tout := make([]int, 0, len(nums))\n\tfor v, c := range cnt {\n\t\tfor i := 0; i < c; i++ {\n\t\t\tout = append(out, v)\n\t\t}\n\t}\n\treturn out\n"
+  },
+  "complexity": {
+   "time": "O(n + range)",
+   "space": "O(range)",
+   "note_zh": "取值范围很大时内存吃不消。",
+   "note_en": "Memory explodes when the value range is huge."
+  },
+  "usage_zh": "counting_sort([2,0,1]) → [0,1,2]",
+  "usage_en": "counting_sort([2,0,1]) → [0,1,2]",
+  "keywords_zh": [
+   "计数排序",
+   "线性排序",
+   "整数排序"
+  ],
+  "keywords_en": [
+   "counting sort",
+   "linear sort",
+   "bounded integers"
+  ],
+  "test_js": "const r = countingSort([2,0,1,2]); if (JSON.stringify(r) !== '[0,1,2,2]') throw new Error('bad'); return 'ok';"
+ },
+ {
+  "id": "binary-search",
+  "cat": "查找",
+  "name_zh": "二分查找",
+  "name_en": "Binary search",
+  "desc_zh": "有序数组里找目标位置。",
+  "desc_en": "Find a target index in a sorted array.",
+  "impl": {
+   "python": "def binary_search(nums, target):\n    \"\"\"返回下标，找不到返回 -1。\"\"\"\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1",
+   "javascript": "function binarySearch(nums, target) {\n  let lo = 0, hi = nums.length - 1;\n  while (lo <= hi) {\n    const mid = (lo + hi) >> 1;\n    if (nums[mid] === target) return mid;\n    if (nums[mid] < target) lo = mid + 1;\n    else hi = mid - 1;\n  }\n  return -1;\n}",
+   "go": "package main\n\nfunc binarySearch(nums []int, target int) int {\n\tlo, hi := 0, len(nums)-1\n\tfor lo <= hi {\n\t\tmid := (lo + hi) / 2\n\t\tswitch {\n\t\tcase nums[mid] == target:\n\t\t\treturn mid\n\t\tcase nums[mid] < target:\n\t\t\tlo = mid + 1\n\t\tdefault:\n\t\t\thi = mid - 1\n\t\t}\n\t}\n\treturn -1\n"
+  },
+  "complexity": {
+   "time": "O(log n)",
+   "space": "O(1)",
+   "note_zh": "要求数组已排序且无重复时结果唯一。",
+   "note_en": "Requires a sorted array; with duplicates the index is arbitrary."
+  },
+  "usage_zh": "binary_search([1,3,5,7], 5) → 2",
+  "usage_en": "binary_search([1,3,5,7], 5) → 2",
+  "keywords_zh": [
+   "二分查找",
+   "查找",
+   "binary search"
+  ],
+  "keywords_en": [
+   "binary search",
+   "search sorted",
+   "find index"
+  ],
+  "test_js": "if (binarySearch([1,3,5,7], 5) !== 2) throw new Error('hit'); if (binarySearch([1,3,5,7], 4) !== -1) throw new Error('miss'); return 'ok';"
+ },
+ {
+  "id": "binary-search-bound",
+  "cat": "查找",
+  "name_zh": "二分找边界（第一个 ≥ / 最后一个 ≤）",
+  "name_en": "Binary search bounds",
+  "desc_zh": "有重复值时定位左边界或右边界。",
+  "desc_en": "Locate the left or right edge when duplicates exist.",
+  "impl": {
+   "python": "def lower_bound(nums, target):\n    \"\"\"第一个 >= target 的下标。\"\"\"\n    lo, hi = 0, len(nums)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if nums[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo",
+   "javascript": "function lowerBound(nums, target) {\n  let lo = 0, hi = nums.length;\n  while (lo < hi) {\n    const mid = (lo + hi) >> 1;\n    if (nums[mid] < target) lo = mid + 1;\n    else hi = mid;\n  }\n  return lo;\n}",
+   "go": "package main\n\nfunc lowerBound(nums []int, target int) int {\n\tlo, hi := 0, len(nums)\n\tfor lo < hi {\n\t\tmid := (lo + hi) / 2\n\t\tif nums[mid] < target {\n\t\t\tlo = mid + 1\n\t\t} else {\n\t\t\thi = mid\n\t\t}\n\t}\n\treturn lo\n"
+  },
+  "complexity": {
+   "time": "O(log n)",
+   "space": "O(1)",
+   "note_zh": "区间计数用 lowerBound(target+1)-lowerBound(target)。",
+   "note_en": "Count occurrences with lowerBound(target+1)-lowerBound(target)."
+  },
+  "usage_zh": "lower_bound([1,2,2,2,3], 2) → 1",
+  "usage_en": "lower_bound([1,2,2,2,3], 2) → 1",
+  "keywords_zh": [
+   "边界",
+   "第一个大于等于",
+   "lower bound",
+   "重复值定位"
+  ],
+  "keywords_en": [
+   "lower bound",
+   "first greater or equal",
+   "bisect"
+  ],
+  "test_js": "if (lowerBound([1,2,2,2,3], 2) !== 1) throw new Error('bad'); if (lowerBound([1,2,2,2,3], 4) !== 5) throw new Error('end'); return 'ok';"
+ },
+ {
+  "id": "search-rotated",
+  "cat": "查找",
+  "name_zh": "旋转有序数组查找",
+  "name_en": "Search in rotated sorted array",
+  "desc_zh": "数组被整体右移后仍能对数时间查找。",
+  "desc_en": "Search in O(log n) after a whole-array rotation.",
+  "impl": {
+   "python": "def search_rotated(nums, target):\n    \"\"\"旋转后的有序数组查目标。\"\"\"\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[lo] <= nums[mid]:\n            if nums[lo] <= target < nums[mid]:\n                hi = mid - 1\n            else:\n                lo = mid + 1\n        else:\n            if nums[mid] < target <= nums[hi]:\n                lo = mid + 1\n            else:\n                hi = mid - 1\n    return -1",
+   "javascript": "function searchRotated(nums, target) {\n  let lo = 0, hi = nums.length - 1;\n  while (lo <= hi) {\n    const mid = (lo + hi) >> 1;\n    if (nums[mid] === target) return mid;\n    if (nums[lo] <= nums[mid]) {\n      if (nums[lo] <= target && target < nums[mid]) hi = mid - 1;\n      else lo = mid + 1;\n    } else {\n      if (nums[mid] < target && target <= nums[hi]) lo = mid + 1;\n      else hi = mid - 1;\n    }\n  }\n  return -1;\n}",
+   "go": "package main\n\nfunc searchRotated(nums []int, target int) int {\n\tlo, hi := 0, len(nums)-1\n\tfor lo <= hi {\n\t\tmid := (lo + hi) / 2\n\t\tif nums[mid] == target {\n\t\t\treturn mid\n\t\t}\n\t\tif nums[lo] <= nums[mid] {\n\t\t\tif nums[lo] <= target && target < nums[mid] {\n\t\t\t\thi = mid - 1\n\t\t\t} else {\n\t\t\t\tlo = mid + 1\n\t\t\t}\n\t\t} else {\n\t\t\tif nums[mid] < target && target <= nums[hi] {\n\t\t\t\tlo = mid + 1\n\t\t\t} else {\n\t\t\t\thi = mid - 1\n\t\t\t}\n\t\t}\n\t}\n\treturn -1\n"
+  },
+  "complexity": {
+   "time": "O(log n)",
+   "space": "O(1)",
+   "note_zh": "含重复值时最坏退化到线性。",
+   "note_en": "Duplicates can degrade it to linear."
+  },
+  "usage_zh": "search_rotated([4,5,6,1,2,3], 6) → 2",
+  "usage_en": "search_rotated([4,5,6,1,2,3], 6) → 2",
+  "keywords_zh": [
+   "旋转数组",
+   "移位数组",
+   "rotated"
+  ],
+  "keywords_en": [
+   "rotated sorted array",
+   "shifted array"
+  ],
+  "test_js": "if (searchRotated([4,5,6,1,2,3], 6) !== 2) throw new Error('bad'); if (searchRotated([4,5,6,1,2,3], 7) !== -1) throw new Error('miss'); return 'ok';"
+ },
+ {
+  "id": "two-sum",
+  "cat": "查找",
+  "name_zh": "两数之和（哈希表）",
+  "name_en": "Two sum with a hash map",
+  "desc_zh": "找两个数相加等于目标值的一组下标。",
+  "desc_en": "Find two indices whose values sum to the target.",
+  "impl": {
+   "python": "def two_sum(nums, target):\n    \"\"\"返回一组下标，找不到返回空。\"\"\"\n    seen = {}\n    for i, x in enumerate(nums):\n        need = target - x\n        if need in seen:\n            return [seen[need], i]\n        seen[x] = i\n    return []",
+   "javascript": "function twoSum(nums, target) {\n  const seen = new Map();\n  for (let i = 0; i < nums.length; i++) {\n    const need = target - nums[i];\n    if (seen.has(need)) return [seen.get(need), i];\n    seen.set(nums[i], i);\n  }\n  return [];\n}",
+   "go": "package main\n\nfunc twoSum(nums []int, target int) []int {\n\tseen := make(map[int]int)\n\tfor i, x := range nums {\n\t\tneed := target - x\n\t\tif j, ok := seen[need]; ok {\n\t\t\treturn []int{j, i}\n\t\t}\n\t\tseen[x] = i\n\t}\n\treturn nil\n"
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(n)",
+   "note_zh": "要所有组合需去重，别只返回第一组。",
+   "note_en": "For all combinations dedupe pairs instead of returning the first."
+  },
+  "usage_zh": "two_sum([2,7,11], 9) → [0,1]",
+  "usage_en": "two_sum([2,7,11], 9) → [0,1]",
+  "keywords_zh": [
+   "两数之和",
+   "两个数相加",
+   "two sum",
+   "配对"
+  ],
+  "keywords_en": [
+   "two sum",
+   "pair summing to",
+   "find pair"
+  ],
+  "test_js": "if (JSON.stringify(twoSum([2,7,11], 9)) !== '[0,1]') throw new Error('bad'); if (JSON.stringify(twoSum([1,2], 5)) !== '[]') throw new Error('empty'); return 'ok';"
+ },
+ {
+  "id": "find-duplicate",
+  "cat": "查找",
+  "name_zh": "找重复值",
+  "name_en": "Find duplicates",
+  "desc_zh": "列出出现多次的值。",
+  "desc_en": "List values that appear more than once.",
+  "impl": {
+   "python": "def duplicates(nums):\n    \"\"\"返回出现次数 > 1 的值。\"\"\"\n    seen, dup = set(), set()\n    for x in nums:\n        if x in seen:\n            dup.add(x)\n        else:\n            seen.add(x)\n    return sorted(dup)",
+   "javascript": "function duplicates(nums) {\n  const seen = new Set(), dup = new Set();\n  for (const x of nums) {\n    if (seen.has(x)) dup.add(x);\n    else seen.add(x);\n  }\n  return [...dup].sort((a, b) => a - b);\n}",
+   "go": "package main\n\nimport \"sort\"\n\nfunc duplicates(nums []int) []int {\n\tseen := make(map[int]bool)\n\tdup := make(map[int]bool)\n\tfor _, x := range nums {\n\t\tif seen[x] {\n\t\t\tdup[x] = true\n\t\t} else {\n\t\t\tseen[x] = true\n\t\t}\n\t}\n\tout := make([]int, 0, len(dup))\n\tfor x := range dup {\n\t\tout = append(out, x)\n\t}\n\tsort.Ints(out)\n\treturn out\n"
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(n)",
+   "note_zh": "字符串数组同理，注意区分大小写。",
+   "note_en": "Same for strings; watch case sensitivity."
+  },
+  "usage_zh": "duplicates([1,2,2,3,3]) → [2,3]",
+  "usage_en": "duplicates([1,2,2,3,3]) → [2,3]",
+  "keywords_zh": [
+   "重复",
+   "找出重复",
+   "duplicates",
+   "去重前的重复"
+  ],
+  "keywords_en": [
+   "duplicates",
+   "repeated values",
+   "find dupes"
+  ],
+  "test_js": "if (JSON.stringify(duplicates([1,2,2,3,3,1])) !== '[1,2,3]') throw new Error('bad'); return 'ok';"
+ },
+ {
+  "id": "group-count",
+  "cat": "查找",
+  "name_zh": "频次统计（词频/计数）",
+  "name_en": "Frequency count",
+  "desc_zh": "统计每个值出现次数，如词频。",
+  "desc_en": "Count occurrences per value, e.g. word frequency.",
+  "impl": {
+   "python": "from collections import Counter\n\ndef frequency(items):\n    \"\"\"返回 {值: 次数}。\"\"\"\n    return dict(Counter(items))",
+   "javascript": "function frequency(items) {\n  const c = {};\n  for (const x of items) c[x] = (c[x] || 0) + 1;\n  return c;\n}",
+   "go": "package main\n\nfunc frequency(items []string) map[string]int {\n\tc := make(map[string]int)\n\tfor _, x := range items {\n\t\tc[x]++\n\t}\n\treturn c\n"
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(unique)",
+   "note_zh": "要按次数排序时再对 entries 排序。",
+   "note_en": "Sort the entries afterwards when order matters."
+  },
+  "usage_zh": "frequency(['a','b','a']) → {'a':2,'b':1}",
+  "usage_en": "frequency(['a','b','a']) → {'a':2,'b':1}",
+  "keywords_zh": [
+   "词频",
+   "统计次数",
+   "频次",
+   "计数"
+  ],
+  "keywords_en": [
+   "frequency",
+   "count occurrences",
+   "word count"
+  ],
+  "test_js": "const r = frequency(['a','b','a']); if (r.a !== 2 || r.b !== 1) throw new Error('bad'); return 'ok';"
+ },
+ {
+  "id": "monotonic-stack",
+  "cat": "数据结构",
+  "name_zh": "单调栈（下一个更大元素）",
+  "name_en": "Monotonic stack: next greater element",
+  "desc_zh": "线性求出每个元素右边第一个更大的值。",
+  "desc_en": "Find the next greater value to the right in linear time.",
+  "impl": {
+   "python": "def next_greater(nums):\n    \"\"\"每个元素右侧第一个更大值，无则 -1。\"\"\"\n    stack = []\n    out = [-1] * len(nums)\n    for i, x in enumerate(nums):\n        while stack and nums[stack[-1]] < x:\n            out[stack.pop()] = x\n        stack.append(i)\n    return out",
+   "javascript": "function nextGreater(nums) {\n  const stack = [], out = new Array(nums.length).fill(-1);\n  for (let i = 0; i < nums.length; i++) {\n    while (stack.length && nums[stack[stack.length - 1]] < nums[i]) out[stack.pop()] = nums[i];\n    stack.push(i);\n  }\n  return out;\n}",
+   "go": "package main\n\nfunc nextGreater(nums []int) []int {\n\tstack := []int{}\n\tout := make([]int, len(nums))\n\tfor i := range out {\n\t\tout[i] = -1\n\t}\n\tfor i, x := range nums {\n\t\tfor len(stack) > 0 && nums[stack[len(stack)-1]] < x {\n\t\t\tout[stack[len(stack)-1]] = x\n\t\t\tstack = stack[:len(stack)-1]\n\t\t}\n\t\tstack = append(stack, i)\n\t}\n\treturn out\n"
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(n)",
+   "note_zh": "求下一个更小把比较方向反过来。",
+   "note_en": "Flip the comparison to find the next smaller element."
+  },
+  "usage_zh": "next_greater([2,1,3]) → [3,-1,-1]",
+  "usage_en": "next_greater([2,1,3]) → [3,-1,-1]",
+  "keywords_zh": [
+   "单调栈",
+   "下一个更大",
+   "monotonic stack"
+  ],
+  "keywords_en": [
+   "monotonic stack",
+   "next greater element"
+  ],
+  "test_js": "if (JSON.stringify(nextGreater([2,1,3])) !== '[3,3,-1]') throw new Error('bad'); if (JSON.stringify(nextGreater([5,4,3])) !== '[-1,-1,-1]') throw new Error('desc'); return 'ok';"
+ },
+ {
+  "id": "sliding-window-max",
+  "cat": "数据结构",
+  "name_zh": "滑动窗口最大值",
+  "name_en": "Sliding window maximum",
+  "desc_zh": "定长窗口滑动时的最大值序列。",
+  "desc_en": "Maximum of a fixed-size window as it slides.",
+  "impl": {
+   "python": "from collections import deque\n\ndef window_max(nums, k):\n    \"\"\"返回每个窗口的最大值。\"\"\"\n    dq, out = deque(), []\n    for i, x in enumerate(nums):\n        while dq and dq[0][0] <= i - k:\n            dq.popleft()\n        while dq and dq[-1][1] <= x:\n            dq.pop()\n        dq.append((i, x))\n        if i >= k - 1:\n            out.append(dq[0][1])\n    return out",
+   "javascript": "function windowMax(nums, k) {\n  const dq = [], out = [];\n  for (let i = 0; i < nums.length; i++) {\n    while (dq.length && dq[0][0] <= i - k) dq.shift();\n    while (dq.length && dq[dq.length - 1][1] <= nums[i]) dq.pop();\n    dq.push([i, nums[i]]);\n    if (i >= k - 1) out.push(dq[0][1]);\n  }\n  return out;\n}",
+   "go": "package main\n\nfunc windowMax(nums []int, k int) []int {\n\ttype item struct{ i, v int }\n\tdq := []item{}\n\tout := []int{}\n\tfor i, x := range nums {\n\t\tfor len(dq) > 0 && dq[0].i <= i-k {\n\t\t\tdq = dq[1:]\n\t\t}\n\t\tfor len(dq) > 0 && dq[len(dq)-1].v <= x {\n\t\t\tdq = dq[:len(dq)-1]\n\t\t}\n\t\tdq = append(dq, item{i, x})\n\t\tif i >= k-1 {\n\t\t\tout = append(out, dq[0].v)\n\t\t}\n\t}\n\treturn out\n"
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(k)",
+   "note_zh": "窗口大于数组长度时结果为空。",
+   "note_en": "Returns empty when the window exceeds the array."
+  },
+  "usage_zh": "window_max([1,3,-1,-3,5], 3) → [3,3,5]",
+  "usage_en": "window_max([1,3,-1,-3,5], 3) → [3,3,5]",
+  "keywords_zh": [
+   "滑动窗口",
+   "窗口最大值",
+   "移动窗口"
+  ],
+  "keywords_en": [
+   "sliding window",
+   "window maximum",
+   "moving max"
+  ],
+  "test_js": "if (JSON.stringify(windowMax([1,3,-1,-3,5,3], 3)) !== '[3,3,5,5]') throw new Error('bad'); return 'ok';"
+ },
+ {
+  "id": "lru-cache",
+  "cat": "数据结构",
+  "name_zh": "LRU 缓存",
+  "name_en": "LRU cache",
+  "desc_zh": "容量固定，淘汰最久未使用。",
+  "desc_en": "Fixed capacity, evict the least recently used entry.",
+  "impl": {
+   "python": "from collections import OrderedDict\n\nclass LRUCache:\n    \"\"\"get/put 均为 O(1)。\"\"\"\n    def __init__(self, capacity):\n        self.cap = capacity\n        self.d = OrderedDict()\n\n    def get(self, key):\n        if key not in self.d:\n            return None\n        self.d.move_to_end(key)\n        return self.d[key]\n\n    def put(self, key, value):\n        self.d[key] = value\n        self.d.move_to_end(key)\n        if len(self.d) > self.cap:\n            self.d.popitem(last=False)",
+   "javascript": "class LRUCache {\n  constructor(capacity) { this.cap = capacity; this.map = new Map(); }\n  get(key) {\n    if (!this.map.has(key)) return undefined;\n    const v = this.map.get(key);\n    this.map.delete(key);\n    this.map.set(key, v);\n    return v;\n  }\n  put(key, value) {\n    this.map.set(key, value);\n    if (this.map.size > this.cap) this.map.delete(this.map.keys().next().value);\n  }\n}",
+   "go": "package main\n\nimport \"container/list\"\n\ntype LRUCache struct {\n\tcap   int\n\titems map[string]*list.Element\n\torder *list.List\n}\n\ntype entry struct {\n\tkey string\n\tval int\n}\n\nfunc NewLRUCache(cap int) *LRUCache {\n\treturn &LRUCache{cap: cap, items: make(map[string]*list.Element), order: list.New()}\n}\n\nfunc (c *LRUCache) Get(key string) (int, bool) {\n\tif e, ok := c.items[key]; ok {\n\t\tc.order.MoveToFront(e)\n\t\treturn e.Value.(*entry).val, true\n\t}\n\treturn 0, false\n}\n\nfunc (c *LRUCache) Put(key string, val int) {\n\tif e, ok := c.items[key]; ok {\n\t\te.Value.(*entry).val = val\n\t\tc.order.MoveToFront(e)\n\t\treturn\n\t}\n\tc.items[key] = c.order.PushFront(&entry{key, val})\n\tif c.order.Len() > c.cap {\n\t\told := c.order.Back()\n\t\tc.order.Remove(old)\n\t\tdelete(c.items, old.Value.(*entry).key)\n\t}\n}\n"
+  },
+  "complexity": {
+   "time": "O(1)",
+   "space": "O(capacity)",
+   "note_zh": "并发场景要加锁或分片。",
+   "note_en": "Add locking or sharding for concurrent use."
+  },
+  "usage_zh": "c = LRUCache(2); c.put('a',1); c.get('a') → 1",
+  "usage_en": "c = LRUCache(2); c.put('a',1); c.get('a') → 1",
+  "keywords_zh": [
+   "lru",
+   "缓存",
+   "淘汰",
+   "cache"
+  ],
+  "keywords_en": [
+   "lru cache",
+   "cache eviction",
+   "bounded cache"
+  ],
+  "test_js": "const c = new LRUCache(2); c.put('a',1); c.put('b',2); c.get('a'); c.put('c',3); if (c.get('b') !== undefined) throw new Error('b should be evicted'); if (c.get('a') !== 1) throw new Error('a kept'); return 'ok';"
+ },
+ {
+  "id": "min-stack",
+  "cat": "数据结构",
+  "name_zh": "最小栈（O(1) 取最小）",
+  "name_en": "Min stack",
+  "desc_zh": "压入弹出都能随时拿到当前最小值。",
+  "desc_en": "Push, pop and read the minimum in O(1).",
+  "impl": {
+   "python": "class MinStack:\n    \"\"\"辅助栈记录当前最小。\"\"\"\n    def __init__(self):\n        self.st = []\n        self.mins = []\n\n    def push(self, x):\n        self.st.append(x)\n        self.mins.append(x if not self.mins else min(x, self.mins[-1]))\n\n    def pop(self):\n        self.mins.pop()\n        return self.st.pop()\n\n    def min(self):\n        return self.mins[-1] if self.mins else None",
+   "javascript": "class MinStack {\n  constructor() { this.st = []; this.mins = []; }\n  push(x) { this.st.push(x); this.mins.push(this.mins.length ? Math.min(x, this.mins[this.mins.length - 1]) : x); }\n  pop() { this.mins.pop(); return this.st.pop(); }\n  min() { return this.mins.length ? this.mins[this.mins.length - 1] : undefined; }\n}",
+   "go": "package main\n\ntype MinStack struct {\n\tst    []int\n\tmins  []int\n}\n\nfunc (m *MinStack) Push(x int) {\n\tm.st = append(m.st, x)\n\tif len(m.mins) == 0 || x < m.mins[len(m.mins)-1] {\n\t\tm.mins = append(m.mins, x)\n\t} else {\n\t\tm.mins = append(m.mins, m.mins[len(m.mins)-1])\n\t}\n}\n\nfunc (m *MinStack) Pop() int {\n\tm.mins = m.mins[:len(m.mins)-1]\n\tv := m.st[len(m.st)-1]\n\tm.st = m.st[:len(m.st)-1]\n\treturn v\n}\n\nfunc (m *MinStack) Min() int {\n\tif len(m.mins) == 0 {\n\t\treturn 0\n\t}\n\treturn m.mins[len(m.mins)-1]\n}\n"
+  },
+  "complexity": {
+   "time": "O(1)",
+   "space": "O(n)",
+   "note_zh": "栈空时取值要显式处理。",
+   "note_en": "Handle the empty stack explicitly."
+  },
+  "usage_zh": "push(3); push(1); min() → 1",
+  "usage_en": "push(3); push(1); min() → 1",
+  "keywords_zh": [
+   "最小栈",
+   "min stack",
+   "取最小值"
+  ],
+  "keywords_en": [
+   "min stack",
+   "get minimum",
+   "stack minimum"
+  ],
+  "test_js": "const s = new MinStack(); s.push(3); s.push(1); if (s.min() !== 1) throw new Error('bad'); s.pop(); if (s.min() !== 3) throw new Error('after pop'); return 'ok';"
+ },
+ {
+  "id": "queue-with-stacks",
+  "cat": "数据结构",
+  "name_zh": "用两个栈实现队列",
+  "name_en": "Queue using two stacks",
+  "desc_zh": "均摊 O(1) 的入队出队。",
+  "desc_en": "Amortised O(1) enqueue and dequeue.",
+  "impl": {
+   "python": "class QueueViaStacks:\n    \"\"\"in 栈入队，out 栈出队。\"\"\"\n    def __init__(self):\n        self.inp, self.out = [], []\n\n    def enqueue(self, x):\n        self.inp.append(x)\n\n    def dequeue(self):\n        if not self.out:\n            while self.inp:\n                self.out.append(self.inp.pop())\n        return self.out.pop() if self.out else None",
+   "javascript": "class QueueViaStacks {\n  constructor() { this.inp = []; this.out = []; }\n  enqueue(x) { this.inp.push(x); }\n  dequeue() {\n    if (!this.out.length) while (this.inp.length) this.out.push(this.inp.pop());\n    return this.out.length ? this.out.pop() : undefined;\n  }\n}",
+   "go": "package main\n\ntype QueueViaStacks struct{ inp, out []int }\n\nfunc (q *QueueViaStacks) Enqueue(x int) { q.inp = append(q.inp, x) }\n\nfunc (q *QueueViaStacks) Dequeue() (int, bool) {\n\tif len(q.out) == 0 {\n\t\tfor len(q.inp) > 0 {\n\t\t\tq.out = append(q.out, q.inp[len(q.inp)-1])\n\t\t\tq.inp = q.inp[:len(q.inp)-1]\n\t\t}\n\t}\n\tif len(q.out) == 0 {\n\t\treturn 0, false\n\t}\n\tv := q.out[len(q.out)-1]\n\tq.out = q.out[:len(q.out)-1]\n\treturn v, true\n}\n"
+  },
+  "complexity": {
+   "time": "均摊 O(1)",
+   "space": "O(n)",
+   "note_zh": "连续 dequeue 时空队列要判空。",
+   "note_en": "Guard against dequeue on an empty queue."
+  },
+  "usage_zh": "enqueue(1); enqueue(2); dequeue() → 1",
+  "usage_en": "enqueue(1); enqueue(2); dequeue() → 1",
+  "keywords_zh": [
+   "队列",
+   "两个栈",
+   "queue",
+   "FIFO"
+  ],
+  "keywords_en": [
+   "queue",
+   "two stacks",
+   "fifo"
+  ],
+  "test_js": "const q = new QueueViaStacks(); q.enqueue(1); q.enqueue(2); if (q.dequeue() !== 1) throw new Error('bad'); if (q.dequeue() !== 2) throw new Error('bad2'); return 'ok';"
+ },
+ {
+  "id": "priority-queue",
+  "cat": "数据结构",
+  "name_zh": "优先队列（最小堆）",
+  "name_en": "Priority queue (min-heap)",
+  "desc_zh": "按优先级取最小元素，任务调度常用。",
+  "desc_en": "Pop the lowest-priority value; common for scheduling.",
+  "impl": {
+   "python": "import heapq\n\nclass PriorityQueue:\n    \"\"\"push/pop O(log n)。\"\"\"\n    def __init__(self):\n        self.h = []\n\n    def push(self, priority, item):\n        heapq.heappush(self.h, (priority, item))\n\n    def pop(self):\n        return heapq.heappop(self.h)[1] if self.h else None",
+   "javascript": "class PriorityQueue {\n  constructor() { this.h = []; }\n  push(priority, item) {\n    this.h.push({ priority, item });\n    let i = this.h.length - 1;\n    while (i > 0) {\n      const p = (i - 1) >> 1;\n      if (this.h[p].priority <= this.h[i].priority) break;\n      [this.h[p], this.h[i]] = [this.h[i], this.h[p]];\n      i = p;\n    }\n  }\n  pop() {\n    if (!this.h.length) return undefined;\n    const top = this.h[0];\n    const last = this.h.pop();\n    if (this.h.length) {\n      this.h[0] = last;\n      let i = 0;\n      while (true) {\n        const l = 2 * i + 1, r = l + 1; let m = i;\n        if (l < this.h.length && this.h[l].priority < this.h[m].priority) m = l;\n        if (r < this.h.length && this.h[r].priority < this.h[m].priority) m = r;\n        if (m === i) break;\n        [this.h[m], this.h[i]] = [this.h[i], this.h[m]]; i = m;\n      }\n    }\n    return top.item;\n  }\n}",
+   "go": "package main\n\nimport \"container/heap\"\n\ntype pqItem struct {\n\tpriority int\n\titem     string\n}\n\ntype pq []pqItem\n\nfunc (p pq) Len() int            { return len(p) }\nfunc (p pq) Less(i, j int) bool   { return p[i].priority < p[j].priority }\nfunc (p pq) Swap(i, j int)        { p[i], p[j] = p[j], p[i] }\nfunc (p *pq) Push(x interface{})  { *p = append(*p, x.(pqItem)) }\nfunc (p *pq) Pop() interface{} {\n\told := *p\n\tv := old[len(old)-1]\n\t*p = old[:len(old)-1]\n\treturn v\n}\n\nfunc NewPriorityQueue() *pq { h := &pq{}; heap.Init(h); return h }\n"
+  },
+  "complexity": {
+   "time": "push/pop O(log n)",
+   "space": "O(n)",
+   "note_zh": "同优先级需要次级键保证稳定。",
+   "note_en": "Add a tie-breaker for equal priorities."
+  },
+  "usage_zh": "pq.push(3,'a'); pq.push(1,'b'); pq.pop() → 'b'",
+  "usage_en": "pq.push(3,'a'); pq.push(1,'b'); pq.pop() → 'b'",
+  "keywords_zh": [
+   "优先队列",
+   "堆",
+   "任务调度",
+   "priority queue"
+  ],
+  "keywords_en": [
+   "priority queue",
+   "min heap",
+   "scheduler"
+  ],
+  "test_js": "const pq = new PriorityQueue(); pq.push(3, 'a'); pq.push(1, 'b'); pq.push(2, 'c'); if (pq.pop() !== 'b') throw new Error('bad'); if (pq.pop() !== 'c') throw new Error('bad2'); return 'ok';"
+ },
+ {
+  "id": "union-find",
+  "cat": "数据结构",
+  "name_zh": "并查集（连通性）",
+  "name_en": "Union-find (disjoint set)",
+  "desc_zh": "判断两个元素是否在同一组，连通分量常用。",
+  "desc_en": "Check whether two elements share a group; used for connected components.",
+  "impl": {
+   "python": "class UnionFind:\n    \"\"\"路径压缩 + 按秩合并。\"\"\"\n    def __init__(self, n):\n        self.p = list(range(n))\n        self.r = [0] * n\n\n    def find(self, x):\n        while self.p[x] != x:\n            self.p[x] = self.p[self.p[x]]\n            x = self.p[x]\n        return x\n\n    def union(self, a, b):\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb:\n            return False\n        if self.r[ra] < self.r[rb]:\n            ra, rb = rb, ra\n        self.p[rb] = ra\n        if self.r[ra] == self.r[rb]:\n            self.r[ra] += 1\n        return True",
+   "javascript": "class UnionFind {\n  constructor(n) { this.p = Array.from({ length: n }, (_, i) => i); this.r = new Array(n).fill(0); }\n  find(x) {\n    while (this.p[x] !== x) { this.p[x] = this.p[this.p[x]]; x = this.p[x]; }\n    return x;\n  }\n  union(a, b) {\n    const ra = this.find(a), rb = this.find(b);\n    if (ra === rb) return false;\n    if (this.r[ra] < this.r[rb]) { this.p[ra] = rb; } else if (this.r[ra] > this.r[rb]) { this.p[rb] = ra; }\n    else { this.p[rb] = ra; this.r[ra]++; }\n    return true;\n  }\n}",
+   "go": "package main\n\ntype UnionFind struct {\n\tp, r []int\n}\n\nfunc NewUnionFind(n int) *UnionFind {\n\tp := make([]int, n)\n\tfor i := range p {\n\t\tp[i] = i\n\t}\n\treturn &UnionFind{p: p, r: make([]int, n)}\n}\n\nfunc (u *UnionFind) Find(x int) int {\n\tfor u.p[x] != x {\n\t\tu.p[x] = u.p[u.p[x]]\n\t\tx = u.p[x]\n\t}\n\treturn x\n}\n\nfunc (u *UnionFind) Union(a, b int) bool {\n\tra, rb := u.Find(a), u.Find(b)\n\tif ra == rb {\n\t\treturn false\n\t}\n\tif u.r[ra] < u.r[rb] {\n\t\tra, rb = rb, ra\n\t}\n\tu.p[rb] = ra\n\tif u.r[ra] == u.r[rb] {\n\t\tu.r[ra]++\n\t}\n\treturn true\n}\n"
+  },
+  "complexity": {
+   "time": "近似 O(α(n))",
+   "space": "O(n)",
+   "note_zh": "元素不连续编号时先映射成下标。",
+   "note_en": "Map sparse identifiers to indices first."
+  },
+  "usage_zh": "uf = UnionFind(4); uf.union(0,1); uf.find(1)==uf.find(0)",
+  "usage_en": "uf = UnionFind(4); uf.union(0,1); uf.find(1)==uf.find(0)",
+  "keywords_zh": [
+   "并查集",
+   "连通",
+   "分组",
+   "union find"
+  ],
+  "keywords_en": [
+   "union find",
+   "disjoint set",
+   "connected components"
+  ],
+  "test_js": "const uf = new UnionFind(5); uf.union(0,1); uf.union(1,2); if (uf.find(0) !== uf.find(2)) throw new Error('same group'); if (uf.find(0) === uf.find(3)) throw new Error('should differ'); return 'ok';"
+ },
+ {
+  "id": "linked-list-reverse",
+  "cat": "数据结构",
+  "name_zh": "链表反转",
+  "name_en": "Reverse a linked list",
+  "desc_zh": "原地反转节点指向。",
+  "desc_en": "Reverse node pointers in place.",
+  "impl": {
+   "python": "def reverse_list(head):\n    \"\"\"节点含 val 与 next。\"\"\"\n    prev = None\n    cur = head\n    while cur:\n        nxt = cur.next\n        cur.next = prev\n        prev = cur\n        cur = nxt\n    return prev",
+   "javascript": "function reverseList(head) {\n  let prev = null, cur = head;\n  while (cur) {\n    const nxt = cur.next;\n    cur.next = prev;\n    prev = cur;\n    cur = nxt;\n  }\n  return prev;\n}",
+   "go": "package main\n\ntype Node struct {\n\tVal  int\n\tNext *Node\n}\n\nfunc reverseList(head *Node) *Node {\n\tvar prev *Node\n\tcur := head\n\tfor cur != nil {\n\t\tnxt := cur.Next\n\t\tcur.Next = prev\n\t\tprev = cur\n\t\tcur = nxt\n\t}\n\treturn prev\n}\n"
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "note_zh": "带环链表会无限循环，先检测环。",
+   "note_en": "A cycle causes an infinite loop; detect cycles first."
+  },
+  "usage_zh": "reverse_list(1→2→3) → 3→2→1",
+  "usage_en": "reverseList(1→2→3) → 3→2→1",
+  "keywords_zh": [
+   "链表反转",
+   "反转链表",
+   "reverse list"
+  ],
+  "keywords_en": [
+   "reverse linked list",
+   "reverse list"
+  ],
+  "test_js": "const n1 = { val: 1, next: null }; const n2 = { val: 2, next: null }; n1.next = n2; const h = reverseList(n1); if (h.val !== 2 || h.next.val !== 1 || h.next.next) throw new Error('bad'); return 'ok';"
+ },
+ {
+  "id": "reverse-k-group",
+  "cat": "数据结构",
+  "name_zh": "每 K 个节点一组反转",
+  "name_en": "Reverse nodes in k groups",
+  "desc_zh": "分组反转，不足 K 个保持原样。",
+  "desc_en": "Reverse in groups of K; a remainder stays as-is.",
+  "impl": {
+   "python": "def reverse_k_group(head, k):\n    \"\"\"每 k 个节点反转一次。\"\"\"\n    cur, count = head, 0\n    while cur and count < k:\n        cur = cur.next\n        count += 1\n    if count < k:\n        return head\n    prev = None\n    cur = head\n    for _ in range(k):\n        nxt = cur.next\n        cur.next = prev\n        prev = cur\n        cur = nxt\n    head.next = reverse_k_group(cur, k)\n    return prev",
+   "javascript": "function reverseKGroup(head, k) {\n  let cur = head, count = 0;\n  while (cur && count < k) { cur = cur.next; count++; }\n  if (count < k) return head;\n  let prev = null;\n  cur = head;\n  for (let i = 0; i < k; i++) {\n    const nxt = cur.next;\n    cur.next = prev;\n    prev = cur;\n    cur = nxt;\n  }\n  head.next = reverseKGroup(cur, k);\n  return prev;\n}",
+   "go": "package main\n\ntype Node struct {\n\tVal  int\n\tNext *Node\n}\n\nfunc reverseKGroup(head *Node, k int) *Node {\n\tcur, count := head, 0\n\tfor cur != nil && count < k {\n\t\tcur = cur.Next\n\t\tcount++\n\t}\n\tif count < k {\n\t\treturn head\n\t}\n\tvar prev *Node\n\tcur = head\n\tfor i := 0; i < k; i++ {\n\t\tnxt := cur.Next\n\t\tcur.Next = prev\n\t\tprev = cur\n\t\tcur = nxt\n\t}\n\thead.Next = reverseKGroup(cur, k)\n\treturn prev\n}\n"
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(n/k) 递归栈",
+   "note_zh": "递归深度大时改迭代写法。",
+   "note_en": "Switch to an iterative version for deep lists."
+  },
+  "usage_zh": "reverse_k_group(1→2→3→4→5, 2) → 2→1→4→3→5",
+  "usage_en": "reverseKGroup(1→2→3→4→5, 2) → 2→1→4→3→5",
+  "keywords_zh": [
+   "k个一组",
+   "分组反转",
+   "k group"
+  ],
+  "keywords_en": [
+   "reverse k group",
+   "reverse in groups"
+  ],
+  "test_js": "const n = [1,2,3,4,5].map(v => ({ val: v, next: null })); for (let i = 0; i < 4; i++) n[i].next = n[i+1]; const h = reverseKGroup(n[0], 2); const seq = []; let c = h; while (c) { seq.push(c.val); c = c.next; } if (JSON.stringify(seq) !== '[2,1,4,3,5]') throw new Error('bad'); return 'ok';"
+ },
+ {
+  "id": "flatten-nested",
+  "cat": "数据处理",
+  "name_zh": "展平嵌套结构",
+  "name_en": "Flatten a nested structure",
+  "desc_zh": "把多层嵌套数组/对象压成一维。",
+  "desc_en": "Collapse nested arrays or objects into one level.",
+  "impl": {
+   "python": "def flatten(items):\n    \"\"\"递归展平列表。\"\"\"\n    out = []\n    for x in items:\n        if isinstance(x, list):\n            out.extend(flatten(x))\n        else:\n            out.append(x)\n    return out",
+   "javascript": "function flatten(items) {\n  const out = [];\n  for (const x of items) {\n    if (Array.isArray(x)) out.push(...flatten(x));\n    else out.push(x);\n  }\n  return out;\n}",
+   "go": "package main\n\nfunc flatten(items []interface{}) []interface{} {\n\tout := []interface{}{}\n\tfor _, x := range items {\n\t\tif sub, ok := x.([]interface{}); ok {\n\t\t\tout = append(out, flatten(sub)...)\n\t\t} else {\n\t\t\tout = append(out, x)\n\t\t}\n\t}\n\treturn out\n}\n"
+  },
+  "complexity": {
+   "time": "O(total)",
+   "space": "O(total)",
+   "note_zh": "深度极大时改迭代避免栈溢出。",
+   "note_en": "Use an iterative version for very deep structures."
+  },
+  "usage_zh": "flatten([1,[2,[3]]]) → [1,2,3]",
+  "usage_en": "flatten([1,[2,[3]]]) → [1,2,3]",
+  "keywords_zh": [
+   "展平",
+   "嵌套",
+   "flatten",
+   "拍平"
+  ],
+  "keywords_en": [
+   "flatten",
+   "nested",
+   "one level"
+  ],
+  "test_js": "if (JSON.stringify(flatten([1,[2,[3]]])) !== '[1,2,3]') throw new Error('bad'); return 'ok';"
+ },
+ {
+  "id": "balanced-parens",
+  "cat": "字符串",
+  "name_zh": "括号配对校验",
+  "name_en": "Balanced parentheses check",
+  "desc_zh": "检查多类括号是否正确闭合。",
+  "desc_en": "Check that multiple bracket types close correctly.",
+  "impl": {
+   "python": "def balanced(text):\n    \"\"\"支持 () [] {}。\"\"\"\n    pairs = {')': '(', ']': '[', '}': '{'}\n    stack = []\n    for ch in text:\n        if ch in '([{':\n            stack.append(ch)\n        elif ch in ')]}':\n            if not stack or stack.pop() != pairs[ch]:\n                return False\n    return not stack",
+   "javascript": "function balanced(text) {\n  const pairs = { ')': '(', ']': '[', '}': '{' };\n  const stack = [];\n  for (const ch of text) {\n    if ('([{'.includes(ch)) stack.push(ch);\n    else if (')]}'.includes(ch)) {\n      if (!stack.length || stack.pop() !== pairs[ch]) return false;\n    }\n  }\n  return stack.length === 0;\n}",
+   "go": "package main\n\nfunc balanced(text string) bool {\n\tpairs := map[byte]byte{')': '(', ']': '[', '}': '{'}\n\tstack := []byte{}\n\tfor i := 0; i < len(text); i++ {\n\t\tch := text[i]\n\t\tif ch == '(' || ch == '[' || ch == '{' {\n\t\t\tstack = append(stack, ch)\n\t\t} else if ch == ')' || ch == ']' || ch == '}' {\n\t\t\tif len(stack) == 0 || stack[len(stack)-1] != pairs[ch] {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tstack = stack[:len(stack)-1]\n\t\t}\n\t}\n\treturn len(stack) == 0\n}\n"
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(n)",
+   "note_zh": "忽略字符串字面量里的括号要看语言规则。",
+   "note_en": "Bracket inside string literals needs language-specific handling."
+  },
+  "usage_zh": "balanced('(a[b])') → True",
+  "usage_en": "balanced('(a[b])') → true",
+  "keywords_zh": [
+   "括号",
+   "配对",
+   "闭合",
+   "balanced"
+  ],
+  "keywords_en": [
+   "parentheses",
+   "balanced",
+   "bracket matching"
+  ],
+  "test_js": "if (!balanced('(a[b]{})')) throw new Error('ok'); if (balanced('(a]')) throw new Error('bad'); if (balanced('[')) throw new Error('unclosed'); return 'ok';"
+ },
+ {
+  "id": "bit-count-on",
+  "cat": "位运算",
+  "name_zh": "统计二进制中 1 的个数",
+  "name_en": "Count set bits",
+  "desc_zh": "统计整数的二进制位数（popcount）。",
+  "desc_en": "Count 1-bits in an integer (popcount).",
+  "impl": {
+   "python": "def count_bits(n):\n    \"\"\"Brian Kernighan 法。\"\"\"\n    c = 0\n    while n:\n        n &= n - 1\n        c += 1\n    return c",
+   "javascript": "function countBits(n) {\n  let c = 0;\n  while (n) { n &= n - 1; c++; }\n  return c;\n}",
+   "go": "package main\n\nfunc countBits(n uint64) int {\n\tc := 0\n\tfor n != 0 {\n\t\tn &= n - 1\n\t\tc++\n\t}\n\treturn c\n}\n"
+  },
+  "complexity": {
+   "time": "O(置位数)",
+   "space": "O(1)",
+   "note_zh": "负数在补码下含义要确认。",
+   "note_en": "Confirm two's-complement semantics for negatives."
+  },
+  "usage_zh": "count_bits(7) → 3",
+  "usage_en": "count_bits(7) → 3",
+  "keywords_zh": [
+   "二进制",
+   "位统计",
+   "popcount",
+   "1的个数"
+  ],
+  "keywords_en": [
+   "popcount",
+   "set bits",
+   "count bits"
+  ],
+  "test_js": "if (countBits(7) !== 3) throw new Error('bad'); if (countBits(0) !== 0) throw new Error('zero'); return 'ok';"
+ },
+ {
+  "id": "xor-find-single",
+  "cat": "位运算",
+  "name_zh": "异或找出只出现一次的数",
+  "name_en": "Find the single number with XOR",
+  "desc_zh": "其余都成对出现时，异或累计即答案。",
+  "desc_en": "When all others pair up, the XOR of the list is the answer.",
+  "impl": {
+   "python": "def single_number(nums):\n    \"\"\"其余元素出现偶数次。\"\"\"\n    acc = 0\n    for x in nums:\n        acc ^= x\n    return acc",
+   "javascript": "function singleNumber(nums) {\n  let acc = 0;\n  for (const x of nums) acc ^= x;\n  return acc;\n}",
+   "go": "package main\n\nfunc singleNumber(nums []int) int {\n\tacc := 0\n\tfor _, x := range nums {\n\t\tacc ^= x\n\t}\n\treturn acc\n}\n"
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "note_zh": "若出现三次需要计数法或位统计。",
+   "note_en": "Threes require counting or per-bit sums."
+  },
+  "usage_zh": "single_number([2,2,5]) → 5",
+  "usage_en": "single_number([2,2,5]) → 5",
+  "keywords_zh": [
+   "异或",
+   "只出现一次",
+   "xor",
+   "单独元素"
+  ],
+  "keywords_en": [
+   "xor",
+   "single number",
+   "appears once"
+  ],
+  "test_js": "if (singleNumber([2,2,5]) !== 5) throw new Error('bad'); return 'ok';"
+ },
+ {
+  "id": "kmp-search",
+  "cat": "字符串",
+  "name_zh": "KMP 字符串匹配",
+  "name_en": "KMP pattern search",
+  "desc_zh": "线性时间查找模式串出现位置，避免回退。",
+  "desc_en": "Linear-time pattern search without backtracking.",
+  "impl": {
+   "python": "def kmp_search(text, pattern):\n    \"\"\"返回所有匹配起始下标。\"\"\"\n        \n    fail = [0] * len(pattern)\n    for i in range(1, len(pattern)):\n        j = fail[i - 1]\n        while j and pattern[i] != pattern[j]:\n            j = fail[j - 1]\n        if pattern[i] == pattern[j]:\n            j += 1\n        fail[i] = j\n    hits = []\n    j = 0\n    for i, ch in enumerate(text):\n        while j and ch != pattern[j]:\n            j = fail[j - 1]\n        if ch == pattern[j]:\n            j += 1\n            if j == len(pattern):\n                hits.append(i - j + 1)\n                j = fail[j - 1]\n    return hits",
+   "javascript": "function kmpSearch(text, pattern) {\n  if (!pattern.length) return [];\n  const fail = new Array(pattern.length).fill(0);\n  for (let i = 1; i < pattern.length; i++) {\n    let j = fail[i - 1];\n    while (j && pattern[i] !== pattern[j]) j = fail[j - 1];\n    if (pattern[i] === pattern[j]) j++;\n    fail[i] = j;\n  }\n  const hits = []; let j = 0;\n  for (let i = 0; i < text.length; i++) {\n    while (j && text[i] !== pattern[j]) j = fail[j - 1];\n    if (text[i] === pattern[j]) {\n      j++;\n      if (j === pattern.length) { hits.push(i - j + 1); j = fail[j - 1]; }\n    }\n  }\n  return hits;\n}",
+   "go": "package main\n\nfunc kmpSearch(text, pattern string) []int {\n\tif len(pattern) == 0 {\n\t\treturn nil\n\t}\n\tfail := make([]int, len(pattern))\n\tfor i := 1; i < len(pattern); i++ {\n\t\tj := fail[i-1]\n\t\tfor j > 0 && pattern[i] != pattern[j] {\n\t\t\tj = fail[j-1]\n\t\t}\n\t\tif pattern[i] == pattern[j] {\n\t\t\tj++\n\t\t}\n\t\tfail[i] = j\n\t}\n\thits := []int{}\n\tj := 0\n\tfor i := 0; i < len(text); i++ {\n\t\tfor j > 0 && text[i] != pattern[j] {\n\t\t\tj = fail[j-1]\n\t\t}\n\t\tif text[i] == pattern[j] {\n\t\t\tj++\n\t\t\tif j == len(pattern) {\n\t\t\t\thits = append(hits, i-j+1)\n\t\t\t\tj = fail[j-1]\n\t\t\t}\n\t\t}\n\t}\n\treturn hits\n}\n"
+  },
+  "complexity": {
+   "time": "O(n + m)",
+   "space": "O(m)",
+   "note_zh": "简单场景直接用内置 indexOf 更快。",
+   "note_en": "For simple cases the built-in indexOf is faster."
+  },
+  "usage_zh": "kmp_search('ababc', 'abc') → [2]",
+  "usage_en": "kmpSearch('ababc', 'abc') → [2]",
+  "keywords_zh": [
+   "kmp",
+   "字符串匹配",
+   "模式匹配"
+  ],
+  "keywords_en": [
+   "kmp",
+   "pattern search",
+   "string matching"
+  ],
+  "test_js": "if (JSON.stringify(kmpSearch('ababc', 'abc')) !== '[2]') throw new Error('bad'); if (JSON.stringify(kmpSearch('aaaa', 'aa')) !== '[0,1,2]') throw new Error('overlap'); return 'ok';"
+ },
+ {
+  "id": "manacher-palindrome",
+  "cat": "字符串",
+  "name_zh": "最长回文子串（线性）",
+  "name_en": "Longest palindromic substring",
+  "desc_zh": "求出最长的对称片段。",
+  "desc_en": "Find the longest symmetric slice of a string.",
+  "impl": {
+   "python": "def longest_palindrome(s):\n    \"\"\"中心扩展法，O(n^2)。\"\"\"\n        \n    if not s:\n        return ''\n    best = (0, 0)\n    for c in range(len(s)):\n        for odd in (1, 0):\n            l, r = c - odd, c\n            while l >= 0 and r < len(s) and s[l] == s[r]:\n                l -= 1\n                r += 1\n            if r - l - 1 > best[1]:\n                best = (l + 1, r - l - 1)\n    return s[best[0]:best[0] + best[1]]",
+   "javascript": "function longestPalindrome(s) {\n  if (!s) return '';\n  let start = 0, len = 0;\n  for (let c = 0; c < s.length; c++) {\n    for (const odd of [1, 0]) {\n      let l = c - odd, r = c;\n      while (l >= 0 && r < s.length && s[l] === s[r]) { l--; r++; }\n      if (r - l - 1 > len) { start = l + 1; len = r - l - 1; }\n    }\n  }\n  return s.slice(start, start + len);\n}",
+   "go": "package main\n\nfunc longestPalindrome(s string) string {\n\tif len(s) == 0 {\n\t\treturn \"\"\n\t}\n\tstart, best := 0, 0\n\tfor c := 0; c < len(s); c++ {\n\t\tfor _, odd := range []int{1, 0} {\n\t\t\tl, r := c-odd, c\n\t\t\tfor l >= 0 && r < len(s) && s[l] == s[r] {\n\t\t\t\tl--\n\t\t\t\tr++\n\t\t\t}\n\t\t\tif r-l-1 > best {\n\t\t\t\tstart, best = l+1, r-l-1\n\t\t\t}\n\t\t}\n\t}\n\treturn s[start : start+best]\n}\n"
+  },
+  "complexity": {
+   "time": "O(n^2)",
+   "space": "O(1)",
+   "note_zh": "超大文本要 Manacher 线性算法。",
+   "note_en": "Manacher gives linear time on very large text."
+  },
+  "usage_zh": "longest_palindrome('ababa') → 'ababa'",
+  "usage_en": "longestPalindrome('ababa') → 'ababa'",
+  "keywords_zh": [
+   "回文",
+   "最长回文",
+   "对称"
+  ],
+  "keywords_en": [
+   "palindrome",
+   "longest palindrome",
+   "symmetric"
+  ],
+  "test_js": "if (longestPalindrome('ababa') !== 'ababa') throw new Error('bad'); if (longestPalindrome('abc') !== 'a') throw new Error('single'); return 'ok';"
+ },
+ {
+  "id": "boyer-moore",
+  "cat": "字符串",
+  "name_zh": "多数元素（超过半数）",
+  "name_en": "Majority element (over half)",
+  "desc_zh": "找出出现超过一半的元素，O(1) 空间。",
+  "desc_en": "Find the element appearing more than half the time, O(1) space.",
+  "impl": {
+   "python": "def majority(nums):\n    \"\"\"Boyer-Moore 投票。\"\"\"\n    cand, votes = None, 0\n    for x in nums:\n        if votes == 0:\n            cand, votes = x, 1\n        elif x == cand:\n            votes += 1\n        else:\n            votes -= 1\n    return cand if nums.count(cand) > len(nums) // 2 else None",
+   "javascript": "function majority(nums) {\n  let cand = null, votes = 0;\n  for (const x of nums) {\n    if (votes === 0) { cand = x; votes = 1; }\n    else if (x === cand) votes++;\n    else votes--;\n  }\n  const n = nums.filter(x => x === cand).length;\n  return n > nums.length / 2 ? cand : null;\n}",
+   "go": "package main\n\nfunc majority(nums []int) (int, bool) {\n\tcand, votes := 0, 0\n\tfor _, x := range nums {\n\t\tif votes == 0 {\n\t\t\tcand, votes = x, 1\n\t\t} else if x == cand {\n\t\t\tvotes++\n\t\t} else {\n\t\t\tvotes--\n\t\t}\n\t}\n\tn := 0\n\tfor _, x := range nums {\n\t\tif x == cand {\n\t\t\tn++\n\t\t}\n\t}\n\tif n > len(nums)/2 {\n\t\treturn cand, true\n\t}\n\treturn 0, false\n}\n"
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "note_zh": "不保证存在时必须二次校验。",
+   "note_en": "Always verify when existence is not guaranteed."
+  },
+  "usage_zh": "majority([3,3,2]) → 3",
+  "usage_en": "majority([3,3,2]) → 3",
+  "keywords_zh": [
+   "多数元素",
+   "超过半数",
+   "众数",
+   "投票"
+  ],
+  "keywords_en": [
+   "majority element",
+   "more than half",
+   "voting"
+  ],
+  "test_js": "if (majority([3,3,2]) !== 3) throw new Error('bad'); if (majority([1,2,3]) !== null) throw new Error('none'); return 'ok';"
+ },
+ {
+  "id": "rolling-hash",
+  "cat": "字符串",
+  "name_zh": "滚动哈希（子串指纹）",
+  "name_en": "Rolling hash fingerprint",
+  "desc_zh": "窗口移动时 O(1) 更新哈希，重复检测常用。",
+  "desc_en": "Update a window hash in O(1); used for duplicate detection.",
+  "impl": {
+   "python": "def rolling_hashes(s, k):\n    \"\"\"返回每个长度 k 子串的哈希。\"\"\"\n        \n    base, mod = 257, 1_000_000_007\n    power = pow(base, k, mod)\n    h = 0\n    out = []\n    for i, ch in enumerate(s):\n        h = (h * base + ord(ch)) % mod\n        if i >= k - 1:\n            out.append(h)\n            if i + 1 < len(s):\n                h = (h - ord(s[i - k + 1]) * power) % mod\n    return out",
+   "javascript": "function rollingHashes(s, k) {\n  const base = 257, mod = 1000000007;\n  let power = 1;\n  for (let i = 0; i < k; i++) power = (power * base) % mod;\n  let h = 0;\n  const out = [];\n  for (let i = 0; i < s.length; i++) {\n    h = (h * base + s.charCodeAt(i)) % mod;\n    if (i >= k - 1) {\n      out.push(h);\n      if (i + 1 < s.length) h = ((h - s.charCodeAt(i - k + 1) * power) % mod + mod) % mod;\n    }\n  }\n  return out;\n}",
+   "go": "package main\n\nfunc rollingHashes(s string, k int) []int64 {\n\tconst base = 257\n\tconst mod = int64(1000000007)\n\tvar power int64 = 1\n\tfor i := 0; i < k; i++ {\n\t\tpower = (power * base) % mod\n\t}\n\tvar h int64 = 0\n\tout := []int64{}\n\tfor i := 0; i < len(s); i++ {\n\t\th = (h*base + int64(s[i])) % mod\n\t\tif i >= k-1 {\n\t\t\tout = append(out, h)\n\t\t\tif i+1 < len(s) {\n\t\t\t\th = ((h - int64(s[i-k+1])*power) % mod + mod) % mod\n\t\t\t}\n\t\t}\n\t}\n\treturn out\n}\n"
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(n)",
+   "note_zh": "碰撞需要二次比较确认。",
+   "note_en": "Confirm hits with a direct comparison to handle collisions."
+  },
+  "usage_zh": "rolling_hashes('abcd', 2) → 4 个哈希",
+  "usage_en": "rollingHashes('abcd', 2) → 4 hashes",
+  "keywords_zh": [
+   "滚动哈希",
+   "指纹",
+   "rolling hash",
+   "子串哈希"
+  ],
+  "keywords_en": [
+   "rolling hash",
+   "fingerprint",
+   "rabin karp"
+  ],
+  "test_js": "const r = rollingHashes('abcd', 2); if (r.length !== 3) throw new Error('count'); if (r[0] === r[1]) throw new Error('distinct'); return 'ok';"
+ }
+]

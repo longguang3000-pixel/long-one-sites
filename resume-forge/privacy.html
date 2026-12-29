@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私说明 · ResumeForge</title>
+<meta name="description" content="ResumeForge 是纯前端工具：简历数据只保存在你本机浏览器，不上传、不收集、不统计。">
+<link rel="canonical" href="https://kingkong.long-one.run/privacy.html">
+<link rel="icon" href="./favicon.svg">
+<link rel="stylesheet" href="./assets/base.css"></head>
+<body>
+<nav class="nav"><div class="wrap nav-in">
+  <div class="brand"><span class="brand-mark">RF</span>ResumeForge 简历工坊</div>
+  <div class="nav-links"><a href="./index.html">首页</a><a href="./builder.html">编辑器</a><a href="./guide.html">求职指南</a><a href="./mp/resume-h5.html">手机版</a></div>
+</div></nav>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-kicker">Privacy</div>
+    <h1>你的简历只在你手里</h1>
+    <p class="hero-sub">这个工具没有服务端。所有内容存在你这台设备的浏览器本地存储里，关掉浏览器也在，清除浏览器数据即彻底删除。</p>
+  </section>
+
+  <section class="sec">
+    <h2 class="sec-title">我们收集什么</h2>
+    <ul class="checklist">
+      <li>不收集姓名、电话、邮箱、工作经历等任何简历内容</li>
+      <li>不上传任何文件；导出动作在你本地完成</li>
+      <li>不使用 Cookie 追踪、不做第三方统计、不接广告</li>
+      <li>不做登录，不取微信 openid，不请求通讯录或相册权限</li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <h2 class="sec-title">本地存储说明</h2>
+    <ul class="checklist">
+      <li>网站：浏览器 localStorage，键名 rf.resume.v1 / rf.snap.v1（版本快照最多 12 份）</li>
+      <li>公众号 H5：同样使用浏览器本地存储，微信内即手机本地</li>
+      <li>导出与迁移：JSON 文件由你保存；换设备时导入该文件即可继续，不留云端副本</li>
+      <li>清除方式：浏览器设置里清除站点数据（或编辑器内「新建空白」覆盖当前内容）</li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <h2 class="sec-title">导出文件的去向</h2>
+    <ul class="checklist">
+      <li>PDF / DOCX / PNG / TXT 由你的设备生成，文件只落在你的设备上</li>
+      <li>你把文件发给谁，由你决定；我们无法看到也不会留存</li>
+      <li>图片版简历包含你的个人信息，转发前确认收件人</li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <h2 class="sec-title">将来若加云端同步</h2>
+    <p class="sec-sub">默认不做。若后续提供多设备同步，会：明示上传内容、可关闭、加密存储、提供一键删除；不会默认上传简历正文。</p>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap"><div class="footer-links"><a href="./index.html">首页</a><a href="./builder.html">编辑器</a></div>
+<p>ResumeForge · 纯前端，无服务端。</p></div></footer>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ResumeForge 简历工坊 · 免费简历制作与 ATS 评分，不会写也能写出能投的简历</title>
+<meta name="description" content="免费简历工具：不知道怎么写简历的人，按引导填内容即可生成专业简历；内置 ATS 评分、JD 关键词匹配、行业句式库，一键导出 PDF / DOCX / PNG。无需注册，数据只存本机。">
+<meta name="keywords" content="简历,简历制作,免费简历,ATS,求职,应届生简历,转行简历,简历模板,简历导出">
+<meta property="og:title" content="ResumeForge 简历工坊 · 免费简历制作与评分">
+<meta property="og:description" content="按引导填内容，自动生成专业简历并给出可执行的修改建议。免费，无需注册。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kingkong.long-one.run/">
+<meta property="og:site_name" content="ResumeForge 简历工坊">
+<meta property="og:image" content="https://kingkong.long-one.run/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kingkong.long-one.run/og-image.png">
+<link rel="canonical" href="https://kingkong.long-one.run/index.html">
+<link rel="icon" href="./favicon.svg">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./assets/base.css">
+<link rel="stylesheet" href="./assets/templates.css">
+<script src="./assets/pwa.js" defer></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <div class="brand"><span class="brand-mark">RF</span>ResumeForge 简历工坊</div>
+    <div class="nav-links">
+      <a href="./index.html" aria-current="page">首页</a>
+      <a href="./ats.html">ATS 体检</a>
+      <a href="./builder.html">编辑器</a>
+      <a href="./templates.html">简历模板</a>
+      <a href="./guide.html">求职指南</a>
+      <a href="./faq.html">常见问题</a>
+      <a href="./mp/resume-h5.html">手机版</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-kicker">Free Resume Builder</div>
+    <h1>不会写简历，不是不会工作</h1>
+    <p class="hero-sub">多数被刷掉的简历不是能力问题，是表达问题：没有数字、没有动词、岗位关键词对不上、把职责写成了流水账。这里把你脑子里的事实，变成 HR 和 ATS 读得懂的一页纸。</p>
+    <div class="quick">
+      <input class="input" id="quick-job" placeholder="先写你要投的岗位名，如「内容运营」「前端工程师」" aria-label="目标岗位">
+      <button class="btn btn-primary btn-lg" id="quick-go">生成骨架并进入编辑器</button>
+    </div>
+    <div class="quick-hint">骨架会带上：岗位名、按岗位筛出的技能关键词、三段要点句式、教育占位。进去把占位符换成你的真实数字就能投。</div>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" href="./builder.html">开始做简历（免费）</a>
+      <a class="btn btn-lg" href="./ats.html">先给现有简历打分</a>
+      <a class="btn btn-lg" href="./mp/resume-h5.html">手机上做</a>
+      <a class="btn btn-ghost btn-lg" href="./guide.html">先看看怎么写</a>
+    </div>
+    <div class="badges">
+      <span class="badge">无需注册</span>
+      <span class="badge">数据只存本机</span>
+      <span class="badge">PDF 可被 ATS 复制文字</span>
+      <span class="badge">导出 DOCX / DOC / PNG / JSON</span>
+      <span class="badge">JD 关键词匹配</span>
+      <span class="badge">离线可用</span>
+    </div>
+  </section>
+
+  <section class="sec reveal">
+    <h2 class="sec-title">四步把事实变成简历</h2>
+    <p class="sec-sub">每步都有引导和示例；填完就能投。</p>
+    <div class="grid-cards">
+      <div class="card"><div class="card-num">01</div><h3>选岗位，拿关键词</h3><p>选行业或直接粘 JD，工具给出这个岗位真正被筛的关键词，点一下写进技能栏。</p></div>
+      <div class="card"><div class="card-num">02</div><h3>按句式写事实</h3><p>动词 + 对象 + 方法 + 数字。弱句子一键改写成成果句，占位符换成你的真实数字。</p></div>
+      <div class="card"><div class="card-num">03</div><h3>实时打分与诊断</h3><p>八个维度给出分数和逐条问题，每条附可执行修法，不是空泛评价。</p></div>
+      <div class="card"><div class="card-num">04</div><h3>导出投递版</h3><p>PDF（打印生成，可复制文字）、DOCX、PNG（微信长按发送）、纯文本兜底。</p></div>
+    </div>
+  </section>
+
+  <section class="sec reveal">
+    <h2 class="sec-title">差别只在写法：同一件事，两种写法</h2>
+    <p class="sec-sub">下面两栏都是站内改写引擎实时生成的，不是我手写的示例。把「参与××」换成动作 + 对象 + 数字，HR 与 ATS 才能读出你做了什么。</p>
+    <div class="before-after" id="ba-box"></div>
+    <div class="score-demo" id="score-demo" style="margin-top:16px"></div>
+  </section>
+
+  <section class="sec reveal">
+    <h2 class="sec-title">六套模板，都是单栏 ATS 友好</h2>
+    <p class="sec-sub">下面的缩略图是真实渲染结果（每张显示上半页），不是示意图。不用花哨排版：双栏、表格、图标会让 ATS 解析失败；差异只在层级与信息密度。点开就是编辑器里套用该模板。</p>
+    <div class="tpl-grid" id="tpl-grid"></div>
+  </section>
+
+  <section class="sec reveal">
+    <h2 class="sec-title">评分维度（看得懂才改得动）</h2>
+    <div class="grid-cards">
+      <div class="card"><h3>结构完整</h3><p>姓名、求职意向、联系方式、概述、经历、教育、技能是否齐。</p></div>
+      <div class="card"><h3>量化程度</h3><p>要点里有没有数字。HR 只记得住数字。</p></div>
+      <div class="card"><h3>动词与成果</h3><p>「参与/协助」开头会被判定为旁观者；要有动作与结果。</p></div>
+      <div class="card"><h3>岗位相关</h3><p>JD 关键词是否出现；缺失清单告诉你该写在哪。</p></div>
+      <div class="card"><h3>篇幅精炼</h3><p>一页 ≤ 750 字；超量会告诉你删哪一段。</p></div>
+      <div class="card"><h3>时间线</h3><p>倒序、日期格式统一、空档期是否交代。</p></div>
+      <div class="card"><h3>负信号</h3><p>第一人称、职责式描述、婚育/照片/薪资期望等减分项。</p></div>
+      <div class="card"><h3>ATS 排版</h3><p>单栏、可复制文字、要点符号一致、无多余尾符号。</p></div>
+    </div>
+  </section>
+
+  <section class="sec reveal">
+    <h2 class="sec-title">已有简历？先体检，别急着重做</h2>
+    <p class="sec-sub">粘贴你现在的简历文字（Word / PDF 里整段复制），立刻拿到分数、八个维度、逐条修法，以及 ATS 实际读到的文本 —— 解析乱不乱一眼可见，然后决定改哪几处。</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" href="./ats.html">打开 ATS 体检</a>
+      <a class="btn btn-lg" href="./builder.html">改完再导出</a>
+    </div>
+  </section>
+
+  <section class="sec reveal">
+    <h2 class="sec-title">投递前 checklist</h2>
+    <ul class="checklist" id="checklist"></ul>
+  </section>
+
+  <section class="sec reveal">
+    <h2 class="sec-title">常见问题</h2>
+    <div class="grid-cards">
+      <div class="card"><h3>没有工作经验怎么办？</h3><p>用项目补：课程项目、竞赛、开源、自建站点、兼职。写清你独立完成的部分和真实使用者数量。</p></div>
+      <div class="card"><h3>数字记不清怎么办？</h3><p>写规模与范围：服务多少人、覆盖多少个城市、多少条数据、几人团队。估算也要给数字。</p></div>
+      <div class="card"><h3>要不要放照片？</h3><p>绝大多数企业不需要；放了反而引入外貌评判与歧视审查风险。工具默认不渲染照片。</p></div>
+      <div class="card"><h3>导出的是真 PDF 吗？</h3><p>用浏览器打印生成，文字可被复制与解析，不是图片 PDF。</p></div>
+      <div class="card"><h3>数据安全吗？</h3><p>纯前端，无服务端、无上传；简历存在你本机浏览器本地存储。换设备用 JSON 导出再导入。</p></div>
+      <div class="card"><h3>真的免费？</h3><p>是。模板、评分、导出全部免费，不设付费墙。</p></div>
+    </div>
+  </section>
+
+  <section class="sec reveal">
+    <h2 class="sec-title">公众号里挂的手机版</h2>
+    <p class="sec-sub">手机版走分步表单，导出 PNG 可直接在微信里长按发送；同一份 JSON 与电脑版互通，手机上写的能在电脑上继续改。</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" href="./mp/resume-h5.html">打开手机版</a>
+      <a class="btn btn-lg" href="./builder.html">打开电脑版</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-links"><a href="./builder.html">编辑器</a><a href="./guide.html">求职指南</a><a href="./mp/resume-h5.html">手机版</a></div>
+    <p>ResumeForge · 免费对外提供，不收集个人信息。简历数据仅保存在你本机。</p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "ResumeForge 简历工坊",
+      "url": "https://kingkong.long-one.run/index.html",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "免费简历制作与 ATS 评分工具：引导式填写、八维评分、JD 关键词匹配、弱句改写、PDF/DOCX/PNG 导出，数据只存本机。",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+      "featureList": [
+        "八维简历评分与逐条修法",
+        "JD 关键词命中与缺失清单",
+        "16 类行业关键词库与句式骨架",
+        "弱句一键改写成成果句（中/英）",
+        "旧简历文本解析导入",
+        "投递信生成（邮件/打招呼/微信/自荐信）",
+        "PDF、DOCX、DOC、PNG、TXT、Markdown、JSON 导出",
+        "投递记录与 CSV 导出"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "没有工作经验怎么办？", "acceptedAnswer": { "@type": "Answer", "text": "用项目补：课程项目、竞赛、开源、自建站点、兼职。写清你独立完成的部分和真实使用者数量。" } },
+        { "@type": "Question", "name": "数字记不清怎么办？", "acceptedAnswer": { "@type": "Answer", "text": "写规模与范围：服务多少人、覆盖多少个城市、多少条数据、几人团队。估算也要给数字。" } },
+        { "@type": "Question", "name": "要不要放照片？", "acceptedAnswer": { "@type": "Answer", "text": "绝大多数企业不需要；放了反而引入外貌评判与歧视审查风险。工具默认不渲染照片。" } },
+        { "@type": "Question", "name": "导出的是真 PDF 吗？", "acceptedAnswer": { "@type": "Answer", "text": "用浏览器打印生成，文字可被复制与解析，不是图片 PDF。" } },
+        { "@type": "Question", "name": "数据安全吗？", "acceptedAnswer": { "@type": "Answer", "text": "纯前端，无服务端、无上传；简历存在你本机浏览器本地存储。换设备用 JSON 导出再导入。" } },
+        { "@type": "Question", "name": "真的免费？", "acceptedAnswer": { "@type": "Answer", "text": "是。模板、评分、导出全部免费，不设付费墙。" } }
+      ]
+    }
+  ]
+}
+</script>
+<script type="module">
+import { TEMPLATES, renderResumeHTML } from './assets/render.js';
+import { normalize } from './assets/resume-schema.js';
+import { JOBCHECK_LIST, SAMPLES } from './assets/content.js';
+
+const grid = document.getElementById('tpl-grid');
+const sample = normalize(SAMPLES.frontend);
+TEMPLATES.forEach(t => {
+  const c = document.createElement('div');
+  c.className = 'tpl-card';
+  const preview = document.createElement('div');
+  preview.className = 'tpl-preview';
+  const live = document.createElement('div');
+  live.className = 'tpl-live';
+  live.innerHTML = renderResumeHTML(sample, t.key, 'cn');
+  preview.appendChild(live);
+  c.appendChild(preview);
+  const meta = document.createElement('div');
+  meta.className = 'tpl-meta';
+  meta.innerHTML = `<div class="tpl-name">${t.name}</div><div class="tpl-desc">${t.desc}</div>`;
+  c.appendChild(meta);
+  c.tabIndex = 0;
+  c.setAttribute('role', 'button');
+  c.setAttribute('aria-label', `用${t.name}模板做简历`);
+  const open = () => { location.href = './builder.html?tpl=' + t.key; };
+  c.addEventListener('click', open);
+  c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  grid.appendChild(c);
+});
+
+const ul = document.getElementById('checklist');
+JOBCHECK_LIST.forEach(x => { const li = document.createElement('li'); li.textContent = x; ul.appendChild(li); });
+</script>
+<script type="module" src="./assets/home.js"></script>
+</body>
+</html>

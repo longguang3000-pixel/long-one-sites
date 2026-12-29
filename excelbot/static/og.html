@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1200px;height:630px}
+body{font:16px/1.6 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:linear-gradient(135deg,#f5f8fc 0%,#eaf2ff 40%,#e6f7f2 70%,#fdf1e2 100%);
+  position:relative;overflow:hidden;color:#0f1d2b}
+.blob{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55}
+.b1{width:520px;height:520px;left:-140px;top:-160px;background:#2563eb}
+.b2{width:420px;height:420px;right:-120px;top:60px;background:#0f9d8a}
+.b3{width:340px;height:340px;right:180px;bottom:-160px;background:#e08a2b}
+.wrap{position:relative;padding:64px 70px;height:100%;display:flex;flex-direction:column;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px}
+.logo em{background:linear-gradient(120deg,#2563eb,#0f9d8a,#e08a2b);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal}
+h1{font-size:62px;line-height:1.14;margin:26px 0 14px;letter-spacing:-1.5px;
+  background:linear-gradient(120deg,#1b4bb8,#0f9d8a 55%,#e08a2b);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{font-size:20px;color:#4a6178;max-width:760px;margin:0}
+.code{background:#fff;border:1px solid #d8e3f0;border-radius:14px;padding:16px 20px;font:17px/1.6 ui-monospace,Consolas,monospace;box-shadow:0 10px 28px rgba(20,45,75,.12);margin-top:26px}
+.fn{color:#1f6feb;font-weight:700}.str{color:#b2452d}.num{color:#0d7c46}.cell{color:#8a4fbd}
+.stats{display:flex;gap:34px;margin-top:30px}
+.stats b{display:block;font-size:30px;color:#2563eb}
+.stats span{font-size:14px;color:#5a7089}
+.url{font-size:15px;color:#7b8fa5}
+</style></head><body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="wrap">
+  <div class="logo">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="lg" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#2563eb"/><stop offset=".55" stop-color="#0f9d8a"/><stop offset="1" stop-color="#e08a2b"/></linearGradient></defs><rect x="3" y="4" width="18" height="16" rx="4" stroke="url(#lg)" stroke-width="1.6"/><path d="M7 9h4M7 12h6M7 15h3M14 9l4 6M18 9l-4 6" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round"/></svg>
+    公式精灵 <em>FormulaBot</em>
+  </div>
+  <div>
+    <h1>用一句话，生成 Excel 公式</h1>
+    <p>把需求写成一行人话，给出能直接粘贴的公式、逐句解释、替代写法与示例数据。Excel 与 Google Sheets 都覆盖。</p>
+    <div class="code">=<span class="fn">SUMIFS</span>(<span class="cell">C:C</span>, <span class="cell">A:A</span>, <span class="str">"销售"</span>, <span class="cell">D:D</span>, <span class="str">"华北"</span>)</div>
+    <div class="stats">
+      <div><b>86</b><span>场景公式</span></div>
+      <div><b>130</b><span>函数手册</span></div>
+      <div><b>16</b><span>深度文章</span></div>
+      <div><b>12</b><span>错误码</span></div>
+      <div><b>免费</b><span>无需注册 · 中英输入</span></div>
+    </div>
+  </div>
+  <div class="url">longone.long-one.run</div>
+</div>
+</body></html>
+

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATS 解析原理 · 简历为什么会被系统刷掉</title>
+<meta name="description" content="ATS 怎么把你的简历读成纯文本、字段映射到哪里、哪些排版会让解析失败（分栏、表格、图片文字、页眉页脚、字号），以及一份自检清单。">
+<meta property="og:title" content="ATS 解析原理 · 简历为什么会被系统刷掉">
+<meta property="og:description" content="ATS 怎么把你的简历读成纯文本、字段映射到哪里、哪些排版会让解析失败（分栏、表格、图片文字、页眉页脚、字号），以及一份自检清单。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kingkong.long-one.run/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kingkong.long-one.run/guide/ats-principles.html">
+<link rel="icon" href="../favicon.svg">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/base.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "ATS 解析原理 · 简历为什么会被系统刷掉",
+      "url": "https://kingkong.long-one.run/guide/ats-principles.html",
+      "description": "ATS 怎么把你的简历读成纯文本、字段映射到哪里、哪些排版会让解析失败（分栏、表格、图片文字、页眉页脚、字号），以及一份自检清单。",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ResumeForge 简历工坊",
+        "url": "https://kingkong.long-one.run/index.html"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://kingkong.long-one.run/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ATS 解析原理",
+          "item": "https://kingkong.long-one.run/guide/ats-principles.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <div class="brand"><span class="brand-mark">RF</span>ResumeForge 简历工坊</div>
+    <div class="nav-links">
+      <a href="../index.html">首页</a>
+      <a href="../ats.html">ATS 体检</a>
+      <a href="../builder.html">编辑器</a>
+      <a href="../templates.html">简历模板</a>
+      <a href="../guide.html">求职指南</a>
+      <a href="../faq.html">常见问题</a>
+      <a href="../mp/resume-h5.html">手机版</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="hero-kicker">原理</p>
+    <h1>ATS 先把简历读成纯文本，再按字段归类</h1>
+    <p class="hero-sub">绝大多数系统不是「看懂」你的简历，而是抽取文本、按位置猜字段。所以排版错误会直接变成内容丢失。</p>
+    <div class="hero-cta">
+    <a class="btn btn-primary btn-lg" href="../ats.html">用 ATS 体检看实际读到了什么</a>
+    <a class="btn btn-ghost" href="../builder.html">在编辑器里修</a>
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <h2 class="sec-title">解析的三步</h2>
+    <p class="sec-sub">抽取 → 归类 → 打分。</p>
+<div class="grid-cards">
+    <div class="card"><h3>文本抽取</h3><p>PDF/DOCX 被转成一行行的纯文本。图片里的文字、图形进度条、色块全部读不到。</p></div>
+    <div class="card"><h3>字段归类</h3><p>按位置和关键词猜：出现「电话/邮箱」的行被当成联系方式，日期区间被当成经历段落。分栏会让右列内容归错位置或整列丢失。</p></div>
+    <div class="card"><h3>规则打分</h3><p>和 JD 要求的关键词做匹配，检查量化、长度、字段完整度。缺字段直接扣分。</p></div>
+</div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <h2 class="sec-title">常见丢内容的原因</h2>
+    <p class="sec-sub">每一条都能验证。</p>
+<ul class="checklist">
+    <li>两栏布局：右栏经历被当成技能或完全丢弃。</li>
+    <li>表格排版：表格内容变成一串没有归属的碎片。</li>
+    <li>页眉页脚放联系方式：部分解析器不读，联系方式直接为空。</li>
+    <li>图片型 PDF：整份简历被读成空文本。</li>
+    <li>正文小于 9pt：被当成噪声行忽略。</li>
+    <li>特殊符号（✔、★、箭头）：在纯文本里变成乱码，污染字段。</li>
+    <li>邮箱带中文标点、电话带全角空格：解析不出联系方式。</li>
+</ul>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <h2 class="sec-title">自检清单</h2>
+    <p class="sec-sub">投递前 3 分钟能做完。</p>
+<ul class="checklist">
+    <li>把简历全选复制成纯文本，看看顺序是否还能读通。</li>
+    <li>姓名、电话、邮箱在正文前两行内出现。</li>
+    <li>每段经历都有公司、职位、时间三件套。</li>
+    <li>技能是纯文本一行，没有图形进度条。</li>
+    <li>导出后确认是文字版 PDF，不是图片版。</li>
+</ul>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <h2 class="sec-title">相关页面</h2>
+    <p class="sec-sub"></p>
+<div class="grid-cards">
+    <div class="card"><h3>ATS 体检</h3><p>粘贴现有简历，看系统实际读到的文本和八维分数。</p></div>
+    <div class="card"><h3>求职指南</h3><p>一页纸结构、量化句式、投递节奏。</p></div>
+    <div class="card"><h3>量化句式</h3><p>没有数字时怎么写出可量化的结果。</p></div>
+</div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-links"><a href="../builder.html">编辑器</a><a href="../templates.html">简历模板</a><a href="../guide.html">求职指南</a><a href="../faq.html">常见问题</a></div>
+    <p>ResumeForge · 免费对外提供，不收集个人信息。简历数据仅保存在你本机。</p>
+  </div>
+</footer>
+</body>
+</html>

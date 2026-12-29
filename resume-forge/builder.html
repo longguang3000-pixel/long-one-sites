@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>简历编辑器 · ResumeForge（免费，数据只存你本机）</title>
+<meta name="description" content="免费简历编辑器：多套专业模板、实时预览、ATS 评分、JD 关键词匹配、PDF/DOCX/JSON/PNG 导出。无需注册，数据保存在本机。">
+<meta property="og:title" content="简历编辑器 · ResumeForge（免费，实时评分）">
+<meta property="og:description" content="左边填内容，右边就是投递版；八个维度实时打分，JD 关键词命中，导出 PDF / DOCX / PNG。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kingkong.long-one.run/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kingkong.long-one.run/builder.html">
+<link rel="icon" href="./favicon.svg">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./assets/base.css">
+<link rel="stylesheet" href="./assets/templates.css">
+<script src="./assets/pwa.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "简历编辑器 · ResumeForge",
+      "url": "https://kingkong.long-one.run/builder.html",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "免费简历编辑器：多套专业模板、实时预览、ATS 八维评分、JD 关键词匹配、弱句改写，导出 PDF / DOCX / JSON / PNG。无需注册，数据只存本机。",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CNY"
+      },
+      "featureList": [
+        "引导式填写",
+        "八维 ATS 评分",
+        "JD 关键词匹配",
+        "弱句改强句",
+        "PDF / DOCX / PNG 导出",
+        "数据只存本机"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://kingkong.long-one.run/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "简历编辑器",
+          "item": "https://kingkong.long-one.run/builder.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <div class="brand"><span class="brand-mark">RF</span>ResumeForge 简历工坊</div>
+    <div class="nav-links">
+      <a href="./index.html">首页</a>
+      <a href="./ats.html">ATS 体检</a>
+      <a href="./builder.html" aria-current="page">编辑器</a>
+      <a href="./guide.html">求职指南</a>
+      <a href="./mp/resume-h5.html">手机版</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="hero" style="padding:26px 0 10px">
+    <div class="hero-kicker">Editor</div>
+    <h1 style="font-size:26px">左边写，右边就是投递版</h1>
+    <p class="hero-sub">边填边打分：结构、量化、动词、岗位相关性、篇幅、时间线、负信号、ATS 排版八个维度同时评估。所有数据只存在你这台设备上，不上传。</p>
+  </div>
+
+  <div class="editor">
+    <!-- 左：表单 -->
+    <div>
+      <div class="form-panel">
+        <div class="panel-head">
+          <h2>简历内容</h2>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-sm" id="exp-new">新建空白</button>
+            <button class="btn btn-sm btn-ghost" id="exp-list">我的简历</button>
+          </div>
+        </div>
+        <div class="fill-bar">
+          <span class="fill-num" id="fill-num">0 / 7</span>
+          <div class="fill-track"><div class="fill-fill" id="fill-fill"></div></div>
+          <span class="fill-hint" id="fill-hint">先补必填：姓名、岗位、联系方式</span>
+        </div>
+        <div class="fill-nav" id="fill-nav" aria-label="分节导航"></div>
+        <div id="form"></div>
+      </div>
+
+      <div class="drawer" style="margin-top:16px">
+        <div class="label">JD 关键词匹配（粘贴岗位描述）</div>
+        <textarea class="textarea" id="jd-input" placeholder="把 JD 的「岗位职责 / 任职要求」整段粘进来"></textarea>
+        <div id="jd-out" style="margin-top:10px"></div>
+      </div>
+
+      <div class="drawer" style="margin-top:16px">
+        <div class="label">投递信生成（从你的简历里挑亮点，按渠道出文案）</div>
+        <div class="tabs" id="letter-tabs"></div>
+        <div id="letter-out" class="drawer" style="box-shadow:none;border:1px dashed var(--line)"></div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="btn btn-sm" id="letter-copy">复制</button>
+          <button class="btn btn-sm btn-ghost" id="letter-txt">下载投递包 TXT（信 + 简历正文）</button>
+        </div>
+      </div>
+
+      <div class="drawer" style="margin-top:16px">
+        <div class="label">导入旧简历（把 Word/PDF 里的文字整段粘进来）</div>
+        <textarea class="textarea" id="import-text" placeholder="粘贴你现在的简历文本，工具会拆成结构化内容，然后你再按建议改写"></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn btn-sm btn-primary" id="exp-parse">解析并载入</button>
+          <button class="btn btn-sm btn-ghost" id="exp-parse-append">只解析不改现有</button>
+        </div>
+        <div id="parse-summary" style="margin-top:8px"></div>
+      </div>
+
+      <div class="drawer" style="margin-top:16px">
+        <div class="label">投递记录（只存本机；导出 CSV 可长期跟踪）</div>
+        <div class="row-2">
+          <input class="input" id="track-company" placeholder="公司">
+          <input class="input" id="track-job" placeholder="岗位">
+        </div>
+        <div class="row-2">
+          <input class="input" id="track-channel" placeholder="渠道（官网 / BOSS / 内推 / HR邮箱）">
+          <input class="input" id="track-date" placeholder="日期 2026-12-13">
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+          <button class="btn btn-sm btn-primary" id="track-add">记一条（带当前分数）</button>
+          <button class="btn btn-sm btn-ghost" id="track-csv">导出 CSV</button>
+          <button class="btn btn-sm btn-ghost" id="track-clear">清空记录</button>
+        </div>
+        <div id="track-list" style="margin-top:10px"></div>
+      </div>
+
+      <div class="drawer" style="margin-top:16px">
+        <div id="version-list"></div>
+      </div>
+
+      <div class="drawer" style="margin-top:16px">
+        <div id="material"></div>
+      </div>
+    </div>
+
+    <!-- 右：预览 + 评分 -->
+    <div class="preview-panel">
+      <div class="score-card">
+        <div class="score-top">
+          <div class="score-num" id="score-num">0</div>
+          <div class="score-grade" id="score-grade">—</div>
+          <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+            <select class="input" id="tpl-select" style="width:auto"></select>
+            <select class="input" id="lang-select" style="width:auto">
+              <option value="cn">中文排版</option>
+              <option value="en">English 排版</option>
+            </select>
+            <input type="color" id="accent-color" class="input" style="width:44px;padding:4px" title="主题色">
+          </div>
+        </div>
+        <div class="label" id="page-hint" style="margin:6px 0 8px"></div>
+        <button class="fold" id="dims-toggle" type="button"><b>八个维度</b><span class="cnt" id="dims-cnt"></span></button>
+        <div class="dims" id="dims" hidden></div>
+        <div id="issues"></div>
+      </div>
+
+      <div class="score-card" id="export-card" style="padding:12px">
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button class="btn btn-primary btn-sm" id="exp-pdf">导出 PDF</button>
+          <button class="btn btn-sm" id="exp-docx">DOCX</button>
+          <button class="btn btn-sm" id="exp-doc">DOC</button>
+          <button class="btn btn-sm" id="exp-png">PNG（微信用）</button>
+          <button class="btn btn-sm" id="exp-txt">纯文本</button>
+          <button class="btn btn-sm" id="exp-md">Markdown</button>
+          <button class="btn btn-sm" id="exp-json">JSON</button>
+          <button class="btn btn-sm btn-ghost" id="exp-import">导入 JSON</button>
+          <input type="file" id="file-input" accept=".json,application/json" hidden>
+        </div>
+        <div class="label" style="margin-top:8px">当前模板：<span id="tpl-label"></span> · Ctrl/⌘+P 打印 · Ctrl/⌘+S 保存</div>
+      </div>
+
+      <div class="preview-scroll"><div id="preview"></div></div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-links"><a href="./index.html">首页</a><a href="./guide.html">求职指南</a><a href="./mp/resume-h5.html">手机版</a><a href="./privacy.html">隐私说明</a></div>
+    <p>ResumeForge · 免费简历制作工具。模板与评分规则内置，不收集任何个人信息；简历数据保存在你的浏览器本地。</p>
+  </div>
+</footer>
+
+<script type="module" src="./assets/app.js"></script>
+</body>
+</html>

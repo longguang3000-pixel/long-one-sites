@@ -1,0 +1,883 @@
+﻿[
+ {
+  "id": "kadane-max-subarray",
+  "cat": "动态规划",
+  "name_zh": "最大子数组和",
+  "name_en": "Maximum subarray sum",
+  "desc_zh": "一维序列里连续片段的最大和，含全负情况。",
+  "desc_en": "Largest sum of a contiguous slice, all-negative handled.",
+  "impl": {
+   "python": "def max_subarray(nums):\n    \"\"\"返回最大连续和。\"\"\"\n    if not nums:\n        return 0\n    cur = best = nums[0]\n    for x in nums[1:]:\n        cur = max(x, cur + x)\n        best = max(best, cur)\n    return best",
+   "javascript": "function maxSubarray(nums) {\n  if (!nums.length) return 0;\n  let cur = nums[0], best = nums[0];\n  for (let i = 1; i < nums.length; i++) {\n    cur = Math.max(nums[i], cur + nums[i]);\n    best = Math.max(best, cur);\n  }\n  return best;\n}",
+   "go": "package main\n\nfunc maxSubarray(nums []int) int {\n\tif len(nums) == 0 {\n\t\treturn 0\n\t}\n\tcur, best := nums[0], nums[0]\n\tfor _, x := range nums[1:] {\n\t\tif cur + x < x {\n\t\t\tcur = x\n\t\t} else {\n\t\t\tcur = cur + x\n\t\t}\n\t\tif cur > best {\n\t\t\tbest = cur\n\t\t}\n\t}\n\treturn best\n}\n"
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "note_zh": "要片段本身时同时记录起止下标。",
+   "note_en": "Track start and end indices when you need the slice."
+  },
+  "usage_zh": "max_subarray([1,-2,3]) → 3",
+  "usage_en": "maxSubarray([1,-2,3]) → 3",
+  "keywords_zh": [
+   "最大子数组",
+   "连续和",
+   "kadane"
+  ],
+  "keywords_en": [
+   "maximum subarray",
+   "kadane",
+   "contiguous sum"
+  ],
+  "test_js": "if (maxSubarray([1,-2,3]) !== 3) throw new Error('bad'); if (maxSubarray([-5,-1]) !== -1) throw new Error('all neg'); return 'ok';"
+ },
+ {
+  "id": "edit-distance",
+  "cat": "动态规划",
+  "name_zh": "编辑距离",
+  "name_en": "Edit distance (Levenshtein)",
+  "desc_zh": "两字符串互改的最少步骤。",
+  "desc_en": "Minimum insert/delete/replace steps between two strings.",
+  "impl": {
+   "python": "def edit_distance(a, b):\n    \"\"\"二维 DP。\"\"\"\n    prev = list(range(len(b) + 1))\n    for i, ca in enumerate(a, 1):\n        cur = [i]\n        for j, cb in enumerate(b, 1):\n            cost = 0 if ca == cb else 1\n            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost))\n        prev = cur\n    return prev[-1]",
+   "javascript": "function editDistance(a, b) {\n  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);\n  for (let i = 1; i <= a.length; i++) {\n    const cur = [i];\n    for (let j = 1; j <= b.length; j++) {\n      const cost = a[i - 1] === b[j - 1] ? 0 : 1;\n      cur.push(Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost));\n    }\n    prev = cur;\n  }\n  return prev[b.length];\n}",
+   "go": "package main\n\nfunc editDistance(a, b string) int {\n\tprev := make([]int, len(b)+1)\n\tfor i := range prev {\n\t\tprev[i] = i\n\t}\n\tfor i := 1; i <= len(a); i++ {\n\t\tcur := make([]int, len(b)+1)\n\t\tcur[0] = i\n\t\tfor j := 1; j <= len(b); j++ {\n\t\t\tcost := 1\n\t\t\tif a[i-1] == b[j-1] {\n\t\t\t\tcost = 0\n\t\t\t}\n\t\t\tm := prev[j] + 1\n\t\t\tif cur[j-1]+1 < m {\n\t\t\t\tm = cur[j-1] + 1\n\t\t\t}\n\t\t\tif prev[j-1]+cost < m {\n\t\t\t\tm = prev[j-1] + cost\n\t\t\t}\n\t\t\tcur[j] = m\n\t\t}\n\t\tprev = cur\n\t}\n\treturn prev[len(b)]\n}\n"
+  },
+  "complexity": {
+   "time": "O(mn)",
+   "space": "O(min(m,n))",
+   "note_zh": "只判阈值时可提前截断。",
+   "note_en": "Cut early when only a threshold matters."
+  },
+  "usage_zh": "edit_distance('kitten','sitting') → 3",
+  "usage_en": "editDistance('kitten','sitting') → 3",
+  "keywords_zh": [
+   "编辑距离",
+   "相似度",
+   "levenshtein"
+  ],
+  "keywords_en": [
+   "edit distance",
+   "levenshtein",
+   "similarity"
+  ],
+  "test_js": "if (editDistance('kitten','sitting') !== 3) throw new Error('bad'); if (editDistance('abc','abc') !== 0) throw new Error('equal'); return 'ok';"
+ },
+ {
+  "id": "knapsack-01",
+  "cat": "动态规划",
+  "name_zh": "0/1 背包",
+  "name_en": "0/1 knapsack",
+  "desc_zh": "容量有限时选物品使价值最大。",
+  "desc_en": "Pick items under a capacity to maximise value.",
+  "impl": {
+   "python": "def knapsack(weights, values, capacity):\n    \"\"\"一维 DP，倒序更新。\"\"\"\n    dp = [0] * (capacity + 1)\n    for w, v in zip(weights, values):\n        for c in range(capacity, w - 1, -1):\n            dp[c] = max(dp[c], dp[c - w] + v)\n    return dp[capacity]",
+   "javascript": "function knapsack(weights, values, capacity) {\n  const dp = new Array(capacity + 1).fill(0);\n  for (let i = 0; i < weights.length; i++) {\n    const w = weights[i], v = values[i];\n    for (let c = capacity; c >= w; c--) dp[c] = Math.max(dp[c], dp[c - w] + v);\n  }\n  return dp[capacity];\n}",
+   "go": "package main\n\nfunc knapsack(weights, values []int, capacity int) int {\n\tdp := make([]int, capacity+1)\n\tfor i := range weights {\n\t\tw, v := weights[i], values[i]\n\t\tfor c := capacity; c >= w; c-- {\n\t\t\tif dp[c-w]+v > dp[c] {\n\t\t\t\tdp[c] = dp[c-w] + v\n\t\t\t}\n\t\t}\n\t}\n\treturn dp[capacity]\n}\n"
+  },
+  "complexity": {
+   "time": "O(n·capacity)",
+   "space": "O(capacity)",
+   "note_zh": "容量极大时改搜索或近似。",
+   "note_en": "Use search or approximation when capacity is huge."
+  },
+  "usage_zh": "knapsack([2,3],[4,5],5) → 9",
+  "usage_en": "knapsack([2,3],[4,5],5) → 9",
+  "keywords_zh": [
+   "背包",
+   "容量",
+   "最优选择",
+   "knapsack"
+  ],
+  "keywords_en": [
+   "knapsack",
+   "capacity",
+   "max value selection"
+  ],
+  "test_js": "if (knapsack([2,3],[4,5],5) !== 9) throw new Error('bad'); if (knapsack([10],[1],5) !== 0) throw new Error('no fit'); return 'ok';"
+ },
+ {
+  "id": "coin-change",
+  "cat": "动态规划",
+  "name_zh": "最少硬币数",
+  "name_en": "Minimum coins for amount",
+  "desc_zh": "用给定面额凑出目标金额的最少张数。",
+  "desc_en": "Fewest coins of given denominations to reach an amount.",
+  "impl": {
+   "python": "def coin_change(coins, amount):\n    \"\"\"不可达返回 -1。\"\"\"\n    dp = [0] + [float('inf')] * amount\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a and dp[a - c] + 1 < dp[a]:\n                dp[a] = dp[a - c] + 1\n    return dp[amount] if dp[amount] != float('inf') else -1",
+   "javascript": "function coinChange(coins, amount) {\n  const dp = [0, ...new Array(amount).fill(Infinity)];\n  for (let a = 1; a <= amount; a++) {\n    for (const c of coins) {\n      if (c <= a && dp[a - c] + 1 < dp[a]) dp[a] = dp[a - c] + 1;\n    }\n  }\n  return dp[amount] === Infinity ? -1 : dp[amount];\n}",
+   "go": "package main\n\nfunc coinChange(coins []int, amount int) int {\n\tconst inf = 1 << 30\n\tdp := make([]int, amount+1)\n\tfor i := 1; i <= amount; i++ {\n\t\tdp[i] = inf\n\t}\n\tfor a := 1; a <= amount; a++ {\n\t\tfor _, c := range coins {\n\t\t\tif c <= a && dp[a-c]+1 < dp[a] {\n\t\t\t\tdp[a] = dp[a-c] + 1\n\t\t\t}\n\t\t}\n\t}\n\tif dp[amount] == inf {\n\t\treturn -1\n\t}\n\treturn dp[amount]\n}\n"
+  },
+  "complexity": {
+   "time": "O(amount·coins)",
+   "space": "O(amount)",
+   "note_zh": "面额含 0 会死循环，先过滤。",
+   "note_en": "Filter zero denominations to avoid infinite loops."
+  },
+  "usage_zh": "coin_change([1,2,5], 11) → 3",
+  "usage_en": "coinChange([1,2,5], 11) → 3",
+  "keywords_zh": [
+   "硬币",
+   "凑钱",
+   "最少张数",
+   "找零"
+  ],
+  "keywords_en": [
+   "coin change",
+   "fewest coins",
+   "make amount"
+  ],
+  "test_js": "if (coinChange([1,2,5], 11) !== 3) throw new Error('bad'); if (coinChange([3], 7) !== -1) throw new Error('unreachable'); return 'ok';"
+ },
+ {
+  "id": "lcs",
+  "cat": "动态规划",
+  "name_zh": "最长公共子序列",
+  "name_en": "Longest common subsequence",
+  "desc_zh": "两个序列共同保留的最长顺序片段。",
+  "desc_en": "Longest ordered slice kept by both sequences.",
+  "impl": {
+   "python": "def lcs_length(a, b):\n    \"\"\"只返回长度。\"\"\"\n    prev = [0] * (len(b) + 1)\n    for ca in a:\n        cur = [0]\n        for j, cb in enumerate(b, 1):\n            if ca == cb:\n                cur.append(prev[j - 1] + 1)\n            else:\n                cur.append(max(prev[j], cur[j - 1]))\n        prev = cur\n    return prev[-1]",
+   "javascript": "function lcsLength(a, b) {\n  let prev = new Array(b.length + 1).fill(0);\n  for (const ca of a) {\n    const cur = [0];\n    for (let j = 1; j <= b.length; j++) {\n      if (ca === b[j - 1]) cur.push(prev[j - 1] + 1);\n      else cur.push(Math.max(prev[j], cur[j - 1]));\n    }\n    prev = cur;\n  }\n  return prev[b.length];\n}",
+   "go": "package main\n\nfunc lcsLength(a, b string) int {\n\tprev := make([]int, len(b)+1)\n\tfor _, ca := range a {\n\t\tcur := make([]int, len(b)+1)\n\t\tfor j := 1; j <= len(b); j++ {\n\t\t\tif rune(b[j-1]) == ca {\n\t\t\t\tcur[j] = prev[j-1] + 1\n\t\t\t} else if prev[j] > cur[j-1] {\n\t\t\t\tcur[j] = prev[j]\n\t\t\t} else {\n\t\t\t\tcur[j] = cur[j-1]\n\t\t\t}\n\t\t}\n\t\tprev = cur\n\t}\n\treturn prev[len(b)]\n}\n"
+  },
+  "complexity": {
+   "time": "O(mn)",
+   "space": "O(min(m,n))",
+   "note_zh": "要还原片段需保留完整表或回溯指针。",
+   "note_en": "Keep the full table or back-pointers to reconstruct the slice."
+  },
+  "usage_zh": "lcs_length('abcde','ace') → 3",
+  "usage_en": "lcsLength('abcde','ace') → 3",
+  "keywords_zh": [
+   "公共子序列",
+   "lcs",
+   "共同序列"
+  ],
+  "keywords_en": [
+   "longest common subsequence",
+   "lcs"
+  ],
+  "test_js": "if (lcsLength('abcde','ace') !== 3) throw new Error('bad'); if (lcsLength('abc','xyz') !== 0) throw new Error('none'); return 'ok';"
+ },
+ {
+  "id": "climb-stairs",
+  "cat": "动态规划",
+  "name_zh": "爬楼梯方案数",
+  "name_en": "Climbing stairs ways",
+  "desc_zh": "每次一阶或两阶，到顶的组合数。",
+  "desc_en": "One or two steps at a time; count ways to reach the top.",
+  "impl": {
+   "python": "def climb_stairs(n):\n    \"\"\"斐波那契式递推。\"\"\"\n    a, b = 1, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a",
+   "javascript": "function climbStairs(n) {\n  let a = 1, b = 1;\n  for (let i = 0; i < n; i++) { const t = a + b; a = b; b = t; }\n  return a;\n}",
+   "go": "package main\n\nfunc climbStairs(n int) int {\n\ta, b := 1, 1\n\tfor i := 0; i < n; i++ {\n\t\ta, b = b, a+b\n\t}\n\treturn a\n}\n"
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "note_zh": "n 很大时结果会溢出，用大整数或取模。",
+   "note_en": "Use big integers or a modulus for large n."
+  },
+  "usage_zh": "climb_stairs(3) → 3",
+  "usage_en": "climbStairs(3) → 3",
+  "keywords_zh": [
+   "爬楼梯",
+   "方案数",
+   "stairs"
+  ],
+  "keywords_en": [
+   "climbing stairs",
+   "ways to reach",
+   "fibonacci"
+  ],
+  "test_js": "if (climbStairs(3) !== 3) throw new Error('bad'); if (climbStairs(0) !== 1) throw new Error('zero'); return 'ok';"
+ },
+ {
+  "id": "house-robber",
+  "cat": "动态规划",
+  "name_zh": "相邻不能同取（打家劫舍）",
+  "name_en": "Max sum of non-adjacent items",
+  "desc_zh": "不能取相邻元素时的最大总和。",
+  "desc_en": "Maximum sum without taking adjacent elements.",
+  "impl": {
+   "python": "def max_non_adjacent(nums):\n    \"\"\"取或不取两个状态滚动。\"\"\"\n    prev, cur = 0, 0\n    for x in nums:\n        prev, cur = cur, max(cur, prev + x)\n    return cur",
+   "javascript": "function maxNonAdjacent(nums) {\n  let prev = 0, cur = 0;\n  for (const x of nums) { const c = Math.max(cur, prev + x); prev = cur; cur = c; }\n  return cur;\n}",
+   "go": "package main\n\nfunc maxNonAdjacent(nums []int) int {\n\tprev, cur := 0, 0\n\tfor _, x := range nums {\n\t\tc := cur\n\t\tif prev+x > c {\n\t\t\tc = prev + x\n\t\t}\n\t\tprev, cur = cur, c\n\t}\n\treturn cur\n}\n"
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "note_zh": "环形排列要跑两次（首尾互斥）。",
+   "note_en": "For a circle run it twice since first and last conflict."
+  },
+  "usage_zh": "max_non_adjacent([2,7,9,3]) → 12",
+  "usage_en": "maxNonAdjacent([2,7,9,3]) → 12",
+  "keywords_zh": [
+   "不能相邻",
+   "打家劫舍",
+   "最大不相邻和"
+  ],
+  "keywords_en": [
+   "non adjacent",
+   "house robber",
+   "no adjacent pick"
+  ],
+  "test_js": "if (maxNonAdjacent([2,7,9,3]) !== 11) throw new Error('bad'); if (maxNonAdjacent([5,1,5]) !== 10) throw new Error('ends'); return 'ok';"
+ },
+ {
+  "id": "word-break",
+  "cat": "动态规划",
+  "name_zh": "字符串可否由词表拼出",
+  "name_en": "Word break check",
+  "desc_zh": "判断文本能否被给定词典完全覆盖。",
+  "desc_en": "Check whether text is fully covered by a dictionary.",
+  "impl": {
+   "python": "def word_break(s, words):\n    \"\"\"DP 判定，返回布尔。\"\"\"\n    ok = [False] * (len(s) + 1)\n    ok[0] = True\n    vocab = set(words)\n    for i in range(1, len(s) + 1):\n        for j in range(i):\n            if ok[j] and s[j:i] in vocab:\n                ok[i] = True\n                break\n    return ok[len(s)]",
+   "javascript": "function wordBreak(s, words) {\n  const vocab = new Set(words);\n  const ok = new Array(s.length + 1).fill(false);\n  ok[0] = true;\n  for (let i = 1; i <= s.length; i++) {\n    for (let j = 0; j < i; j++) {\n      if (ok[j] && vocab.has(s.slice(j, i))) { ok[i] = true; break; }\n    }\n  }\n  return ok[s.length];\n}",
+   "go": "package main\n\nfunc wordBreak(s string, words []string) bool {\n\tvocab := make(map[string]bool)\n\tfor _, w := range words {\n\t\tvocab[w] = true\n\t}\n\tok := make([]bool, len(s)+1)\n\tok[0] = true\n\tfor i := 1; i <= len(s); i++ {\n\t\tfor j := 0; j < i; j++ {\n\t\t\tif ok[j] && vocab[s[j:i]] {\n\t\t\t\tok[i] = true\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t}\n\treturn ok[len(s)]\n}\n"
+  },
+  "complexity": {
+   "time": "O(n^2·词长)",
+   "space": "O(n)",
+   "note_zh": "词表极大时按长度分桶再试。",
+   "note_en": "Bucket dictionary words by length when it is large."
+  },
+  "usage_zh": "word_break('leetcode', ['leet','code']) → True",
+  "usage_en": "wordBreak('leetcode', ['leet','code']) → true",
+  "keywords_zh": [
+   "分词",
+   "词表",
+   "能否拆分",
+   "word break"
+  ],
+  "keywords_en": [
+   "word break",
+   "segmentation",
+   "dictionary split"
+  ],
+  "test_js": "if (!wordBreak('leetcode', ['leet','code'])) throw new Error('bad'); if (wordBreak('abc', ['a','b'])) throw new Error('uncovered'); return 'ok';"
+ },
+ {
+  "id": "bfs-shortest-path",
+  "cat": "图与树",
+  "name_zh": "BFS 最短路径（无权图）",
+  "name_en": "BFS shortest path",
+  "desc_zh": "边权相同时用广度优先求最少步数。",
+  "desc_en": "Use breadth-first when edges are unweighted.",
+  "impl": {
+   "python": "from collections import deque\n\ndef bfs_distance(graph, start, goal):\n    \"\"\"graph 是 {节点: [邻居]}，返回步数或 -1。\"\"\"\n    seen = {start}\n    q = deque([(start, 0)])\n    while q:\n        node, dist = q.popleft()\n        if node == goal:\n            return dist\n        for nxt in graph.get(node, []):\n            if nxt not in seen:\n                seen.add(nxt)\n                q.append((nxt, dist + 1))\n    return -1",
+   "javascript": "function bfsDistance(graph, start, goal) {\n  const seen = new Set([start]);\n  const q = [[start, 0]];\n  while (q.length) {\n    const [node, dist] = q.shift();\n    if (node === goal) return dist;\n    for (const nxt of (graph[node] || [])) {\n      if (!seen.has(nxt)) { seen.add(nxt); q.push([nxt, dist + 1]); }\n    }\n  }\n  return -1;\n}",
+   "go": "package main\n\nfunc bfsDistance(graph map[string][]string, start, goal string) int {\n\tseen := map[string]bool{start: true}\n\tq := [][2]interface{}{{start, 0}}\n\tfor len(q) > 0 {\n\t\tnode := q[0][0].(string)\n\t\tdist := q[0][1].(int)\n\t\tq = q[1:]\n\t\tif node == goal {\n\t\t\treturn dist\n\t\t}\n\t\tfor _, nxt := range graph[node] {\n\t\t\tif !seen[nxt] {\n\t\t\t\tseen[nxt] = true\n\t\t\t\tq = append(q, [2]interface{}{nxt, dist + 1})\n\t\t\t}\n\t\t}\n\t}\n\treturn -1\n}\n"
+  },
+  "complexity": {
+   "time": "O(V+E)",
+   "space": "O(V)",
+   "note_zh": "要路径本身时记录前驱再回溯。",
+   "note_en": "Store predecessors and backtrack to rebuild the path."
+  },
+  "usage_zh": "bfs_distance({'a':['b'],'b':['c']}, 'a', 'c') → 2",
+  "usage_en": "bfsDistance({'a':['b'],'b':['c']}, 'a', 'c') → 2",
+  "keywords_zh": [
+   "最短路径",
+   "bfs",
+   "广度优先",
+   "步数"
+  ],
+  "keywords_en": [
+   "shortest path",
+   "bfs",
+   "breadth first",
+   "steps"
+  ],
+  "test_js": "const g = { a: ['b'], b: ['c'], c: [] }; if (bfsDistance(g, 'a', 'c') !== 2) throw new Error('bad'); if (bfsDistance(g, 'a', 'z') !== -1) throw new Error('unreachable'); return 'ok';"
+ },
+ {
+  "id": "dfs-tree",
+  "cat": "图与树",
+  "name_zh": "DFS 遍历（含环检测）",
+  "name_en": "DFS traversal with cycle guard",
+  "desc_zh": "深度优先走全部可达节点，避免重复与环。",
+  "desc_en": "Depth-first walk covering reachable nodes without loops.",
+  "impl": {
+   "python": "def dfs_all(graph, start):\n    \"\"\"返回访问顺序。\"\"\"\n    seen = set()\n    out = []\n    stack = [start]\n    while stack:\n        node = stack.pop()\n        if node in seen:\n            continue\n        seen.add(node)\n        out.append(node)\n        for nxt in graph.get(node, []):\n            if nxt not in seen:\n                stack.append(nxt)\n    return out",
+   "javascript": "function dfsAll(graph, start) {\n  const seen = new Set(), out = [], stack = [start];\n  while (stack.length) {\n    const node = stack.pop();\n    if (seen.has(node)) continue;\n    seen.add(node);\n    out.push(node);\n    for (const nxt of (graph[node] || [])) if (!seen.has(nxt)) stack.push(nxt);\n  }\n  return out;\n}",
+   "go": "package main\n\nfunc dfsAll(graph map[string][]string, start string) []string {\n\tseen := map[string]bool{}\n\tout := []string{}\n\tstack := []string{start}\n\tfor len(stack) > 0 {\n\t\tnode := stack[len(stack)-1]\n\t\tstack = stack[:len(stack)-1]\n\t\tif seen[node] {\n\t\t\tcontinue\n\t\t}\n\t\tseen[node] = true\n\t\tout = append(out, node)\n\t\tfor _, nxt := range graph[node] {\n\t\t\tif !seen[nxt] {\n\t\t\t\tstack = append(stack, nxt)\n\t\t\t}\n\t\t}\n\t}\n\treturn out\n}\n"
+  },
+  "complexity": {
+   "time": "O(V+E)",
+   "space": "O(V)",
+   "note_zh": "递归写法在深图上会爆栈，用显式栈。",
+   "note_en": "Recursion overflows on deep graphs; use an explicit stack."
+  },
+  "usage_zh": "dfs_all({'a':['b','c']}, 'a') → ['a','c','b']",
+  "usage_en": "dfsAll({'a':['b','c']}, 'a') → ['a','c','b']",
+  "keywords_zh": [
+   "深度优先",
+   "dfs",
+   "遍历",
+   "连通"
+  ],
+  "keywords_en": [
+   "dfs",
+   "depth first",
+   "traverse graph"
+  ],
+  "test_js": "const g = { a: ['b', 'c'], b: [], c: [] }; const r = dfsAll(g, 'a'); if (r[0] !== 'a' || r.length !== 3) throw new Error('bad'); return 'ok';"
+ },
+ {
+  "id": "dijkstra",
+  "cat": "图与树",
+  "name_zh": "Dijkstra 最短距离（带权）",
+  "name_en": "Dijkstra shortest distance",
+  "desc_zh": "非负权重下的单源最短距离。",
+  "desc_en": "Single-source shortest distance with non-negative weights.",
+  "impl": {
+   "python": "import heapq\n\ndef dijkstra(graph, start):\n    \"\"\"graph 是 {节点: [(邻居, 权重)]}，返回距离表。\"\"\"\n    dist = {start: 0}\n    heap = [(0, start)]\n    while heap:\n        d, node = heapq.heappop(heap)\n        if d > dist.get(node, float('inf')):\n            continue\n        for nxt, w in graph.get(node, []):\n            nd = d + w\n            if nd < dist.get(nxt, float('inf')):\n                dist[nxt] = nd\n                heapq.heappush(heap, (nd, nxt))\n    return dist",
+   "javascript": "function dijkstra(graph, start) {\n  const dist = { [start]: 0 };\n  const heap = [{ d: 0, node: start }];\n  const push = (e) => {\n    heap.push(e);\n    let i = heap.length - 1;\n    while (i > 0) {\n      const p = (i - 1) >> 1;\n      if (heap[p].d <= heap[i].d) break;\n      [heap[p], heap[i]] = [heap[i], heap[p]];\n      i = p;\n    }\n  };\n  const pop = () => {\n    const top = heap[0];\n    const last = heap.pop();\n    if (heap.length) {\n      heap[0] = last;\n      let i = 0;\n      while (true) {\n        const l = 2 * i + 1, r = l + 1; let m = i;\n        if (l < heap.length && heap[l].d < heap[m].d) m = l;\n        if (r < heap.length && heap[r].d < heap[m].d) m = r;\n        if (m === i) break;\n        [heap[m], heap[i]] = [heap[i], heap[m]]; i = m;\n      }\n    }\n    return top;\n  };\n  while (heap.length) {\n    const { d, node } = pop();\n    if (d > (dist[node] ?? Infinity)) continue;\n    for (const [nxt, w] of (graph[node] || [])) {\n      const nd = d + w;\n      if (nd < (dist[nxt] ?? Infinity)) { dist[nxt] = nd; push({ d: nd, node: nxt }); }\n    }\n  }\n  return dist;\n}",
+   "go": "package main\n\nimport \"container/heap\"\n\type distItem struct {\n\td    int\n\tnode string\n}\n\ntype distHeap []distItem\n\nfunc (h distHeap) Len() int            { return len(h) }\nfunc (h distHeap) Less(i, j int) bool   { return h[i].d < h[j].d }\nfunc (h distHeap) Swap(i, j int)        { h[i], h[j] = h[j], h[i] }\nfunc (h *distHeap) Push(x interface{})  { *h = append(*h, x.(distItem)) }\nfunc (h *distHeap) Pop() interface{} {\n\told := *h\n\tv := old[len(old)-1]\n\t*h = old[:len(old)-1]\n\treturn v\n}\n\nfunc dijkstra(graph map[string][][2]interface{}, start string) map[string]int {\n\tdist := map[string]int{start: 0}\n\th := &distHeap{{0, start}}\n\theap.Init(h)\n\tfor h.Len() > 0 {\n\t\titem := heap.Pop(h).(distItem)\n\t\tif item.d > dist[item.node] {\n\t\t\tcontinue\n\t\t}\n\t\tfor _, e := range graph[item.node] {\n\t\t\tnxt := e[0].(string)\n\t\t\tw := e[1].(int)\n\t\t\tnd := item.d + w\n\t\t\tif cur, ok := dist[nxt]; !ok || nd < cur {\n\t\t\t\tdist[nxt] = nd\n\t\t\t\theap.Push(h, distItem{nd, nxt})\n\t\t\t}\n\t\t}\n\t}\n\treturn dist\n}\n"
+  },
+  "complexity": {
+   "time": "O((V+E) log V)",
+   "space": "O(V)",
+   "note_zh": "负权边要用 Bellman-Ford。",
+   "note_en": "Use Bellman-Ford for negative weights."
+  },
+  "usage_zh": "dijkstra({'a': [('b', 2)]}, 'a') → {'a':0,'b':2}",
+  "usage_en": "dijkstra({'a': [('b', 2)]}, 'a') → {'a':0,'b':2}",
+  "keywords_zh": [
+   "dijkstra",
+   "带权最短路径",
+   "最短路"
+  ],
+  "keywords_en": [
+   "dijkstra",
+   "weighted shortest path",
+   "min distance"
+  ],
+  "test_js": "const g = { a: [['b', 2], ['c', 5]], b: [['c', 1]], c: [] }; const d = dijkstra(g, 'a'); if (d.b !== 2 || d.c !== 3) throw new Error('bad'); return 'ok';"
+ },
+ {
+  "id": "topological-sort",
+  "cat": "图与树",
+  "name_zh": "拓扑排序（依赖顺序）",
+  "name_en": "Topological sort",
+  "desc_zh": "按依赖关系排出执行顺序。",
+  "desc_en": "Order tasks so dependencies come first.",
+  "impl": {
+   "python": "from collections import deque\n\ndef topo_sort(nodes, edges):\n    \"\"\"edges 是 [(先, 后)]，返回顺序或 None。\"\"\"\n    indeg = {n: 0 for n in nodes}\n    adj = {n: [] for n in nodes}\n    for a, b in edges:\n        adj[a].append(b)\n        indeg[b] += 1\n    q = deque([n for n in nodes if indeg[n] == 0])\n    out = []\n    while q:\n        n = q.popleft()\n        out.append(n)\n        for nxt in adj[n]:\n            indeg[nxt] -= 1\n            if indeg[nxt] == 0:\n                q.append(nxt)\n    return out if len(out) == len(nodes) else None",
+   "javascript": "function topoSort(nodes, edges) {\n  const indeg = {}, adj = {};\n  for (const n of nodes) { indeg[n] = 0; adj[n] = []; }\n  for (const [a, b] of edges) { adj[a].push(b); indeg[b]++; }\n  const q = nodes.filter(n => indeg[n] === 0);\n  const out = [];\n  while (q.length) {\n    const n = q.shift();\n    out.push(n);\n    for (const nxt of adj[n]) { indeg[nxt]--; if (indeg[nxt] === 0) q.push(nxt); }\n  }\n  return out.length === nodes.length ? out : null;\n}",
+   "go": "package main\n\nfunc topoSort(nodes []string, edges [][2]string) []string {\n\tindeg := make(map[string]int)\n\tadj := make(map[string][]string)\n\tfor _, n := range nodes {\n\t\tindeg[n] = 0\n\t\tadj[n] = nil\n\t}\n\tfor _, e := range edges {\n\t\tadj[e[0]] = append(adj[e[0]], e[1])\n\t\tindeg[e[1]]++\n\t}\n\tq := []string{}\n\tfor _, n := range nodes {\n\t\tif indeg[n] == 0 {\n\t\t\tq = append(q, n)\n\t\t}\n\t}\n\tout := []string{}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tout = append(out, n)\n\t\tfor _, nxt := range adj[n] {\n\t\t\tindeg[nxt]--\n\t\t\tif indeg[nxt] == 0 {\n\t\t\t\tq = append(q, nxt)\n\t\t\t}\n\t\t}\n\t}\n\tif len(out) != len(nodes) {\n\t\treturn nil\n\t}\n\treturn out\n}\n"
+  },
+  "complexity": {
+   "time": "O(V+E)",
+   "space": "O(V)",
+   "note_zh": "返回 None 说明存在环。",
+   "note_en": "A null result means there is a cycle."
+  },
+  "usage_zh": "topo_sort(['a','b','c'], [('a','b'),('b','c')]) → ['a','b','c']",
+  "usage_en": "topoSort(['a','b','c'], [['a','b'],['b','c']]) → ['a','b','c']",
+  "keywords_zh": [
+   "拓扑排序",
+   "依赖",
+   "构建顺序",
+   "topological"
+  ],
+  "keywords_en": [
+   "topological sort",
+   "dependencies",
+   "build order"
+  ],
+  "test_js": "if (JSON.stringify(topoSort(['a','b','c'], [['a','b'],['b','c']])) !== '[\"a\",\"b\",\"c\"]') throw new Error('bad'); if (topoSort(['a','b'], [['a','b'],['b','a']]) !== null) throw new Error('cycle'); return 'ok';"
+ },
+ {
+  "id": "bellman-ford",
+  "cat": "图与树",
+  "name_zh": "Bellman-Ford（可含负权）",
+  "name_en": "Bellman-Ford with negative weights",
+  "desc_zh": "允许负权边并检测负环。",
+  "desc_en": "Handles negative weights and detects negative cycles.",
+  "impl": {
+   "python": "def bellman_ford(nodes, edges, start):\n    \"\"\"edges 是 [(从, 到, 权重)]；负环返回 None。\"\"\"\n    dist = {n: float('inf') for n in nodes}\n    dist[start] = 0\n    for _ in range(len(nodes) - 1):\n        for a, b, w in edges:\n            if dist[a] != float('inf') and dist[a] + w < dist[b]:\n                dist[b] = dist[a] + w\n    for a, b, w in edges:\n        if dist[a] != float('inf') and dist[a] + w < dist[b]:\n            return None\n    return dist",
+   "javascript": "function bellmanFord(nodes, edges, start) {\n  const dist = {};\n  for (const n of nodes) dist[n] = Infinity;\n  dist[start] = 0;\n  for (let i = 0; i < nodes.length - 1; i++) {\n    for (const [a, b, w] of edges) {\n      if (dist[a] !== Infinity && dist[a] + w < dist[b]) dist[b] = dist[a] + w;\n    }\n  }\n  for (const [a, b, w] of edges) {\n    if (dist[a] !== Infinity && dist[a] + w < dist[b]) return null;\n  }\n  return dist;\n}",
+   "go": "package main\n\nfunc bellmanFord(nodes []string, edges [][3]interface{}, start string) map[string]int {\n\tdist := make(map[string]int)\n\tfor _, n := range nodes {\n\t\tdist[n] = 1 << 30\n\t}\n\tdist[start] = 0\n\tfor i := 0; i < len(nodes)-1; i++ {\n\t\tfor _, e := range edges {\n\t\t\ta := e[0].(string)\n\t\t\tb := e[1].(string)\n\t\t\tw := e[2].(int)\n\t\t\tif dist[a] != 1<<30 && dist[a]+w < dist[b] {\n\t\t\t\tdist[b] = dist[a] + w\n\t\t\t}\n\t\t}\n\t}\n\tfor _, e := range edges {\n\t\ta := e[0].(string)\n\t\tb := e[1].(string)\n\t\tw := e[2].(int)\n\t\tif dist[a] != 1<<30 && dist[a]+w < dist[b] {\n\t\t\treturn nil\n\t\t}\n\t}\n\treturn dist\n}\n"
+  },
+  "complexity": {
+   "time": "O(V·E)",
+   "space": "O(V)",
+   "note_zh": "负环存在时距离无意义。",
+   "note_en": "Distances are meaningless when a negative cycle exists."
+  },
+  "usage_zh": "bellman_ford(['a','b'], [('a','b',-2)], 'a') → {'a':0,'b':-2}",
+  "usage_en": "bellmanFord(['a','b'], [['a','b',-2]], 'a') → {'a':0,'b':-2}",
+  "keywords_zh": [
+   "负权",
+   "bellman",
+   "负环"
+  ],
+  "keywords_en": [
+   "bellman ford",
+   "negative weight",
+   "negative cycle"
+  ],
+  "test_js": "const d = bellmanFord(['a','b'], [['a','b',-2]], 'a'); if (d.b !== -2) throw new Error('bad'); if (bellmanFord(['a','b'], [['a','b',1],['b','a',-2]], 'a') !== null) throw new Error('cycle'); return 'ok';"
+ },
+ {
+  "id": "prim-mst",
+  "cat": "图与树",
+  "name_zh": "最小生成树（Prim）",
+  "name_en": "Minimum spanning tree (Prim)",
+  "desc_zh": "把全图连通且总权重最小。",
+  "desc_en": "Connect all vertices at minimum total weight.",
+  "impl": {
+   "python": "def prim_mst(nodes, edges):\n    \"\"\"edges 是 [(a, b, 权重)]，返回总权重或 None。\"\"\"\n    adj = {n: [] for n in nodes}\n    for a, b, w in edges:\n        adj[a].append((b, w))\n        adj[b].append((a, w))\n    seen = {nodes[0]}\n    total = 0\n    while len(seen) < len(nodes):\n        best = None\n        for n in seen:\n            for nxt, w in adj[n]:\n                if nxt not in seen and (best is None or w < best[1]):\n                    best = (nxt, w)\n        if best is None:\n            return None\n        total += best[1]\n        seen.add(best[0])\n    return total",
+   "javascript": "function primMST(nodes, edges) {\n  const adj = {};\n  for (const n of nodes) adj[n] = [];\n  for (const [a, b, w] of edges) { adj[a].push([b, w]); adj[b].push([a, w]); }\n  const seen = new Set([nodes[0]]);\n  let total = 0;\n  while (seen.size < nodes.length) {\n    let best = null;\n    for (const n of seen) {\n      for (const [nxt, w] of adj[n]) {\n        if (!seen.has(nxt) && (!best || w < best[1])) best = [nxt, w];\n      }\n    }\n    if (!best) return null;\n    total += best[1];\n    seen.add(best[0]);\n  }\n  return total;\n}",
+   "go": "package main\n\nfunc primMST(nodes []string, edges [][3]interface{}) (int, bool) {\n\tadj := make(map[string][][2]interface{})\n\tfor _, n := range nodes {\n\t\tadj[n] = nil\n\t}\n\tfor _, e := range edges {\n\t\ta := e[0].(string)\n\t\tb := e[1].(string)\n\t\tw := e[2].(int)\n\t\tadj[a] = append(adj[a], [2]interface{}{b, w})\n\t\tadj[b] = append(adj[b], [2]interface{}{a, w})\n\t}\n\tseen := map[string]bool{nodes[0]: true}\n\ttotal := 0\n\tfor len(seen) < len(nodes) {\n\t\tvar best [2]interface{}\n\t\tfound := false\n\t\tfor n := range seen {\n\t\t\tfor _, e := range adj[n] {\n\t\t\t\tnxt := e[0].(string)\n\t\t\t\tw := e[1].(int)\n\t\t\t\tif !seen[nxt] && (!found || w < best[1].(int)) {\n\t\t\t\t\tbest = [2]interface{}{nxt, w}\n\t\t\t\t\tfound = true\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tif !found {\n\t\t\treturn 0, false\n\t\t}\n\t\ttotal += best[1].(int)\n\t\tseen[best[0].(string)] = true\n\t}\n\treturn total, true\n}\n"
+  },
+  "complexity": {
+   "time": "O(V^2) 朴素 / O(E log V) 堆优化",
+   "space": "O(V+E)",
+   "note_zh": "图不连通时无解。",
+   "note_en": "No solution when the graph is disconnected."
+  },
+  "usage_zh": "prim_mst(['a','b','c'], [('a','b',1),('b','c',2)]) → 3",
+  "usage_en": "primMST(['a','b','c'], [['a','b',1],['b','c',2]]) → 3",
+  "keywords_zh": [
+   "最小生成树",
+   "mst",
+   "连通成本"
+  ],
+  "keywords_en": [
+   "minimum spanning tree",
+   "mst",
+   "connect cost"
+  ],
+  "test_js": "if (primMST(['a','b','c'], [['a','b',1],['b','c',2],['a','c',5]]) !== 3) throw new Error('bad'); if (primMST(['a','b','c'], [['a','b',1]]) !== null) throw new Error('disconnected'); return 'ok';"
+ },
+ {
+  "id": "fenwick-update",
+  "cat": "数据结构",
+  "name_zh": "树状数组（前缀和）",
+  "name_en": "Fenwick tree (BIT)",
+  "desc_zh": "单点更新 + 前缀求和，都是对数时间。",
+  "desc_en": "Point update plus prefix sum, both logarithmic.",
+  "impl": {
+   "python": "class Fenwick:\n    \"\"\"下标从 1 开始。\"\"\"\n    def __init__(self, n):\n        self.n = n\n        self.t = [0] * (n + 1)\n\n    def add(self, i, delta):\n        while i <= self.n:\n            self.t[i] += delta\n            i += i & -i\n\n    def prefix(self, i):\n        s = 0\n        while i > 0:\n            s += self.t[i]\n            i -= i & -i\n        return s\n\n    def range_sum(self, l, r):\n        return self.prefix(r) - self.prefix(l - 1)",
+   "javascript": "class Fenwick {\n  constructor(n) { this.n = n; this.t = new Array(n + 1).fill(0); }\n  add(i, delta) { for (; i <= this.n; i += i & -i) this.t[i] += delta; }\n  prefix(i) { let s = 0; for (; i > 0; i -= i & -i) s += this.t[i]; return s; }\n  rangeSum(l, r) { return this.prefix(r) - this.prefix(l - 1); }\n}",
+   "go": "package main\n\ntype Fenwick struct {\n\tn int\n\tt []int\n}\n\nfunc NewFenwick(n int) *Fenwick { return &Fenwick{n: n, t: make([]int, n+1)} }\n\nfunc (f *Fenwick) Add(i, delta int) {\n\tfor ; i <= f.n; i += i & -i {\n\t\tf.t[i] += delta\n\t}\n}\n\nfunc (f *Fenwick) Prefix(i int) int {\n\ts := 0\n\tfor ; i > 0; i -= i & -i {\n\t\ts += f.t[i]\n\t}\n\treturn s\n}\n\nfunc (f *Fenwick) RangeSum(l, r int) int { return f.Prefix(r) - f.Prefix(l-1) }\n"
+  },
+  "complexity": {
+   "time": "O(log n)",
+   "space": "O(n)",
+   "note_zh": "下标必须从 1 起，0 会死循环。",
+   "note_en": "Indices start at 1; index 0 loops forever."
+  },
+  "usage_zh": "f.add(1, 5); f.range_sum(1, 3) → 5",
+  "usage_en": "f.add(1, 5); f.rangeSum(1, 3) → 5",
+  "keywords_zh": [
+   "树状数组",
+   "前缀和",
+   "fenwick",
+   "bit"
+  ],
+  "keywords_en": [
+   "fenwick tree",
+   "bit",
+   "prefix sum"
+  ],
+  "test_js": "const f = new Fenwick(5); f.add(1, 5); f.add(3, 2); if (f.rangeSum(1, 3) !== 7) throw new Error('bad'); if (f.prefix(2) !== 5) throw new Error('prefix'); return 'ok';"
+ },
+ {
+  "id": "segment-tree-sum",
+  "cat": "数据结构",
+  "name_zh": "线段树（区间求和 + 更新）",
+  "name_en": "Segment tree (range sum + update)",
+  "desc_zh": "区间求和与单点修改都对数时间。",
+  "desc_en": "Range sum and point update in logarithmic time.",
+  "impl": {
+   "python": "class SegmentTree:\n    \"\"\"迭代线段树，求和。\"\"\"\n    def __init__(self, nums):\n        self.n = len(nums)\n        self.t = [0] * (2 * self.n)\n        self.t[self.n:] = list(nums)\n        for i in range(self.n - 1, 0, -1):\n            self.t[i] = self.t[2 * i] + self.t[2 * i + 1]\n\n    def update(self, i, value):\n        i += self.n\n        self.t[i] = value\n        i //= 2\n        while i:\n            self.t[i] = self.t[2 * i] + self.t[2 * i + 1]\n            i //= 2\n\n    def query(self, l, r):\n        l += self.n\n        r += self.n + 1\n        s = 0\n        while l < r:\n            if l & 1:\n                s += self.t[l]\n                l += 1\n            if r & 1:\n                r -= 1\n                s += self.t[r]\n            l //= 2\n            r //= 2\n        return s",
+   "javascript": "class SegmentTree {\n  constructor(nums) {\n    this.n = nums.length;\n    this.t = new Array(2 * this.n).fill(0);\n    for (let i = 0; i < this.n; i++) this.t[this.n + i] = nums[i];\n    for (let i = this.n - 1; i > 0; i--) this.t[i] = this.t[2 * i] + this.t[2 * i + 1];\n  }\n  update(i, value) {\n    i += this.n;\n    this.t[i] = value;\n    i >>= 1;\n    while (i) { this.t[i] = this.t[2 * i] + this.t[2 * i + 1]; i >>= 1; }\n  }\n  query(l, r) {\n    l += this.n; r += this.n + 1;\n    let s = 0;\n    while (l < r) {\n      if (l & 1) s += this.t[l++];\n      if (r & 1) s += this.t[--r];\n      l >>= 1; r >>= 1;\n    }\n    return s;\n  }\n}",
+   "go": "package main\n\ntype SegmentTree struct {\n\tn int\n\tt []int\n}\n\nfunc NewSegmentTree(nums []int) *SegmentTree {\n\tst := &SegmentTree{n: len(nums), t: make([]int, 2*len(nums))}\n\tcopy(st.t[len(nums):], nums)\n\tfor i := len(nums) - 1; i > 0; i-- {\n\t\tst.t[i] = st.t[2*i] + st.t[2*i+1]\n\t}\n\treturn st\n}\n\nfunc (s *SegmentTree) Update(i, value int) {\n\ti += s.n\n\ts.t[i] = value\n\tfor i /= 2; i > 0; i /= 2 {\n\t\ts.t[i] = s.t[2*i] + s.t[2*i+1]\n\t}\n}\n\nfunc (s *SegmentTree) Query(l, r int) int {\n\tl += s.n\n\tr += s.n + 1\n\tsum := 0\n\tfor l < r {\n\t\tif l&1 == 1 {\n\t\t\tsum += s.t[l]\n\t\t\tl++\n\t\t}\n\t\tif r&1 == 1 {\n\t\t\tr--\n\t\t\tsum += s.t[r]\n\t\t}\n\t\tl /= 2\n\t\tr /= 2\n\t}\n\treturn sum\n}\n"
+  },
+  "complexity": {
+   "time": "构建 O(n)，查询/更新 O(log n)",
+   "space": "O(n)",
+   "note_zh": "空数组时树长度为 0，查询要判空。",
+   "note_en": "An empty array yields a zero-length tree; guard queries."
+  },
+  "usage_zh": "st.query(0, 2) → 前三项和",
+  "usage_en": "st.query(0, 2) → sum of first three",
+  "keywords_zh": [
+   "线段树",
+   "区间和",
+   "segment tree"
+  ],
+  "keywords_en": [
+   "segment tree",
+   "range sum",
+   "range query"
+  ],
+  "test_js": "const st = new SegmentTree([1,2,3,4]); if (st.query(0, 2) !== 6) throw new Error('bad'); st.update(1, 10); if (st.query(0, 2) !== 14) throw new Error('after update'); return 'ok';"
+ },
+ {
+  "id": "binary-tree-bfs-levels",
+  "cat": "图与树",
+  "name_zh": "二叉树按层输出",
+  "name_en": "Binary tree level order",
+  "desc_zh": "逐层收集节点值。",
+  "desc_en": "Collect node values layer by layer.",
+  "impl": {
+   "python": "from collections import deque\n\ndef level_order(root):\n    \"\"\"节点含 val, left, right。\"\"\"\n        \n    if not root:\n        return []\n    out = []\n    q = deque([root])\n    while q:\n        level = []\n        for _ in range(len(q)):\n            node = q.popleft()\n            level.append(node.val)\n            if node.left:\n                q.append(node.left)\n            if node.right:\n                q.append(node.right)\n        out.append(level)\n    return out",
+   "javascript": "function levelOrder(root) {\n  if (!root) return [];\n  const out = [];\n  let q = [root];\n  while (q.length) {\n    const level = [], next = [];\n    for (const node of q) {\n      level.push(node.val);\n      if (node.left) next.push(node.left);\n      if (node.right) next.push(node.right);\n    }\n    out.push(level);\n    q = next;\n  }\n  return out;\n}",
+   "go": "package main\n\nimport \"container/list\"\n\ntype TreeNode struct {\n\tVal   int\n\tLeft  *TreeNode\n\tRight *TreeNode\n}\n\nfunc levelOrder(root *TreeNode) [][]int {\n\tif root == nil {\n\t\treturn nil\n\t}\n\tout := [][]int{}\n\tq := list.New()\n\tq.PushBack(root)\n\tfor q.Len() > 0 {\n\t\tlevel := []int{}\n\t\tsize := q.Len()\n\t\tfor i := 0; i < size; i++ {\n\t\t\tnode := q.Front().Value.(*TreeNode)\n\t\t\tq.Remove(q.Front())\n\t\t\tlevel = append(level, node.Val)\n\t\t\tif node.Left != nil {\n\t\t\t\tq.PushBack(node.Left)\n\t\t\t}\n\t\t\tif node.Right != nil {\n\t\t\t\tq.PushBack(node.Right)\n\t\t\t}\n\t\t}\n\t\tout = append(out, level)\n\t}\n\treturn out\n}\n"
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(n)",
+   "note_zh": "深树用迭代避免递归爆栈。",
+   "note_en": "Iterate instead of recursing on deep trees."
+  },
+  "usage_zh": "level_order({3,左1,右2}) → [[3],[1,2]]",
+  "usage_en": "levelOrder({3,left:1,right:2}) → [[3],[1,2]]",
+  "keywords_zh": [
+   "层序遍历",
+   "按层",
+   "level order",
+   "二叉树"
+  ],
+  "keywords_en": [
+   "level order",
+   "breadth first tree",
+   "binary tree"
+  ],
+  "test_js": "const root = { val: 3, left: { val: 1, left: null, right: null }, right: { val: 2, left: null, right: null } }; if (JSON.stringify(levelOrder(root)) !== '[[3],[1,2]]') throw new Error('bad'); return 'ok';"
+ },
+ {
+  "id": "bst-insert",
+  "cat": "图与树",
+  "name_zh": "二叉搜索树插入与查找",
+  "name_en": "BST insert and search",
+  "desc_zh": "有序插入保持搜索性质。",
+  "desc_en": "Insert while preserving the search property.",
+  "impl": {
+   "python": "def bst_insert(root, value):\n    \"\"\"返回新的根节点。\"\"\"\n    if not root:\n        return {'val': value, 'left': None, 'right': None}\n    if value < root['val']:\n        root['left'] = bst_insert(root['left'], value)\n    elif value > root['val']:\n        root['right'] = bst_insert(root['right'], value)\n    return root\n\ndef bst_search(root, value):\n    \"\"\"存在返回 True。\"\"\"\n    while root:\n        if root['val'] == value:\n            return True\n        root = root['left'] if value < root['val'] else root['right']\n    return False",
+   "javascript": "function bstInsert(root, value) {\n  if (!root) return { val: value, left: null, right: null };\n  if (value < root.val) root.left = bstInsert(root.left, value);\n  else if (value > root.val) root.right = bstInsert(root.right, value);\n  return root;\n}\n\nfunction bstSearch(root, value) {\n  while (root) {\n    if (root.val === value) return true;\n    root = value < root.val ? root.left : root.right;\n  }\n  return false;\n}",
+   "go": "package main\n\ntype Node struct {\n\tVal   int\n\tLeft  *Node\n\tRight *Node\n}\n\nfunc bstInsert(root *Node, value int) *Node {\n\tif root == nil {\n\t\treturn &Node{Val: value}\n\t}\n\tif value < root.Val {\n\t\troot.Left = bstInsert(root.Left, value)\n\t} else if value > root.Val {\n\t\troot.Right = bstInsert(root.Right, value)\n\t}\n\treturn root\n}\n\nfunc bstSearch(root *Node, value int) bool {\n\tfor root != nil {\n\t\tif root.Val == value {\n\t\t\treturn true\n\t\t}\n\t\tif value < root.Val {\n\t\t\troot = root.Left\n\t\t} else {\n\t\t\troot = root.Right\n\t\t}\n\t}\n\treturn false\n}\n"
+  },
+  "complexity": {
+   "time": "平均 O(log n)，最坏 O(n)",
+   "space": "O(n)",
+   "note_zh": "插入顺序递增会退化成链表。",
+   "note_en": "Sorted insertion order degenerates into a linked list."
+  },
+  "usage_zh": "bst_search(root, 5) → True",
+  "usage_en": "bstSearch(root, 5) → true",
+  "keywords_zh": [
+   "二叉搜索树",
+   "bst",
+   "查找树"
+  ],
+  "keywords_en": [
+   "binary search tree",
+   "bst",
+   "search tree"
+  ],
+  "test_js": "let r = null; for (const v of [5, 2, 8]) r = bstInsert(r, v); if (!bstSearch(r, 8)) throw new Error('hit'); if (bstSearch(r, 4)) throw new Error('miss'); return 'ok';"
+ },
+ {
+  "id": "trie-prefix",
+  "cat": "数据结构",
+  "name_zh": "前缀树（Trie）",
+  "name_en": "Trie for prefix lookup",
+  "desc_zh": "按前缀快速判断词是否存在与统计前缀数量。",
+  "desc_en": "Fast prefix existence checks and prefix counts.",
+  "impl": {
+   "python": "class Trie:\n    \"\"\"插入与前缀查询。\"\"\"\n    def __init__(self):\n        self.root = {}\n        self.counts = {}\n\n    def insert(self, word):\n        node = self.root\n        for ch in word:\n            node = node.setdefault(ch, {})\n        node['#'] = True\n        for i in range(1, len(word) + 1):\n            p = word[:i]\n            self.counts[p] = self.counts.get(p, 0) + 1\n\n    def has(self, word):\n        node = self.root\n        for ch in word:\n            if ch not in node:\n                return False\n            node = node[ch]\n        return '#' in node\n\n    def prefix_count(self, prefix):\n        return self.counts.get(prefix, 0)",
+   "javascript": "class Trie {\n  constructor() { this.root = {}; this.counts = {}; }\n  insert(word) {\n    let node = this.root;\n    for (const ch of word) node = node[ch] || (node[ch] = {});\n    node['#'] = true;\n    for (let i = 1; i <= word.length; i++) {\n      const p = word.slice(0, i);\n      this.counts[p] = (this.counts[p] || 0) + 1;\n    }\n  }\n  has(word) {\n    let node = this.root;\n    for (const ch of word) {\n      if (!node[ch]) return false;\n      node = node[ch];\n    }\n    return !!node['#'];\n  }\n  prefixCount(prefix) { return this.counts[prefix] || 0; }\n}",
+   "go": "package main\n\ntype Trie struct {\n\troot   map[byte]map[byte]map[string]interface{}\n\tcounts map[string]int\n}\n\nfunc NewTrie() *Trie {\n\treturn &Trie{root: map[byte]map[byte]map[string]interface{}{}, counts: map[string]int{}}\n}\n"
+  },
+  "complexity": {
+   "time": "O(词长)",
+   "space": "O(总字符)",
+   "note_zh": "字符集很大时用 Map 代替数组。",
+   "note_en": "Use maps instead of arrays for large alphabets."
+  },
+  "usage_zh": "t.insert('abc'); t.has('abc') → True; t.prefix_count('ab') → 1",
+  "usage_en": "t.insert('abc'); t.has('abc') → true; t.prefixCount('ab') → 1",
+  "keywords_zh": [
+   "前缀树",
+   "trie",
+   "自动补全",
+   "前缀"
+  ],
+  "keywords_en": [
+   "trie",
+   "prefix",
+   "autocomplete"
+  ],
+  "test_js": "const t = new Trie(); t.insert('abc'); t.insert('abd'); if (!t.has('abc')) throw new Error('hit'); if (t.has('ab')) throw new Error('not a word'); if (t.prefixCount('ab') !== 2) throw new Error('prefix count'); return 'ok';"
+ },
+ {
+  "id": "token-bucket",
+  "cat": "并发与限流",
+  "name_zh": "令牌桶限流",
+  "name_en": "Token bucket rate limiter",
+  "desc_zh": "允许突发但要长期限速。",
+  "desc_en": "Allows bursts while enforcing a long-term rate.",
+  "impl": {
+   "python": "import time\n\nclass TokenBucket:\n    \"\"\"capacity 桶容量，rate 每秒补充。\"\"\"\n    def __init__(self, capacity, rate):\n        self.cap = capacity\n        self.rate = rate\n        self.tokens = capacity\n        self.last = time.monotonic()\n\n    def allow(self, n=1):\n        now = time.monotonic()\n        self.tokens = min(self.cap, self.tokens + (now - self.last) * self.rate)\n        self.last = now\n        if self.tokens >= n:\n            self.tokens -= n\n            return True\n        return False",
+   "javascript": "class TokenBucket {\n  constructor(capacity, rate) { this.cap = capacity; this.rate = rate; this.tokens = capacity; this.last = Date.now(); }\n  allow(n = 1) {\n    const now = Date.now();\n    this.tokens = Math.min(this.cap, this.tokens + (now - this.last) / 1000 * this.rate);\n    this.last = now;\n    if (this.tokens >= n) { this.tokens -= n; return true; }\n    return false;\n  }\n}",
+   "go": "package main\n\nimport \"time\"\n\ntype TokenBucket struct {\n\tcap     int\n\trate    float64\n\ttokens  float64\n\tlast    time.Time\n}\n\nfunc NewTokenBucket(cap int, rate float64) *TokenBucket {\n\treturn &TokenBucket{cap: cap, rate: rate, tokens: float64(cap), last: time.Now()}\n}\n\nfunc (b *TokenBucket) Allow(n int) bool {\n\tnow := time.Now()\n\tb.tokens = min(float64(b.cap), b.tokens+now.Sub(b.last).Seconds()*b.rate)\n\tb.last = now\n\tif b.tokens >= float64(n) {\n\t\tb.tokens -= float64(n)\n\t\treturn true\n\t}\n\treturn false\n}\n"
+  },
+  "complexity": {
+   "time": "O(1)",
+   "space": "O(1)",
+   "note_zh": "分布式限流要用共享存储而不是本地变量。",
+   "note_en": "Distributed limiting needs shared storage, not local state."
+  },
+  "usage_zh": "b = TokenBucket(10, 2); b.allow() → True",
+  "usage_en": "b = new TokenBucket(10, 2); b.allow() → true",
+  "keywords_zh": [
+   "限流",
+   "令牌桶",
+   "rate limit",
+   "突发"
+  ],
+  "keywords_en": [
+   "rate limit",
+   "token bucket",
+   "burst control"
+  ],
+  "test_js": "const b = new TokenBucket(2, 1); if (!b.allow()) throw new Error('first'); if (!b.allow()) throw new Error('second'); if (b.allow()) throw new Error('third should fail'); return 'ok';"
+ },
+ {
+  "id": "retry-backoff",
+  "cat": "并发与限流",
+  "name_zh": "指数退避重试",
+  "name_en": "Exponential backoff retry",
+  "desc_zh": "失败后按指数间隔重试，带上限。",
+  "desc_en": "Retry with exponential gaps and a cap.",
+  "impl": {
+   "python": "import time\n\ndef retry(fn, attempts=5, base=0.2, cap=5.0):\n    \"\"\"返回 fn 的结果，全部失败则抛出最后一次异常。\"\"\"\n    last = None\n    for i in range(attempts):\n        try:\n            return fn()\n        except Exception as exc:\n            last = exc\n            if i == attempts - 1:\n                raise\n            time.sleep(min(cap, base * (2 ** i)))",
+   "javascript": "function retry(fn, attempts = 5, base = 200, cap = 5000) {\n  let last;\n  for (let i = 0; i < attempts; i++) {\n    try { return fn(); } catch (e) {\n      last = e;\n      if (i === attempts - 1) throw last;\n      const sleep = Math.min(cap, base * Math.pow(2, i));\n      const until = Date.now() + sleep;\n      while (Date.now() < until) {}\n    }\n  }\n  throw last;\n}",
+   "go": "package main\n\nimport \"time\"\n\nfunc retry(fn func() error, attempts int, base, cap time.Duration) error {\n\tvar last error\n\tfor i := 0; i < attempts; i++ {\n\t\tif err := fn(); err == nil {\n\t\t\treturn nil\n\t\t} else {\n\t\t\tlast = err\n\t\t\tif i == attempts-1 {\n\t\t\t\treturn last\n\t\t\t}\n\t\t\td := base * (1 << uint(i))\n\t\t\tif d > cap {\n\t\t\t\td = cap\n\t\t\t}\n\t\t\ttime.Sleep(d)\n\t\t}\n\t}\n\treturn last\n}\n"
+  },
+  "complexity": {
+   "time": "O(attempts)",
+   "space": "O(1)",
+   "note_zh": "加抖动避免多客户端同时重试。",
+   "note_en": "Add jitter so clients do not retry in lockstep."
+  },
+  "usage_zh": "retry(fn, 3) → 成功结果",
+  "usage_en": "retry(fn, 3) → success result",
+  "keywords_zh": [
+   "重试",
+   "退避",
+   "retry",
+   "backoff"
+  ],
+  "keywords_en": [
+   "retry",
+   "backoff",
+   "exponential retry"
+  ],
+  "test_js": "let n = 0; const ok = retry(() => { n++; if (n < 3) throw new Error('fail'); return 'done'; }, 4, 1, 2); if (ok !== 'done' || n !== 3) throw new Error('bad'); return 'ok';"
+ },
+ {
+  "id": "percentile",
+  "cat": "数据处理",
+  "name_zh": "百分位计算",
+  "name_en": "Percentile calculation",
+  "desc_zh": "求 p50/p95 等分位数。",
+  "desc_en": "Compute p50/p95 style quantiles.",
+  "impl": {
+   "python": "def percentile(nums, p):\n    \"\"\"线性插值法。\"\"\"\n    if not nums:\n        return None\n    s = sorted(nums)\n    k = (len(s) - 1) * p\n    lo = int(k)\n    hi = min(lo + 1, len(s) - 1)\n    return s[lo] + (s[hi] - s[lo]) * (k - lo)",
+   "javascript": "function percentile(nums, p) {\n  if (!nums.length) return null;\n  const s = nums.slice().sort((a, b) => a - b);\n  const k = (s.length - 1) * p;\n  const lo = Math.floor(k);\n  const hi = Math.min(lo + 1, s.length - 1);\n  return s[lo] + (s[hi] - s[lo]) * (k - lo);\n}",
+   "go": "package main\n\nimport \"sort\"\n\nfunc percentile(nums []float64, p float64) (float64, bool) {\n\tif len(nums) == 0 {\n\t\treturn 0, false\n\t}\n\ts := append([]float64(nil), nums...)\n\tsort.Float64s(s)\n\tk := float64(len(s)-1) * p\n\tlo := int(k)\n\thi := lo + 1\n\tif hi > len(s)-1 {\n\t\thi = len(s) - 1\n\t}\n\treturn s[lo] + (s[hi]-s[lo])*(float64(k-lo)), true\n}\n"
+  },
+  "complexity": {
+   "time": "O(n log n)",
+   "space": "O(n)",
+   "note_zh": "流式场景用 HDR 直方图代替排序。",
+   "note_en": "Use an HDR histogram for streaming data."
+  },
+  "usage_zh": "percentile([1,2,3,4], 0.5) → 2.5",
+  "usage_en": "percentile([1,2,3,4], 0.5) → 2.5",
+  "keywords_zh": [
+   "百分位",
+   "p95",
+   "分位数",
+   "延迟统计"
+  ],
+  "keywords_en": [
+   "percentile",
+   "p95",
+   "quantile",
+   "latency stats"
+  ],
+  "test_js": "if (percentile([1,2,3,4], 0.5) !== 2.5) throw new Error('bad'); if (percentile([10], 0.95) !== 10) throw new Error('single'); return 'ok';"
+ },
+ {
+  "id": "moving-average",
+  "cat": "数据处理",
+  "name_zh": "移动平均（定长窗口）",
+  "name_en": "Moving average over a window",
+  "desc_zh": "每个窗口的平均值序列，用于平滑指标。",
+  "desc_en": "Per-window averages to smooth a metric.",
+  "impl": {
+   "python": "def moving_average(nums, k):\n    \"\"\"返回长度 len(nums)-k+1。\"\"\"\n    if k <= 0 or len(nums) < k:\n        return []\n    total = sum(nums[:k])\n    out = [total / k]\n    for i in range(k, len(nums)):\n        total += nums[i] - nums[i - k]\n        out.append(total / k)\n    return out",
+   "javascript": "function movingAverage(nums, k) {\n  if (k <= 0 || nums.length < k) return [];\n  let total = 0;\n  for (let i = 0; i < k; i++) total += nums[i];\n  const out = [total / k];\n  for (let i = k; i < nums.length; i++) {\n    total += nums[i] - nums[i - k];\n    out.push(total / k);\n  }\n  return out;\n}",
+   "go": "package main\n\nfunc movingAverage(nums []float64, k int) []float64 {\n\tif k <= 0 || len(nums) < k {\n\t\treturn nil\n\t}\n\ttotal := 0.0\n\tfor i := 0; i < k; i++ {\n\t\ttotal += nums[i]\n\t}\n\tout := []float64{total / float64(k)}\n\tfor i := k; i < len(nums); i++ {\n\t\ttotal += nums[i] - nums[i-k]\n\t\tout = append(out, total/float64(k))\n\t}\n\treturn out\n}\n"
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(n)",
+   "note_zh": "窗口大于数据长度时结果为空。",
+   "note_en": "Empty result when the window exceeds the data."
+  },
+  "usage_zh": "moving_average([1,2,3,4], 2) → [1.5,2.5,3.5]",
+  "usage_en": "movingAverage([1,2,3,4], 2) → [1.5,2.5,3.5]",
+  "keywords_zh": [
+   "移动平均",
+   "平滑",
+   "moving average"
+  ],
+  "keywords_en": [
+   "moving average",
+   "smoothing",
+   "rolling mean"
+  ],
+  "test_js": "const r = movingAverage([1,2,3,4], 2); if (JSON.stringify(r) !== '[1.5,2.5,3.5]') throw new Error('bad'); return 'ok';"
+ },
+ {
+  "id": "reservoir-sampling",
+  "cat": "数据处理",
+  "name_zh": "蓄水池抽样（流式等概率取 N）",
+  "name_en": "Reservoir sampling",
+  "desc_zh": "数据流长度未知时等概率取 N 条。",
+  "desc_en": "Pick N items with equal probability from an unknown-length stream.",
+  "impl": {
+   "python": "import random\n\ndef reservoir(stream, n):\n    \"\"\"stream 是可迭代序列。\"\"\"\n        \n    out = []\n    for i, item in enumerate(stream):\n        if i < n:\n            out.append(item)\n        else:\n            j = random.randint(0, i)\n            if j < n:\n                out[j] = item\n    return out",
+   "javascript": "function reservoir(stream, n) {\n  const out = [];\n  stream.forEach((item, i) => {\n    if (i < n) out.push(item);\n    else {\n      const j = Math.floor(Math.random() * (i + 1));\n      if (j < n) out[j] = item;\n    }\n  });\n  return out;\n}",
+   "go": "package main\n\nimport \"math/rand\"\n\nfunc reservoir(stream []int, n int) []int {\n\tout := make([]int, 0, n)\n\tfor i, item := range stream {\n\t\tif i < n {\n\t\t\tout = append(out, item)\n\t\t} else {\n\t\t\tj := rand.Intn(i + 1)\n\t\t\tif j < n {\n\t\t\t\tout[j] = item\n\t\t\t}\n\t\t}\n\t}\n\treturn out\n}\n"
+  },
+  "complexity": {
+   "time": "O(total)",
+   "space": "O(n)",
+   "note_zh": "需要可复现时固定随机种子。",
+   "note_en": "Fix the seed when reproducibility matters."
+  },
+  "usage_zh": "reservoir(range(1000), 5) → 5 个元素",
+  "usage_en": "reservoir(0..999, 5) → 5 items",
+  "keywords_zh": [
+   "抽样",
+   "随机取样",
+   "蓄水池",
+   "sampling"
+  ],
+  "keywords_en": [
+   "sampling",
+   "reservoir sampling",
+   "random sample"
+  ],
+  "test_js": "const r = reservoir(Array.from({ length: 100 }, (_, i) => i), 5); if (r.length !== 5) throw new Error('count'); if (new Set(r).size !== 5) throw new Error('unique'); return 'ok';"
+ },
+ {
+  "id": "csv-parse-minimal",
+  "cat": "数据处理",
+  "name_zh": "CSV 解析（含引号转义）",
+  "name_en": "CSV parsing with quoting",
+  "desc_zh": "正确处理引号、逗号与换行。",
+  "desc_en": "Handles quotes, commas and newlines correctly.",
+  "impl": {
+   "python": "def parse_csv(text):\n    \"\"\"返回二维列表，支持引号内含逗号。\"\"\"\n    rows, row, field, quoted = [], [], [], False\n    for ch in text:\n        if ch == '\"':\n            quoted = not quoted\n        elif ch == ',' and not quoted:\n            row.append(''.join(field))\n            field = []\n        elif ch == '\\n' and not quoted:\n            row.append(''.join(field))\n            field = []\n            rows.append(row)\n            row = []\n        else:\n            field.append(ch)\n    if field or row:\n        row.append(''.join(field))\n        rows.append(row)\n    return rows",
+   "javascript": "function parseCsv(text) {\n  const rows = []; let row = [], field = [], quoted = false;\n  for (const ch of text) {\n    if (ch === '\"') quoted = !quoted;\n    else if (ch === ',' && !quoted) { row.push(field.join('')); field = []; }\n    else if (ch === '\\n' && !quoted) { row.push(field.join('')); field = []; rows.push(row); row = []; }\n    else field.push(ch);\n  }\n  if (field.length || row.length) { row.push(field.join('')); rows.push(row); }\n  return rows;\n}",
+   "go": "package main\n\nfunc parseCsv(text string) [][]string {\n\trows := [][]string{}\n\trow := []string{}\n\tfield := []byte{}\n\tquoted := false\n\tfor i := 0; i < len(text); i++ {\n\t\tch := text[i]\n\t\tswitch {\n\t\tcase ch == '\"':\n\t\t\tquoted = !quoted\n\t\tcase ch == ',' && !quoted:\n\t\t\trow = append(row, string(field))\n\t\t\tfield = field[:0]\n\t\tcase ch == '\\n' && !quoted:\n\t\t\trow = append(row, string(field))\n\t\t\tfield = field[:0]\n\t\t\trows = append(rows, row)\n\t\t\trow = []string{}\n\t\tdefault:\n\t\t\tfield = append(field, ch)\n\t\t}\n\t}\n\tif len(field) > 0 || len(row) > 0 {\n\t\trow = append(row, string(field))\n\t\trows = append(rows, row)\n\t}\n\treturn rows\n}\n"
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(n)",
+   "note_zh": "双引号表示字面引号，要再处理 '' 情形。",
+   "note_en": "Doubled quotes mean a literal quote; handle that case too."
+  },
+  "usage_zh": "parse_csv('a,\"b,c\"') → [['a','b,c']]",
+  "usage_en": "parseCsv('a,\"b,c\"') → [['a','b,c']]",
+  "keywords_zh": [
+   "csv",
+   "解析",
+   "表格文件",
+   "引号"
+  ],
+  "keywords_en": [
+   "csv parse",
+   "quoted fields",
+   "spreadsheet text"
+  ],
+  "test_js": "const r = parseCsv('a,\"b,c\"\\n\"x\"'); if (JSON.stringify(r[0]) !== '[\"a\",\"b,c\"]') throw new Error('bad'); if (JSON.stringify(r[1]) !== '[\"x\"]') throw new Error('bad2'); return 'ok';"
+ },
+ {
+  "id": "json-diff-flat",
+  "cat": "数据处理",
+  "name_zh": "对象展平成路径差异",
+  "name_en": "Flatten objects and diff paths",
+  "desc_zh": "把嵌套对象转成点路径，便于比较配置。",
+  "desc_en": "Turn nested objects into dotted paths to compare configs.",
+  "impl": {
+   "python": "def flatten_paths(obj, prefix=''):\n    \"\"\"返回 {路径: 值}。\"\"\"\n    out = {}\n    if isinstance(obj, dict):\n        for k, v in obj.items():\n            path = f'{prefix}.{k}' if prefix else k\n            if isinstance(v, dict):\n                out.update(flatten_paths(v, path))\n            else:\n                out[path] = v\n    else:\n        out[prefix or 'value'] = obj\n    return out\n\ndef diff_paths(a, b):\n    \"\"\"返回路径级别的差异列表。\"\"\"\n    fa, fb = flatten_paths(a), flatten_paths(b)\n    keys = set(fa) | set(fb)\n    return [{'path': k, 'old': fa.get(k), 'new': fb.get(k)} for k in sorted(keys) if fa.get(k) != fb.get(k)]",
+   "javascript": "function flattenPaths(obj, prefix = '') {\n  const out = {};\n  if (obj && typeof obj === 'object') {\n    for (const k of Object.keys(obj)) {\n      const path = prefix ? prefix + '.' + k : k;\n      const v = obj[k];\n      if (v && typeof v === 'object') Object.assign(out, flattenPaths(v, path));\n      else out[path] = v;\n    }\n  } else out[prefix || 'value'] = obj;\n  return out;\n}\n\nfunction diffPaths(a, b) {\n  const fa = flattenPaths(a), fb = flattenPaths(b);\n  const keys = new Set([...Object.keys(fa), ...Object.keys(fb)]);\n  const out = [];\n  for (const k of [...keys].sort()) {\n    if (fa[k] !== fb[k]) out.push({ path: k, old: fa[k], new: fb[k] });\n  }\n  return out;\n}",
+   "go": "package main\n\nimport \"fmt\"\n\nfunc flattenPaths(obj map[string]interface{}, prefix string) map[string]interface{} {\n\tout := map[string]interface{}{}\n\tfor k, v := range obj {\n\t\tpath := k\n\t\tif prefix != \"\" {\n\t\t\tpath = prefix + \".\" + k\n\t\t}\n\t\tif sub, ok := v.(map[string]interface{}); ok {\n\t\t\tfor kk, vv := range flattenPaths(sub, path) {\n\t\t\t\tout[kk] = vv\n\t\t\t}\n\t\t} else {\n\t\t\tout[path] = v\n\t\t}\n\t}\n\treturn out\n}\n\nfunc diffPaths(a, b map[string]interface{}) []string {\n\tfa, fb := flattenPaths(a, \"\"), flattenPaths(b, \"\")\n\tkeys := map[string]bool{}\n\tfor k := range fa {\n\t\tkeys[k] = true\n\t}\n\tfor k := range fb {\n\t\tkeys[k] = true\n\t}\n\tdiff := []string{}\n\tfor k := range keys {\n\t\tif fmt.Sprintf(\"%v\", fa[k]) != fmt.Sprintf(\"%v\", fb[k]) {\n\t\t\tdiff = append(diff, fmt.Sprintf(\"%s: %v -> %v\", k, fa[k], fb[k]))\n\t\t}\n\t}\n\treturn diff\n}\n"
+  },
+  "complexity": {
+   "time": "O(total keys)",
+   "space": "O(total keys)",
+   "note_zh": "数组要按下标展开才完整。",
+   "note_en": "Expand arrays by index for full coverage."
+  },
+  "usage_zh": "diff_paths({'a':{'b':1}}, {'a':{'b':2}}) → 一条差异",
+  "usage_en": "diffPaths({a:{b:1}}, {a:{b:2}}) → one diff entry",
+  "keywords_zh": [
+   "对象比较",
+   "配置差异",
+   "diff",
+   "展平路径"
+  ],
+  "keywords_en": [
+   "object diff",
+   "config compare",
+   "dotted paths"
+  ],
+  "test_js": "const d = diffPaths({ a: { b: 1 } }, { a: { b: 2 } }); if (d.length !== 1 || d[0].path !== 'a.b') throw new Error('bad'); return 'ok';"
+ },
+ {
+  "id": "median-two-heaps",
+  "cat": "数据处理",
+  "name_zh": "流式中位数（双堆）",
+  "name_en": "Streaming median with two heaps",
+  "desc_zh": "边插入边取中位数。",
+  "desc_en": "Maintain a median while inserting.",
+  "impl": {
+   "python": "import heapq\n\nclass MedianTracker:\n    \"\"\"lo 为最大堆（取负），hi 为最小堆。\"\"\"\n    def __init__(self):\n        self.lo, self.hi = [], []\n\n    def add(self, x):\n        if not self.hi or x <= -self.lo[0]:\n            heapq.heappush(self.lo, -x)\n        else:\n            heapq.heappush(self.hi, x)\n        if len(self.lo) - len(self.hi) > 1:\n            heapq.heappush(self.hi, -heapq.heappop(self.lo))\n        elif len(self.hi) - len(self.lo) > 1:\n            heapq.heappush(self.lo, -heapq.heappop(self.hi))\n\n    def median(self):\n        if not self.lo and not self.hi:\n            return None\n        if len(self.lo) == len(self.hi):\n            return (-self.lo[0] + self.hi[0]) / 2\n        return -self.lo[0] if len(self.lo) > len(self.hi) else self.hi[0]",
+   "javascript": "class MedianTracker {\n  constructor() { this.lo = []; this.hi = []; }\n  add(x) {\n    const loMax = this.lo.length ? this.lo[0] : -Infinity;\n    if (x <= loMax) this._sift(this.lo, x, 'lo');\n    else this._sift(this.hi, x, 'hi');\n    if (this.lo.length - this.hi.length > 1) this._sift(this.hi, this._take(this.lo, 'lo'), 'hi');\n    else if (this.hi.length - this.lo.length > 1) this._sift(this.lo, this._take(this.hi, 'hi'), 'lo');\n  }\n  _take(h, kind) {\n    const top = h[0];\n    const last = h.pop();\n    if (h.length) { h[0] = last; this._down(h, kind); }\n    return top;\n  }\n  _sift(h, x, kind) {\n    h.push(x);\n    let i = h.length - 1;\n    while (i > 0) {\n      const p = (i - 1) >> 1;\n      const before = kind === 'lo' ? h[p] >= h[i] : h[p] <= h[i];\n      if (before) break;\n      [h[p], h[i]] = [h[i], h[p]];\n      i = p;\n    }\n  }\n  _down(h, kind) {\n    let i = 0;\n    while (true) {\n      const l = 2 * i + 1, r = l + 1;\n      let m = i;\n      for (const c of [l, r]) {\n        if (c < h.length) {\n          const better = kind === 'lo' ? h[c] > h[m] : h[c] < h[m];\n          if (better) m = c;\n        }\n      }\n      if (m === i) break;\n      [h[m], h[i]] = [h[i], h[m]];\n      i = m;\n    }\n  }\n  median() {\n    if (!this.lo.length && !this.hi.length) return null;\n    if (this.lo.length === this.hi.length) return (this.lo[0] + this.hi[0]) / 2;\n    return this.lo.length > this.hi.length ? this.lo[0] : this.hi[0];\n  }\n}",
+   "go": "package main\n\nimport \"container/heap\"\n\ntype maxHeap []int\n\nfunc (h maxHeap) Len() int            { return len(h) }\nfunc (h maxHeap) Less(i, j int) bool   { return h[i] > h[j] }\nfunc (h maxHeap) Swap(i, j int)        { h[i], h[j] = h[j], h[i] }\nfunc (h *maxHeap) Push(x interface{})  { *h = append(*h, x.(int)) }\nfunc (h *maxHeap) Pop() interface{} {\n\told := *h\n\tv := old[len(old)-1]\n\t*h = old[:len(old)-1]\n\treturn v\n}\n\ntype minHeap []int\n\nfunc (h minHeap) Len() int            { return len(h) }\nfunc (h minHeap) Less(i, j int) bool   { return h[i] < h[j] }\nfunc (h minHeap) Swap(i, j int)        { h[i], h[j] = h[j], h[i] }\nfunc (h *minHeap) Push(x interface{})  { *h = append(*h, x.(int)) }\nfunc (h *minHeap) Pop() interface{} {\n\told := *h\n\tv := old[len(old)-1]\n\t*h = old[:len(old)-1]\n\treturn v\n}\n\ntype MedianTracker struct {\n\tlo maxHeap\n\thi minHeap\n}\n\nfunc NewMedianTracker() *MedianTracker {\n\tlo := maxHeap{}\n\thi := minHeap{}\n\theap.Init(&lo)\n\theap.Init(&hi)\n\treturn &MedianTracker{lo: lo, hi: hi}\n}\n\nfunc (m *MedianTracker) Add(x int) {\n\tif m.hi.Len() == 0 || x <= m.lo[0] {\n\t\theap.Push(&m.lo, x)\n\t} else {\n\t\theap.Push(&m.hi, x)\n\t}\n\tif m.lo.Len()-m.hi.Len() > 1 {\n\t\theap.Push(&m.hi, heap.Pop(&m.lo).(int))\n\t} else if m.hi.Len()-m.lo.Len() > 1 {\n\t\theap.Push(&m.lo, heap.Pop(&m.hi).(int))\n\t}\n}\n\nfunc (m *MedianTracker) Median() (float64, bool) {\n\tif m.lo.Len() == 0 && m.hi.Len() == 0 {\n\t\treturn 0, false\n\t}\n\tif m.lo.Len() == m.hi.Len() {\n\t\treturn float64(m.lo[0]+m.hi[0]) / 2, true\n\t}\n\tif m.lo.Len() > m.hi.Len() {\n\t\treturn float64(m.lo[0]), true\n\t}\n\treturn float64(m.hi[0]), true\n}\n"
+  },
+  "complexity": {
+   "time": "插入 O(log n)，取中位 O(1)",
+   "space": "O(n)",
+   "note_zh": "整数中位数在部分语言会截断，注意除以 2。",
+   "note_en": "Integer medians truncate in some languages; divide carefully."
+  },
+  "usage_zh": "add(1); add(2); median() → 1.5",
+  "usage_en": "add(1); add(2); median() → 1.5",
+  "keywords_zh": [
+   "中位数",
+   "流式",
+   "双堆",
+   "median"
+  ],
+  "keywords_en": [
+   "median",
+   "streaming median",
+   "two heaps"
+  ],
+  "test_js": "const t = new MedianTracker(); t.add(1); t.add(2); if (t.median() !== 1.5) throw new Error('bad'); t.add(3); if (t.median() !== 2) throw new Error('bad2'); return 'ok';"
+ }
+]

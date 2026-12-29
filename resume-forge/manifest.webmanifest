@@ -1,0 +1,15 @@
+{
+  "name": "ResumeForge 简历工坊",
+  "short_name": "简历工坊",
+  "description": "免费简历制作与 ATS 评分：引导式填写、八维评分、JD 关键词匹配、PDF/DOCX/PNG 导出，数据只存本机。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#2563eb",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "./og-image.png", "sizes": "1200x630", "type": "image/png" }
+  ]
+}
