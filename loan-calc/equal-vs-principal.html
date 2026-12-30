@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>等额本息 vs 等额本金：总利息与月供差异对比 | 房贷计算器</title>
+<meta name="description" content="同一笔贷款下等额本息与等额本金的总利息、首期与末期月供、逐月还款曲线差异，附逐年对比表和可切换的计算器；现金流紧、利率高低、打算提前还款时该选哪一种，一次算清。">
+<link rel="canonical" href="https://fangdai.long-one.run/equal-vs-principal.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="房贷计算器 LoanCalc">
+<meta property="og:title" content="等额本息 vs 等额本金：总利息与月供差异对比">
+<meta property="og:description" content="两种还款方式的总利息、首期末期月供与逐月曲线对比，附逐年明细表和切换计算器，帮你按现金流和提前还款计划选方式。">
+<meta property="og:url" content="https://fangdai.long-one.run/equal-vs-principal.html">
+<meta property="og:image" content="https://fangdai.long-one.run/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="等额本息与等额本金月供曲线对比示意，两条线前期高低互换、后期收敛">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="等额本息 vs 等额本金：总利息与月供差异对比">
+<meta name="twitter:description" content="两种还款方式的总利息、首期末期月供与逐月曲线对比，附逐年明细表和切换计算器，帮你按现金流和提前还款计划选方式。">
+<meta name="twitter:image" content="https://fangdai.long-one.run/og.png">
+<meta name="twitter:image:alt" content="等额本息与等额本金月供曲线对比示意，两条线前期高低互换、后期收敛">
+<style>
+:root{--ink:#1f2933;--muted:#5c6b7a;--line:#dfe3e8;--accent:#17614a;--bg:#f7f8f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;font-size:16px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line);background:#fff;padding:14px 0}
+.brand{font-weight:700;font-size:18px;margin:0}
+.brand span{color:var(--muted);font-weight:400;font-size:14px;margin-left:6px}
+nav ol{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:10px 0 0;padding:0}
+nav a{color:var(--accent);text-decoration:none;font-size:14px}
+nav a:hover{text-decoration:underline}
+main{padding:24px 0 8px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:14px}
+.crumb a{color:var(--muted)}
+h1{font-size:26px;margin:0 0 10px}
+h2{font-size:19px;margin:26px 0 10px}
+p.lead{margin:0 0 20px;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+input[type=number],select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--ink)}
+.btn{display:inline-block;margin-top:14px;padding:10px 18px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:6px;font-size:15px;cursor:pointer}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tab{padding:9px 16px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;font-size:15px;cursor:pointer}
+.tab.on{border:1px solid var(--accent);background:var(--accent);color:#fff}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;white-space:nowrap}
+th{background:#eef1f4;font-weight:600;position:sticky;top:0}
+tbody tr:nth-child(even){background:#fafbfc}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.total td{background:#eef6f2;font-weight:700}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.split{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fbfcfd}
+.kpi b{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.kpi em{font-style:normal;font-size:20px;font-weight:700}
+.chart{width:100%;height:auto;display:block}
+.chart text{font-size:11px;fill:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:middle}
+footer{border-top:1px solid var(--line);margin-top:26px;padding:16px 0;font-size:13px;color:var(--muted)}
+footer nav{margin-top:8px}
+footer nav a{color:var(--accent);margin-right:12px;font-size:13px;text-decoration:none}
+footer .ext{margin-top:8px}
+footer .ext a{color:var(--muted);margin-right:12px;font-size:13px;text-decoration:none}
+footer .ext a:hover{color:var(--accent)}
+@media (max-width:640px){.grid,.split{grid-template-columns:1fr}h1{font-size:22px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="brand">房贷计算器 LoanCalc<span>月供、利息与还款计划</span></p>
+    <nav aria-label="站点导航">
+      <ol>
+        <li><a href="./index.html">月供计算</a></li>
+        <li><a href="./lpr.html">利率对照</a></li>
+        <li><a href="./combo.html">组合贷</a></li>
+        <li><a href="./prepay.html">提前还款</a></li>
+        <li><a href="./schedule.html">还款计划表</a></li>
+        <li><a href="./equal-vs-principal.html">本息 vs 本金</a></li>
+        <li><a href="./combination-loan.html">组合贷拆分</a></li>
+        <li><a href="./early-repay.html">提前还款划算</a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumb"><a href="./index.html">首页</a> / 等额本息 vs 等额本金</div>
+  <h1>等额本息与等额本金：同一笔贷款差多少利息</h1>
+  <p class="lead">两种方式借同样的钱、同样的利率、同样的年限，总还款额不同。等额本息每月固定，等额本金每月递减：前期压力大、总利息少。下面切换两种口径看月供与总利息，再按年对比明细。</p>
+
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label for="principal">贷款金额（元）</label>
+        <input type="number" id="principal" value="1000000" min="1" step="1000">
+      </div>
+      <div>
+        <label for="rate">年利率（%）</label>
+        <input type="number" id="rate" value="3.5" min="0.01" max="20" step="0.05">
+      </div>
+      <div>
+        <label for="years">期限（年）</label>
+        <select id="years">
+          <option value="10">10 年</option>
+          <option value="15">15 年</option>
+          <option value="20">20 年</option>
+          <option value="25">25 年</option>
+          <option value="30" selected>30 年</option>
+        </select>
+      </div>
+    </div>
+    <div class="tabs" role="group" aria-label="还款方式切换">
+      <button class="tab on" id="tabAnnuity" type="button">等额本息</button>
+      <button class="tab" id="tabPrincipal" type="button">等额本金</button>
+      <button class="btn" id="calc" type="button">重新计算</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">当前方式：概览</h2>
+    <div class="split">
+      <div class="kpi"><b>首期月供</b><em id="firstMonth">—</em></div>
+      <div class="kpi"><b>末期月供</b><em id="lastMonth">—</em></div>
+      <div class="kpi"><b>总利息</b><em id="totalInterest">—</em></div>
+    </div>
+    <p class="note" id="modeNote">—</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">两种方式差异</h2>
+    <div class="split">
+      <div class="kpi"><b>利息差额（本金 − 本息）</b><em id="interestDiff">—</em></div>
+      <div class="kpi"><b>首期月供差额</b><em id="firstDiff">—</em></div>
+      <div class="kpi"><b>月供由高转低的期数</b><em id="crossPoint">—</em></div>
+    </div>
+    <p class="note" id="diffNote">—</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">逐月还款曲线</h2>
+    <svg class="chart" id="curve" viewBox="0 0 640 220" role="img" aria-label="等额本息水平线与等额本金递减线对比图">
+      <line x1="46" y1="180" x2="620" y2="180" stroke="#dfe3e8"></line>
+      <line x1="46" y1="30" x2="620" y2="30" stroke="#dfe3e8" stroke-dasharray="3 4"></line>
+      <polyline id="lineAnnuity" fill="none" stroke="#17614a" stroke-width="2"></polyline>
+      <polyline id="linePrincipal" fill="none" stroke="#b5732a" stroke-width="2"></polyline>
+      <text x="46" y="196">第 1 期</text>
+      <text x="620" y="196" text-anchor="end">第 n 期</text>
+      <text id="axisTop" x="46" y="24">—</text>
+    </svg>
+    <div class="legend">
+      <span><i style="background:#17614a"></i>等额本息月供</span>
+      <span><i style="background:#b5732a"></i>等额本金月供（逐月递减）</span>
+    </div>
+    <p class="note" id="curveNote">—</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">逐年对比表</h2>
+    <div class="scroll">
+      <table id="yearTable">
+        <thead>
+          <tr>
+            <th>年份</th>
+            <th>本息年度还款</th>
+            <th>本息年度利息</th>
+            <th>本金年度还款</th>
+            <th>本金年度利息</th>
+            <th>当年利息差</th>
+            <th>本息年末余额</th>
+            <th>本金年末余额</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">等额本金每期本金固定为贷款额 ÷ 期数，利息按剩余本金计，所以月供逐月递减固定额（本金 ÷ 期数 × 月利率）。最后一期把浮点尾差并入本金，年末余额归零。</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">哪种情况选哪种</h2>
+    <ul>
+      <li><strong>打算提前还款</strong>：选等额本金。它的本金还得快，剩余本金下降早，将来结清或部分提前还款时被利息「吃掉」的部分更少；等额本息前几年月供里利息占比极高，提前还款省下的利息不如本金方式可观。</li>
+      <li><strong>利率高、期限长</strong>：利息差额被利率和年限同时放大，利率 4% 以上、20 年以上时等额本金省利息最明显；利率低（如公积金 3.1%）时差额很小，不值得为省利息去扛前期高月供。</li>
+      <li><strong>现金流紧张</strong>：选等额本息。月供固定、前期低于等额本金，预算好安排；等额本金首期月供比本息高一大截，叠加生活费容易顶不住。</li>
+      <li><strong>收入递增或短期周转</strong>：早期扛得住就选等额本金，后期月供自然下降，越接近结清越轻。</li>
+      <li><strong>准备做组合贷或转公积金</strong>：两段还款方式可以分开选，商贷段用本金方式、公积金段用本息方式是常见组合。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">接着看</h2>
+    <ul>
+      <li><a href="./schedule.html">等额本息逐年还款计划表</a></li>
+      <li><a href="./combination-loan.html">组合贷两段月供拆分与额度上限</a></li>
+      <li><a href="./early-repay.html">提前还款三种方案划不划算</a></li>
+      <li><a href="./lpr.html">现行利率对照</a></li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>计算结果仅供参考，实际以银行合同为准；本站不收集个人信息。</p>
+    <nav aria-label="页脚导航">
+      <a href="./index.html">月供计算</a><a href="./lpr.html">利率对照</a><a href="./combo.html">组合贷</a><a href="./prepay.html">提前还款</a><a href="./schedule.html">还款计划表</a><a href="./equal-vs-principal.html">本息 vs 本金</a><a href="./combination-loan.html">组合贷拆分</a><a href="./early-repay.html">提前还款划算</a>
+    </nav>
+    <div class="ext" aria-label="其它工具站">
+      <a href="https://gesui.long-one.run/">其它工具站 · 归算</a><a href="https://devtools.long-one.run/">其它工具站 · 开发工具</a><a href="https://kingkong.long-one.run/">其它工具站 · KingKong</a><a href="https://longone.long-one.run/">其它工具站 · LongOne</a>
+    </div>
+    <nav aria-label="站点目录"><a href="https://long-one.run/">站点目录</a></nav>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "等额本息 vs 等额本金对比计算器",
+  "description": "在同一笔贷款、同一利率与期限下对比等额本息与等额本金的总利息、首期与末期月供、逐月还款曲线和逐年明细，并给出按现金流与提前还款计划选择还款方式的建议。",
+  "url": "https://fangdai.long-one.run/equal-vs-principal.html",
+  "image": "https://fangdai.long-one.run/og.png",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "dateModified": "2026-12-30",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "房贷计算器 LoanCalc",
+    "url": "https://fangdai.long-one.run/"
+  }
+}
+</script>
+
+<script>
+const MONTHS_PER_YEAR = 12;
+let mode = "annuity";
+
+function monthlyRate(annualPercent) {
+  return annualPercent / 100 / MONTHS_PER_YEAR;
+}
+
+function annuityPayment(principal, i, n) {
+  if (n <= 0) return 0;
+  if (i === 0) return principal / n;
+  const pow = Math.pow(1 + i, n);
+  return principal * i * pow / (pow - 1);
+}
+
+function principalFirstPayment(principal, i, n) {
+  if (n <= 0) return 0;
+  return principal / n + principal * i;
+}
+
+function principalLastPayment(principal, i, n) {
+  if (n <= 0) return 0;
+  return principal / n + (principal / n) * i;
+}
+
+function principalTotalInterest(principal, i, n) {
+  return principal * i * (n + 1) / 2;
+}
+
+function annuityYearlyRows(principal, i, n) {
+  const payment = annuityPayment(principal, i, n);
+  let balance = principal;
+  const rows = [];
+  for (let y = 0; y < n / MONTHS_PER_YEAR; y++) {
+    let paid = 0, principalPart = 0, interestPart = 0;
+    for (let m = 0; m < MONTHS_PER_YEAR; m++) {
+      const idx = y * MONTHS_PER_YEAR + m + 1;
+      const interest = balance * i;
+      const principalOfPeriod = idx === n ? balance : payment - interest;
+      balance -= principalOfPeriod;
+      paid += principalOfPeriod + interest;
+      principalPart += principalOfPeriod;
+      interestPart += interest;
+    }
+    rows.push({ year: y + 1, paid, principalPart, interestPart, balance: Math.max(balance, 0) });
+  }
+  return rows;
+}
+
+function principalYearlyRows(principal, i, n) {
+  const base = principal / n;
+  let balance = principal;
+  const rows = [];
+  for (let y = 0; y < n / MONTHS_PER_YEAR; y++) {
+    let paid = 0, principalPart = 0, interestPart = 0;
+    for (let m = 0; m < MONTHS_PER_YEAR; m++) {
+      const idx = y * MONTHS_PER_YEAR + m + 1;
+      const interest = balance * i;
+      const principalOfPeriod = idx === n ? balance : base;
+      balance -= principalOfPeriod;
+      paid += principalOfPeriod + interest;
+      principalPart += principalOfPeriod;
+      interestPart += interest;
+    }
+    rows.push({ year: y + 1, paid, principalPart, interestPart, balance: Math.max(balance, 0) });
+  }
+  return rows;
+}
+
+function formatMoney(value) {
+  return value.toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function drawCurve(annuityPaymentValue, principal, i, n) {
+  const first = principalFirstPayment(principal, i, n);
+  const last = principalLastPayment(principal, i, n);
+  const top = Math.max(first, annuityPaymentValue);
+  const bottom = Math.min(first, annuityPaymentValue, last);
+  const span = Math.max(top - bottom, 1);
+  const yOf = v => 170 - ((v - bottom) / span) * 140;
+  const xOf = idx => 46 + ((idx - 1) / Math.max(n - 1, 1)) * 574;
+
+  const pointsA = [xOf(1), yOf(annuityPaymentValue), xOf(n), yOf(annuityPaymentValue)];
+  document.getElementById("lineAnnuity").setAttribute("points", pointsA.map(p => p.toFixed(1)).join(" "));
+
+  const pointsP = [xOf(1), yOf(first), xOf(n), yOf(last)];
+  document.getElementById("linePrincipal").setAttribute("points", pointsP.map(p => p.toFixed(1)).join(" "));
+
+  document.getElementById("axisTop").textContent = "月供区间 " + formatMoney(bottom) + " – " + formatMoney(top) + " 元";
+}
+
+function render() {
+  const principal = Number(document.getElementById("principal").value);
+  const annualRate = Number(document.getElementById("rate").value);
+  const years = Number(document.getElementById("years").value);
+  const i = monthlyRate(annualRate);
+  const n = years * MONTHS_PER_YEAR;
+
+  const aPayment = annuityPayment(principal, i, n);
+  const aInterest = aPayment * n - principal;
+  const pFirst = principalFirstPayment(principal, i, n);
+  const pLast = principalLastPayment(principal, i, n);
+  const pInterest = principalTotalInterest(principal, i, n);
+
+  if (mode === "annuity") {
+    document.getElementById("firstMonth").textContent = formatMoney(aPayment) + " 元";
+    document.getElementById("lastMonth").textContent = formatMoney(aPayment) + " 元";
+    document.getElementById("totalInterest").textContent = formatMoney(aInterest) + " 元";
+    document.getElementById("modeNote").textContent = "等额本息月供恒定 " + formatMoney(aPayment) + " 元，总还款额 " + formatMoney(principal + aInterest) + " 元；月供里利息占比逐年下降。";
+  } else {
+    document.getElementById("firstMonth").textContent = formatMoney(pFirst) + " 元";
+    document.getElementById("lastMonth").textContent = formatMoney(pLast) + " 元";
+    document.getElementById("totalInterest").textContent = formatMoney(pInterest) + " 元";
+    document.getElementById("modeNote").textContent = "等额本金每月还本金 " + formatMoney(principal / n) + " 元，月供逐月递减 " + formatMoney(principal / n * i) + " 元，总还款额 " + formatMoney(principal + pInterest) + " 元。";
+  }
+
+  const diff = pInterest - aInterest;
+  document.getElementById("interestDiff").textContent = (diff >= 0 ? "省 " : "多付 ") + formatMoney(Math.abs(diff)) + " 元";
+  document.getElementById("firstDiff").textContent = "+" + formatMoney(pFirst - aPayment) + " 元";
+  const step = (principal / n) * i;
+  const crossIdx = step > 0 ? Math.min(Math.floor((pFirst - aPayment) / step) + 2, n) : 1;
+  document.getElementById("crossPoint").textContent = step > 0 ? "第 " + crossIdx + " 期起更低" : "利率为 0，无差异";
+  document.getElementById("diffNote").textContent = "等额本金总利息比等额本息少 " + formatMoney(Math.abs(diff)) + " 元，但首期月供高 " + formatMoney(pFirst - aPayment) + " 元；从第 " + crossIdx + " 期起等额本金月供低于等额本息，每月固定递减 " + formatMoney(step) + " 元。";
+
+  drawCurve(aPayment, principal, i, n);
+  document.getElementById("curveNote").textContent = "绿色是恒定月供，棕色从 " + formatMoney(pFirst) + " 元线性降到 " + formatMoney(pLast) + " 元；两线在第 " + crossIdx + " 期附近交叉，之前本息更省现金流，之后本金更省利息。";
+
+  const rowsA = annuityYearlyRows(principal, i, n);
+  const rowsP = principalYearlyRows(principal, i, n);
+  const tbody = document.querySelector("#yearTable tbody");
+  tbody.innerHTML = "";
+  rowsA.forEach((r, idx) => {
+    const rp = rowsP[idx];
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + r.year + "</td>"
+      + "<td class=\"num\">" + formatMoney(r.paid) + "</td>"
+      + "<td class=\"num\">" + formatMoney(r.interestPart) + "</td>"
+      + "<td class=\"num\">" + formatMoney(rp.paid) + "</td>"
+      + "<td class=\"num\">" + formatMoney(rp.interestPart) + "</td>"
+      + "<td class=\"num\">" + formatMoney(r.interestPart - rp.interestPart) + "</td>"
+      + "<td class=\"num\">" + formatMoney(r.balance) + "</td>"
+      + "<td class=\"num\">" + formatMoney(rp.balance) + "</td>";
+    tbody.appendChild(tr);
+  });
+  const totalRow = document.createElement("tr");
+  totalRow.className = "total";
+  totalRow.innerHTML = "<td>合计</td>"
+    + "<td class=\"num\">" + formatMoney(principal + aInterest) + "</td>"
+    + "<td class=\"num\">" + formatMoney(aInterest) + "</td>"
+    + "<td class=\"num\">" + formatMoney(principal + pInterest) + "</td>"
+    + "<td class=\"num\">" + formatMoney(pInterest) + "</td>"
+    + "<td class=\"num\">" + formatMoney(aInterest - pInterest) + "</td>"
+    + "<td class=\"num\">0.00</td>"
+    + "<td class=\"num\">0.00</td>";
+  tbody.appendChild(totalRow);
+}
+
+function setMode(next) {
+  mode = next;
+  document.getElementById("tabAnnuity").classList.toggle("on", mode === "annuity");
+  document.getElementById("tabPrincipal").classList.toggle("on", mode === "principal");
+  render();
+}
+
+document.getElementById("tabAnnuity").addEventListener("click", () => setMode("annuity"));
+document.getElementById("tabPrincipal").addEventListener("click", () => setMode("principal"));
+document.getElementById("calc").addEventListener("click", render);
+document.getElementById("years").addEventListener("change", render);
+document.getElementById("principal").addEventListener("input", render);
+document.getElementById("rate").addEventListener("input", render);
+render();
+</script>
+</body>
+</html>

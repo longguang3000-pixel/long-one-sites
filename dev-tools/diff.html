@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文本差异对比 · 逐行 diff — 小工具集 DevTools</title>
+<meta name="description" content="两份文本左右粘贴，用 LCS 逐行做差异对比，标出新增、删除与未变行并带行号和计数，可勾选忽略空白差异；算法在浏览器本地运行，不上传内容，适合改配置、比对两份版本片段。">
+<link rel="canonical" href="https://devtools.long-one.run/diff.html">
+<meta property="og:site_name" content="小工具集 DevTools">
+<meta property="og:title" content="文本差异对比 · 逐行 diff — 小工具集 DevTools">
+<meta property="og:description" content="左右粘贴两份文本，LCS 逐行对比给出新增、删除与未变行，带行号、计数和忽略空白选项。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://devtools.long-one.run/diff.html">
+<meta property="og:image" content="https://devtools.long-one.run/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="文本差异对比工具的界面示意图：左右两个输入框与带 +/- 标记的逐行结果">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="文本差异对比 · 逐行 diff — 小工具集 DevTools">
+<meta name="twitter:description" content="左右粘贴两份文本，LCS 逐行对比给出新增、删除与未变行，带行号、计数和忽略空白选项。">
+<meta name="twitter:image" content="https://devtools.long-one.run/og.png">
+<meta name="twitter:image:alt" content="文本差异对比工具的界面示意图：左右两个输入框与带 +/- 标记的逐行结果">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "文本差异对比 · 逐行 diff",
+  "url": "https://devtools.long-one.run/diff.html",
+  "description": "左右粘贴两份文本，用最长公共子序列逐行对比，输出带 +/- 标记的新增行、删除行与未变行，并给出行号与计数，支持忽略空白差异。",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "浏览器",
+  "browserRequirements": "任何支持原生 JavaScript 的现代浏览器，无需网络",
+  "featureList": ["逐行 LCS 差异", "新增行标记", "删除行标记", "未变行标记", "行号与计数", "忽略空白差异", "复制结果"],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f9;color:#1c2330;font:16px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:14px 16px 24px}
+header.site{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-bottom:1px solid #dfe3ea;background:#fff;padding:12px 16px}
+.brand{font-weight:700;color:#1c2330;text-decoration:none}
+nav.tools{display:flex;flex-wrap:wrap;gap:6px}
+nav.tools a{padding:6px 10px;border:1px solid #dfe3ea;border-radius:6px;color:#2b3a52;text-decoration:none;font-size:14px;background:#fff}
+nav.tools a:hover{border-color:#1a6bd6;color:#1a6bd6}
+nav.tools a[aria-current]{background:#eaf3ff;border-color:#1a6bd6;color:#12509f}
+a:focus-visible,button:focus-visible{outline:2px solid #1a6bd6;outline-offset:2px}
+.crumb{font-size:13px;color:#6b7686;padding:10px 0}
+.crumb a{color:#1a6bd6;text-decoration:none}
+h1{font-size:26px;margin:6px 0}
+.lede{color:#5b6675;margin:0 0 18px}
+.card{background:#fff;border:1px solid #dfe3ea;border-radius:10px;padding:16px;margin:0 0 16px}
+textarea{width:100%;min-height:200px;resize:vertical;padding:10px;border:1px solid #cfd6e0;border-radius:8px;background:#fff;color:#1c2330;font:14px/1.6 ui-monospace,Consolas,"Courier New",monospace}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+button{font-size:14px;padding:8px 12px;border:1px solid #cfd6e0;background:#fff;color:#1c2330;border-radius:8px;cursor:pointer}
+button:hover{border-color:#1a6bd6;color:#1a6bd6}
+select{padding:6px;border:1px solid #cfd6e0;border-radius:6px;background:#fff;color:#1c2330;font-size:14px}
+label{font-size:14px;color:#33404f}
+.out{white-space:pre-wrap;word-break:break-word;background:#0f1720;color:#dce6f0;padding:12px;border-radius:8px;font:14px/1.6 ui-monospace,Consolas,"Courier New",monospace;min-height:60px}
+.out .del{color:#ff9b93}
+.out .add{color:#8fd7ac}
+.out .lnno{color:#7c8a9b}
+.status{font-size:14px;margin:10px 0 4px;color:#1f6b46;font-weight:600}
+.status.bad{color:#b3261e}
+.stats{font-size:13px;color:#6b7686;margin:8px 0 0}
+.note{font-size:14px;color:#5b6675}
+h2{font-size:17px;margin:0 0 8px}
+footer{border-top:1px solid #dfe3ea;margin-top:24px;padding:14px 0;font-size:13px;color:#6b7686;text-align:center}
+@media (max-width:640px){h1{font-size:22px}textarea{min-height:150px}.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="./index.html">小工具集 DevTools</a>
+  <nav class="tools" aria-label="工具导航">
+    <a href="./index.html">首页</a>
+    <a href="./json.html">JSON</a>
+    <a href="./regex.html">正则</a>
+    <a href="./uuid.html">UUID</a>
+    <a href="./base64.html">Base64</a>
+    <a href="./timestamp.html">时间戳</a>
+    <a href="./password.html">密码</a>
+    <a href="./url.html">URL</a>
+    <a href="./hash.html">哈希</a>
+    <a href="./diff.html" aria-current="page">Diff</a>
+    <a href="./color.html">颜色</a>
+  </nav>
+</header>
+<div class="wrap">
+  <nav class="crumb" aria-label="面包屑"><a href="./index.html">首页</a><span> › </span><span aria-current="page">Diff 工具</span></nav>
+  <h1>文本差异对比 · 逐行 diff</h1>
+  <p class="lede">左边放旧文本，右边放新文本，页面按行求最长公共子序列（LCS），把差异列成 <code>-</code> 删除、<code>+</code> 新增、空格未变三种标记，并统计各自行数。勾选「忽略空白」后，缩进和空格数量的变化不算改动。</p>
+
+  <div class="card">
+    <div class="cols">
+      <div>
+        <label for="left">旧文本（左）</label>
+        <textarea id="left" spellcheck="false" aria-label="旧文本">listen 80
+server_name devtools.long-one.run;
+location /json {
+  proxy_pass http://api;
+}
+location /uuid {
+  proxy_pass http://api;
+}</textarea>
+      </div>
+      <div>
+        <label for="right">新文本（右）</label>
+        <textarea id="right" spellcheck="false" aria-label="新文本">listen 443 ssl;
+server_name devtools.long-one.run;
+location /json {
+  proxy_pass http://api;
+  add_header Cache-Control "no-store";
+}
+location /hash {
+  proxy_pass http://api;
+}</textarea>
+      </div>
+    </div>
+    <div class="row">
+      <label><input type="checkbox" id="nows"> 忽略空白（首尾与连续空格）</label>
+      <button id="swap">左右互换</button>
+      <button id="copy">复制结果</button>
+      <button id="clear">清空两边</button>
+    </div>
+    <p class="status" id="status">等待计算</p>
+    <pre class="out" id="out">（逐行差异会出现在这里）</pre>
+    <p class="stats" id="stats"></p>
+  </div>
+
+  <div class="card">
+    <h2>LCS 是怎么对齐的</h2>
+    <p class="note">先建一张 <code>(n+1)×(m+1)</code> 的表：<code>dp[i][j]</code> 是左边前 <code>i</code> 行与右边前 <code>j</code> 行的最长公共子序列长度，行相同就走对角 <code>dp[i-1][j-1]+1</code>，否则取 <code>max(dp[i-1][j], dp[i][j-1])</code>。时间 <code>O(n×m)</code>。再从右下角回溯：行相同记未变，否则优先删除左边行；走到尽头剩下的行全部记成删除或新增。回溯时用的是比较键，显示出来的仍是原始行，所以忽略空白时你能看到实际空格差别。两边行数乘积超过 400000 时会截断并提示，避免卡顿。</p>
+  </div>
+
+  <footer>© 2026 小工具集 DevTools · 所有处理都在浏览器本地完成，数据不会上传 · 其它工具站：<a href="https://gesui.long-one.run/">gesui</a> · <a href="https://fangdai.long-one.run/">fangdai</a> · <a href="https://kingkong.long-one.run/">kingkong</a> · <a href="https://longone.long-one.run/">longone</a> · <a href="https://long-one.run/">站点目录</a>
+</footer>
+</div>
+<script>
+/* --- lcs:start --- */
+function splitLines(text){
+  var lines=text.split(/\r?\n/);
+  if(lines.length>1&&lines[lines.length-1]===''){lines.pop();}
+  return lines;
+}
+
+function normalizeLine(line,ignoreWs){
+  if(!ignoreWs){return line;}
+  var s=line.replace(/[\t\r\f\v]+/g,' ');
+  s=s.replace(/^ +| +$/g,'');
+  s=s.replace(/ +/g,' ');
+  return s;
+}
+
+function lcsDiff(linesA,linesB,ignoreWs){
+  var keyA=[];
+  var keyB=[];
+  for(var i=0;i<linesA.length;i++){keyA.push(normalizeLine(linesA[i],ignoreWs));}
+  for(var j=0;j<linesB.length;j++){keyB.push(normalizeLine(linesB[j],ignoreWs));}
+  var n=keyA.length;
+  var m=keyB.length;
+  var dp=[];
+  for(var r=0;r<=n;r++){
+    var row=new Array(m+1);
+    for(var c=0;c<=m;c++){row[c]=0;}
+    dp.push(row);
+  }
+  for(var i2=1;i2<=n;i2++){
+    for(var j2=1;j2<=m;j2++){
+      if(keyA[i2-1]===keyB[j2-1]){
+        dp[i2][j2]=dp[i2-1][j2-1]+1;
+      }else{
+        dp[i2][j2]=dp[i2-1][j2]>dp[i2][j2-1]?dp[i2-1][j2]:dp[i2][j2-1];
+      }
+    }
+  }
+  var ops=[];
+  var i=n;
+  var j=m;
+  while(i>0&&j>0){
+    if(keyA[i-1]===keyB[j-1]){
+      ops.push({kind:'same',text:linesA[i-1],aNo:i,bNo:j});
+      i--;j--;
+    }else if(dp[i-1][j]>=dp[i][j-1]){
+      ops.push({kind:'del',text:linesA[i-1],aNo:i,bNo:null});
+      i--;
+    }else{
+      ops.push({kind:'add',text:linesB[j-1],aNo:null,bNo:j});
+      j--;
+    }
+  }
+  while(i>0){ops.push({kind:'del',text:linesA[i-1],aNo:i,bNo:null});i--;}
+  while(j>0){ops.push({kind:'add',text:linesB[j-1],aNo:null,bNo:j});j--;}
+  ops.reverse();
+
+  var same=0,added=0,removed=0;
+  for(var k=0;k<ops.length;k++){
+    if(ops[k].kind==='same'){same++;}
+    else if(ops[k].kind==='add'){added++;}
+    else{removed++;}
+  }
+  return {ops:ops,lcs:dp[n][m],same:same,added:added,removed:removed};
+}
+/* --- lcs:end --- */
+
+var left=document.getElementById('left');
+var right=document.getElementById('right');
+var nows=document.getElementById('nows');
+var out=document.getElementById('out');
+var status=document.getElementById('status');
+var stats=document.getElementById('stats');
+var CAP=400000;
+var lastText='';
+
+function render(){
+  var aAll=splitLines(left.value);
+  var bAll=splitLines(right.value);
+  var truncated=false;
+  var a=aAll,b=bAll;
+  if(a.length*b.length>CAP){
+    var lim=Math.floor(Math.sqrt(CAP));
+    if(lim<1){lim=1;}
+    a=a.slice(0,lim);
+    b=b.slice(0,lim);
+    truncated=true;
+  }
+  var res=lcsDiff(a,b,nows.checked);
+  lastText=[];
+  var frag=document.createDocumentFragment();
+  for(var i=0;i<res.ops.length;i++){
+    var op=res.ops[i];
+    var span=document.createElement('span');
+    var prefix;
+    if(op.kind==='del'){prefix='- ';span.className='del';}
+    else if(op.kind==='add'){prefix='+ ';span.className='add';}
+    else{prefix='  ';}
+    var num=document.createElement('span');
+    num.className='lnno';
+    num.textContent=op.kind==='del'?(String(op.aNo)+' '):op.kind==='add'?(String(op.bNo)+' '):(op.aNo+'|'+op.bNo+' ');
+    span.appendChild(num);
+    span.appendChild(document.createTextNode(op.text+'\n'));
+    frag.appendChild(span);
+    lastText.push((op.kind==='del'?'- ':(op.kind==='add'?'+ ':'  '))+op.text);
+  }
+  out.innerHTML='';
+  if(res.ops.length){out.appendChild(frag);}else{out.textContent='两边完全一致（空输入）。';}
+  lastText=lastText.join('\n');
+
+  status.textContent=truncated?'已截断后对比':'已对比';
+  status.className=truncated?'status bad':'status';
+  stats.textContent='左边 '+aAll.length+' 行，右边 '+bAll.length+' 行；新增 '+res.added+
+    ' 行，删除 '+res.removed+' 行，未变 '+res.same+' 行；LCS 长度 '+res.lcs+
+    '；忽略空白 '+(nows.checked?'开':'关')+'。'+(truncated?' 行数乘积超过 '+CAP+'，两边各截到 '+a.length+' 行后再比对。':'');
+}
+
+left.addEventListener('input',render);
+right.addEventListener('input',render);
+nows.addEventListener('change',render);
+
+document.getElementById('swap').addEventListener('click',function(){
+  var t=left.value;
+  left.value=right.value;
+  right.value=t;
+  render();
+});
+
+document.getElementById('clear').addEventListener('click',function(){
+  left.value='';
+  right.value='';
+  render();
+});
+
+document.getElementById('copy').addEventListener('click',function(){
+  var text=lastText;
+  if(!text){status.textContent='没有可复制的结果';status.className='status bad';return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){
+      status.textContent='结果已复制到剪贴板';
+      status.className='status';
+    },function(){
+      status.textContent='复制被浏览器拒绝，请手动选中输出';
+      status.className='status bad';
+    });
+  }else{
+    var sel=document.createElement('textarea');
+    sel.value=text;document.body.appendChild(sel);sel.select();
+    document.execCommand('copy');document.body.removeChild(sel);
+    status.textContent='结果已复制到剪贴板';
+    status.className='status';
+  }
+});
+
+render();
+</script>
+</body>
+</html>

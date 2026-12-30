@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五险一金与到手工资计算器_北京2025社保公积金比例 - 个税计算器 TaxCalc</title>
+<meta name="description" content="按北京 2025 常见比例算养老 8%、医疗 2%、失业 0.5%、公积金 12%，写清缴费基数上下限，扣完五险一金后即时算出个税与每月到手工资。输入月薪就能看到六项明细，不用再翻对照表。">
+<link rel="canonical" href="https://gesui.long-one.run/social-insurance.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="五险一金与到手工资计算器_北京2025社保公积金比例 - 个税计算器 TaxCalc">
+<meta property="og:description" content="输入月薪即算养老、医疗、失业、工伤、生育、公积金六项个人金额，再按综合所得 7 级税率算个税，给出每月到手工资与全年合计。比例与基数上下限都写在页面上。">
+<meta property="og:url" content="https://gesui.long-one.run/social-insurance.html">
+<meta property="og:image" content="https://gesui.long-one.run/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="五险一金与到手工资计算器示意，含六项缴费比例与到手金额">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="五险一金与到手工资计算器_北京2025社保公积金比例 - 个税计算器 TaxCalc">
+<meta name="twitter:description" content="月薪输入后即时给出六项个人缴费、五险一金合计、个税与到手工资，基数上下限一并列出。">
+<meta name="twitter:image" content="https://gesui.long-one.run/og.png">
+<style>
+:root{--fg:#1f2430;--muted:#5c6675;--bg:#f6f7f9;--card:#ffffff;--line:#d8dde5;--accent:#155e75;--accent-bg:#e8f2f6;--warn:#8a5a00}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.7;font-size:16px}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .wrap{padding:16px}
+.brand{font-size:20px;font-weight:700;color:var(--accent)}
+.brand small{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+nav.top a{color:var(--fg);text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:14px}
+nav.top a.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+nav.top a:hover{border-color:var(--accent)}
+.crumbs{font-size:13px;color:var(--muted);margin:14px 0 6px}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--accent)}
+.crumbs span{margin:0 6px}
+h1{font-size:26px;margin:6px 0 10px}
+h2{font-size:20px;margin:28px 0 10px}
+p.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--accent-bg);color:var(--accent);font-weight:600}
+tbody tr:nth-child(even){background:var(--bg)}
+.note{font-size:13px;color:var(--muted)}
+.warn{color:var(--warn);font-size:13px}
+ul{margin:8px 0 0;padding-left:20px}
+li{margin:4px 0}
+.try{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:720px){.try{grid-template-columns:1fr}h1{font-size:22px}}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+input[type=number]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--fg)}
+input[type=number]:focus{border-color:var(--accent);outline:none}
+select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--fg)}
+select:focus{border-color:var(--accent);outline:none}
+.kv{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg)}
+.kv b{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.kv i{font-style:normal;font-size:20px;font-weight:700;color:var(--accent)}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:720px){.grid4{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-top:16px;font-size:13px;color:var(--muted)}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--accent)}
+.flinks{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "五险一金与到手工资计算器",
+  "url": "https://gesui.long-one.run/social-insurance.html",
+  "description": "按北京 2025 常见缴费比例（养老 8%、医疗 2%、失业 0.5%、公积金 12%）与缴费基数上下限，计算养老保险、医疗保险、失业保险、工伤保险、生育保险、住房公积金的个人与单位金额，再按综合所得 7 级累进税率计算扣完五险一金后的个人所得税与每月到手工资。全部在浏览器本地计算。",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "zh-CN",
+  "browserRequirements": "Requires JavaScript",
+  "image": "https://gesui.long-one.run/og.png",
+  "dateModified": "2026-12-30",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div class="brand">个税计算器 TaxCalc<small>纯本地计算，不上传数据</small></div>
+    <nav class="top">
+      <a href="/index.html">工资个税</a>
+      <a href="/table.html">税率表</a>
+      <a href="/bonus.html">年终奖对比</a>
+      <a href="/faq.html">常见问题</a>
+      <a href="/social-insurance.html" class="on">五险一金到手</a>
+      <a href="/annual-settlement.html">年度汇算</a>
+      <a href="/special-deduction.html">专项附加扣除</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="面包屑">
+    <a href="/index.html">个税计算器 TaxCalc</a><span>/</span><em>五险一金与到手工资</em>
+  </nav>
+
+  <h1>五险一金与到手工资</h1>
+  <p class="sub">给定月薪，先算五险一金的个人金额，再算扣完之后的个税与到手工资。比例按北京 2025 常见口径，核对日期 2026-12-30，以官方口径为准。</p>
+
+  <div class="card">
+    <h2 style="margin-top:0">北京 2025 常见缴费比例</h2>
+    <table>
+      <thead><tr><th>项目</th><th>个人</th><th>单位</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>养老保险</td><td>8%</td><td>16%</td><td>个人固定 8%，退休计个人账户</td></tr>
+        <tr><td>医疗保险</td><td>2%</td><td>9.5%</td><td>个人固定 2%；生育保险已并入医疗统一缴费</td></tr>
+        <tr><td>失业保险</td><td>0.5%</td><td>0.5%</td><td>个人 0.5%</td></tr>
+        <tr><td>工伤保险</td><td>0%</td><td>0.2%–1.9%</td><td>个人不缴，单位按行业差别费率</td></tr>
+        <tr><td>生育保险</td><td>0%</td><td>0.5%</td><td>个人不缴，北京按合并后的统一费率口径</td></tr>
+        <tr><td>住房公积金</td><td>5%–12%</td><td>5%–12%</td><td>个人与单位同比例，常见取 12%</td></tr>
+      </tbody>
+    </table>
+    <p class="note">合计个人比例（公积金按 12%）：8% + 2% + 0.5% + 12% = 22.5%。</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">缴费基数上下限</h2>
+    <table>
+      <thead><tr><th>口径</th><th>上限（元/月）</th><th>下限（元/月）</th></tr></thead>
+      <tbody>
+        <tr><td>社保缴费基数</td><td>39,582</td><td>7,162</td></tr>
+        <tr><td>住房公积金基数</td><td>39,582</td><td>按当年最低工资标准</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>基数一般按上年度月平均工资核定；低于下限按下限缴，高于上限按上限缴。</li>
+      <li>月薪超过上限时，五险一金按上限计算，个税仍按实际月薪计算。</li>
+      <li>上下限每年调整，新基数公布后以当年公布值为准。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">五险一金与到手计算器</h2>
+    <div class="try">
+      <div><label for="siSalary">月薪（元）</label><input type="number" id="siSalary" value="12000" min="0" step="100"></div>
+      <div><label for="siFund">公积金比例</label>
+        <select id="siFund">
+          <option value="0.05">5%</option><option value="0.06">6%</option><option value="0.07">7%</option>
+          <option value="0.08">8%</option><option value="0.09">9%</option><option value="0.10">10%</option>
+          <option value="0.11">11%</option><option value="0.12" selected>12%</option>
+        </select>
+      </div>
+      <div><label for="siExtra">每月专项附加扣除（元）</label><input type="number" id="siExtra" value="0" min="0" step="100"></div>
+      <div class="kv"><b>到手工资（元/月）</b><i id="siNet">—</i></div>
+    </div>
+    <div class="grid4">
+      <div class="kv"><b>缴费基数</b><i id="siBase">—</i></div>
+      <div class="kv"><b>五险一金个人合计</b><i id="siPersonal">—</i></div>
+      <div class="kv"><b>每月应纳税所得额</b><i id="siTaxable">—</i></div>
+      <div class="kv"><b>每月个税</b><i id="siTax">—</i></div>
+    </div>
+    <table>
+      <thead><tr><th>项目</th><th>个人（元/月）</th><th>单位（元/月）</th><th>比例</th></tr></thead>
+      <tbody id="siRows"></tbody>
+    </table>
+    <p class="note" id="siYear">—</p>
+    <p class="warn" id="siHint"></p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">扣完五险一金后个税怎么算</h2>
+    <p class="note">每月应纳税所得额 = 月薪 − 五险一金个人部分 − 5000 元基本减除 − 专项附加扣除。工资薪金用累计预扣法：全年收入不变时，全年个税 = 全年应纳税所得额 × 税率 − 速算扣除数，与逐月累加一致，本页把它除以 12 得到每月个税。</p>
+    <table>
+      <thead><tr><th>级数</th><th>全年应纳税所得额</th><th>税率</th><th>速算扣除数</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>不超过 36,000 元</td><td>3%</td><td>0</td></tr>
+        <tr><td>2</td><td>36,000 至 144,000 元</td><td>10%</td><td>2,520</td></tr>
+        <tr><td>3</td><td>144,000 至 300,000 元</td><td>20%</td><td>16,920</td></tr>
+        <tr><td>4</td><td>300,000 至 420,000 元</td><td>25%</td><td>31,920</td></tr>
+        <tr><td>5</td><td>420,000 至 660,000 元</td><td>30%</td><td>52,920</td></tr>
+        <tr><td>6</td><td>660,000 至 960,000 元</td><td>35%</td><td>85,920</td></tr>
+        <tr><td>7</td><td>超过 960,000 元</td><td>45%</td><td>181,920</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>五险一金在法定比例内据实扣除，不与专项附加扣除重复。</li>
+      <li>公积金个人缴存部分进入个人账户，算到手时扣掉，但仍是你的钱。</li>
+    </ul>
+  </div>
+
+  <footer>
+    <div class="flinks">
+      <a href="/index.html">工资个税</a><a href="/table.html">税率表</a><a href="/bonus.html">年终奖对比</a><a href="/faq.html">常见问题</a><a href="/social-insurance.html">五险一金到手</a><a href="/annual-settlement.html">年度汇算</a><a href="/special-deduction.html">专项附加扣除</a>
+    </div>
+    <p class="note">其它工具站</p>
+    <div class="flinks">
+      <a href="https://fangdai.long-one.run/">房贷计算器</a><a href="https://devtools.long-one.run/">开发工具</a><a href="https://kingkong.long-one.run/">金刚工具</a><a href="https://longone.long-one.run/">隆一</a>
+    </div>
+    <p>本站只提供计算与说明，不收集任何个人信息。</p>
+    <p>比例与基数依据现行常见口径，核对日期 2026-12-30；以官方口径为准。</p>
+    <a href="https://long-one.run/">站点目录</a>
+  </footer>
+</div>
+
+<script>
+const COMPREHENSIVE_BRACKETS = [
+  {limit: 36000, rate: 0.03, deduction: 0},
+  {limit: 144000, rate: 0.10, deduction: 2520},
+  {limit: 300000, rate: 0.20, deduction: 16920},
+  {limit: 420000, rate: 0.25, deduction: 31920},
+  {limit: 660000, rate: 0.30, deduction: 52920},
+  {limit: 960000, rate: 0.35, deduction: 85920},
+  {limit: Infinity, rate: 0.45, deduction: 181920}
+];
+const BASE_MAX = 39582;
+const BASE_MIN = 7162;
+
+function bracketOf(taxable, brackets) {
+  if (taxable <= 0) return brackets[0];
+  for (const b of brackets) {
+    if (taxable <= b.limit) return b;
+  }
+  return brackets[brackets.length - 1];
+}
+
+function annualTax(taxable) {
+  if (!(taxable > 0)) return 0;
+  const b = bracketOf(taxable, COMPREHENSIVE_BRACKETS);
+  return Math.max(0, taxable * b.rate - b.deduction);
+}
+
+function fmt(n) {
+  const v = Math.round(n * 100) / 100;
+  return v.toLocaleString('zh-CN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+}
+
+function num(id) {
+  const v = parseFloat(document.getElementById(id).value);
+  return Number.isFinite(v) && v >= 0 ? v : 0;
+}
+
+function calc() {
+  const salary = num('siSalary');
+  const fund = parseFloat(document.getElementById('siFund').value) || 0.12;
+  const extra = num('siExtra');
+  const base = Math.min(Math.max(salary, BASE_MIN), BASE_MAX);
+  const items = [
+    {name: '养老保险', personal: 0.08, employer: 0.16},
+    {name: '医疗保险', personal: 0.02, employer: 0.095},
+    {name: '失业保险', personal: 0.005, employer: 0.005},
+    {name: '工伤保险', personal: 0, employer: 0.004},
+    {name: '生育保险', personal: 0, employer: 0.005},
+    {name: '住房公积金', personal: fund, employer: fund}
+  ];
+  let personal = 0, employer = 0;
+  const rows = items.map(it => {
+    const p = base * it.personal, e = base * it.employer;
+    personal += p; employer += e;
+    return '<tr><td>' + it.name + '</td><td>' + fmt(p) + '</td><td>' + fmt(e) +
+      '</td><td>' + (it.personal * 100).toFixed(1) + '% / ' + (it.employer * 100).toFixed(1) + '%</td></tr>';
+  });
+  document.getElementById('siRows').innerHTML = rows.join('');
+
+  const taxableMonthly = Math.max(0, salary - personal - 5000 - extra);
+  const taxableAnnual = Math.max(0, salary * 12 - 60000 - personal * 12 - extra * 12);
+  const taxAnnual = annualTax(taxableAnnual);
+  const taxMonthly = taxAnnual / 12;
+  const net = salary - personal - taxMonthly;
+
+  document.getElementById('siBase').textContent = fmt(base);
+  document.getElementById('siPersonal').textContent = fmt(personal);
+  document.getElementById('siTaxable').textContent = fmt(taxableMonthly);
+  document.getElementById('siTax').textContent = fmt(taxMonthly);
+  document.getElementById('siNet').textContent = fmt(net);
+
+  const b = taxableAnnual > 0 ? bracketOf(taxableAnnual, COMPREHENSIVE_BRACKETS) : null;
+  document.getElementById('siYear').textContent = '全年：收入 ' + fmt(salary * 12) + ' 元，五险一金个人 ' + fmt(personal * 12) +
+    ' 元，应纳税所得额 ' + fmt(taxableAnnual) + ' 元，全年个税 ' + fmt(taxAnnual) + ' 元，全年到手 ' + fmt(salary * 12 - personal * 12 - taxAnnual) + ' 元。' +
+    (b ? '适用税率 ' + (b.rate * 100).toFixed(0) + '%，速算扣除数 ' + fmt(b.deduction) + ' 元。' : '应纳税所得额为 0，无需缴税。');
+
+  const hint = [];
+  if (salary > BASE_MAX) hint.push('月薪超过社保上限，五险一金按上限 ' + fmt(BASE_MAX) + ' 元计算。');
+  if (salary > 0 && salary < BASE_MIN) hint.push('月薪低于社保下限，按下限 ' + fmt(BASE_MIN) + ' 元缴纳，到手会明显减少。');
+  if (net < 0) hint.push('扣除五险一金后为负，按 0 计到手，实际以单位核定为准。');
+  document.getElementById('siHint').textContent = hint.join(' ');
+}
+
+['siSalary', 'siFund', 'siExtra'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

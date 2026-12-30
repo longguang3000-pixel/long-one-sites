@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>URL 编码 / 解码 / 参数拆解 — 小工具集 DevTools</title>
+<meta name="description" content="粘贴任意 URL，即时得到 encodeURIComponent 与 encodeURI 的编码和解码结果，origin、路径、锚点自动拆开，查询参数按表格列出键值并把重复键合并成一行，可一键复制；全程在浏览器本地完成，不上传。">
+<link rel="canonical" href="https://devtools.long-one.run/url.html">
+<meta property="og:site_name" content="小工具集 DevTools">
+<meta property="og:title" content="URL 编码 / 解码 / 参数拆解 — 小工具集 DevTools">
+<meta property="og:description" content="粘贴 URL 即可编码解码，并拆出 origin、路径、锚点，查询参数列成表格，重复键自动合并。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://devtools.long-one.run/url.html">
+<meta property="og:image" content="https://devtools.long-one.run/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="URL 编码解码与参数拆解工具的界面示意图：输入框、编码输出与查询参数表格">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="URL 编码 / 解码 / 参数拆解 — 小工具集 DevTools">
+<meta name="twitter:description" content="粘贴 URL 即可编码解码，并拆出 origin、路径、锚点，查询参数列成表格，重复键自动合并。">
+<meta name="twitter:image" content="https://devtools.long-one.run/og.png">
+<meta name="twitter:image:alt" content="URL 编码解码与参数拆解工具的界面示意图：输入框、编码输出与查询参数表格">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "URL 编码 / 解码 / 参数拆解",
+  "url": "https://devtools.long-one.run/url.html",
+  "description": "粘贴 URL 后输出 encodeURIComponent 与 encodeURI 编码、decodeURIComponent 解码，并把 origin、协议、主机、端口、路径、查询、锚点拆开，查询参数列成表格且重复键自动合并。",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "浏览器",
+  "browserRequirements": "任何支持原生 JavaScript 的现代浏览器，无需网络",
+  "featureList": ["百分号编码", "百分号解码", "URL 结构拆分", "查询参数表格", "重复键合并", "复制输出"],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f9;color:#1c2330;font:16px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:14px 16px 24px}
+header.site{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-bottom:1px solid #dfe3ea;background:#fff;padding:12px 16px}
+.brand{font-weight:700;color:#1c2330;text-decoration:none}
+nav.tools{display:flex;flex-wrap:wrap;gap:6px}
+nav.tools a{padding:6px 10px;border:1px solid #dfe3ea;border-radius:6px;color:#2b3a52;text-decoration:none;font-size:14px;background:#fff}
+nav.tools a:hover{border-color:#1a6bd6;color:#1a6bd6}
+nav.tools a[aria-current]{background:#eaf3ff;border-color:#1a6bd6;color:#12509f}
+a:focus-visible,button:focus-visible{outline:2px solid #1a6bd6;outline-offset:2px}
+.crumb{font-size:13px;color:#6b7686;padding:10px 0}
+.crumb a{color:#1a6bd6;text-decoration:none}
+h1{font-size:26px;margin:6px 0}
+.lede{color:#5b6675;margin:0 0 18px}
+.card{background:#fff;border:1px solid #dfe3ea;border-radius:10px;padding:16px;margin:0 0 16px}
+textarea{width:100%;min-height:200px;resize:vertical;padding:10px;border:1px solid #cfd6e0;border-radius:8px;background:#fff;color:#1c2330;font:14px/1.6 ui-monospace,Consolas,"Courier New",monospace}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+button{font-size:14px;padding:8px 12px;border:1px solid #cfd6e0;background:#fff;color:#1c2330;border-radius:8px;cursor:pointer}
+button:hover{border-color:#1a6bd6;color:#1a6bd6}
+select{padding:6px;border:1px solid #cfd6e0;border-radius:6px;background:#fff;color:#1c2330;font-size:14px}
+label{font-size:14px;color:#33404f}
+.out{white-space:pre-wrap;word-break:break-word;background:#0f1720;color:#dce6f0;padding:12px;border-radius:8px;font:14px/1.6 ui-monospace,Consolas,"Courier New",monospace;min-height:60px}
+.status{font-size:14px;margin:10px 0 4px;color:#1f6b46;font-weight:600}
+.status.bad{color:#b3261e}
+.stats{font-size:13px;color:#6b7686;margin:8px 0 0}
+.note{font-size:14px;color:#5b6675}
+table.q{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+table.q th,table.q td{border:1px solid #dfe3ea;padding:8px;text-align:left;vertical-align:top;word-break:break-word}
+table.q th{background:#f2f5f9;color:#33404f;font-weight:600}
+table.q td code{font:13px/1.5 ui-monospace,Consolas,"Courier New",monospace}
+h2{font-size:17px;margin:0 0 8px}
+footer{border-top:1px solid #dfe3ea;margin-top:24px;padding:14px 0;font-size:13px;color:#6b7686;text-align:center}
+@media (max-width:640px){h1{font-size:22px}textarea{min-height:150px}}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="./index.html">小工具集 DevTools</a>
+  <nav class="tools" aria-label="工具导航">
+    <a href="./index.html">首页</a>
+    <a href="./json.html">JSON</a>
+    <a href="./regex.html">正则</a>
+    <a href="./uuid.html">UUID</a>
+    <a href="./base64.html">Base64</a>
+    <a href="./timestamp.html">时间戳</a>
+    <a href="./password.html">密码</a>
+    <a href="./url.html" aria-current="page">URL</a>
+    <a href="./hash.html">哈希</a>
+    <a href="./diff.html">Diff</a>
+    <a href="./color.html">颜色</a>
+  </nav>
+</header>
+<div class="wrap">
+  <nav class="crumb" aria-label="面包屑"><a href="./index.html">首页</a><span> › </span><span aria-current="page">URL 工具</span></nav>
+  <h1>URL 编码 / 解码 / 参数拆解</h1>
+  <p class="lede">把一条 URL 粘进来，页面立刻给出两种百分号编码、一次解码，并把 origin、协议、主机、端口、路径、查询、锚点拆开；查询参数按出现顺序列成表格，同名键的多个值合并到一行。</p>
+
+  <div class="card">
+    <label for="src">输入 URL</label>
+    <textarea id="src" spellcheck="false" aria-label="URL 输入">https://devtools.long-one.run/search?q=a+b+c&amp;page=2&amp;tag=js&amp;tag=css&amp;empty=&amp;utm_medium=nav#section-3</textarea>
+    <div class="row">
+      <label for="mode">复制的编码方式</label>
+      <select id="mode"><option value="component">encodeURIComponent（连 : / ? # 都编码）</option><option value="full">encodeURI（保留 URL 结构字符）</option></select>
+      <button id="copyenc">复制编码</button>
+      <button id="copydec">复制解码</button>
+      <button id="copysplit">复制拆分结果</button>
+      <button id="copytable">复制参数表（JSON）</button>
+    </div>
+    <p class="status" id="status">等待输入</p>
+    <pre class="out" id="out">（编码 / 解码结果会出现在这里）</pre>
+    <pre class="out" id="split">（URL 结构拆分会出现在这里）</pre>
+    <table class="q" id="qtable">
+      <thead><tr><th>键</th><th>出现次数</th><th>解码后的值</th><th>原始值（百分号形式）</th></tr></thead>
+      <tbody id="qbody"><tr><td colspan="4">暂无查询参数</td></tr></tbody>
+    </table>
+    <p class="stats" id="stats"></p>
+  </div>
+
+  <div class="card">
+    <h2>这页的处理规则</h2>
+    <p class="note"><code>encodeURIComponent</code> 会把 <code>:</code>、<code>/</code>、<code>?</code>、<code>#</code> 一起编码，适合塞进单个参数值；<code>encodeURI</code> 只编码非法字符、保留结构，适合整条 URL。查询串里的 <code>+</code> 按空格处理；<code>%20</code> 解码回空格。同名键（比如两个 <code>tag</code>）在表格里合并成一行并标出次数，顺序保持原样。输入写成 <code>/path?x=1</code> 这类相对地址时，按当前站点地址作为基准解析；<code>=</code> 右边的值即使为空也算一个参数。所有解析都发生在浏览器里，输入不会被发送出去。</p>
+  </div>
+
+  <footer>© 2026 小工具集 DevTools · 所有处理都在浏览器本地完成，数据不会上传 · 其它工具站：<a href="https://gesui.long-one.run/">gesui</a> · <a href="https://fangdai.long-one.run/">fangdai</a> · <a href="https://kingkong.long-one.run/">kingkong</a> · <a href="https://longone.long-one.run/">longone</a> · <a href="https://long-one.run/">站点目录</a>
+</footer>
+</div>
+<script>
+var ta=document.getElementById('src');
+var out=document.getElementById('out');
+var splitEl=document.getElementById('split');
+var qbody=document.getElementById('qbody');
+var status=document.getElementById('status');
+var stats=document.getElementById('stats');
+
+function decodePart(s){
+  try{return decodeURIComponent(s.replace(/\+/g,' '));}
+  catch(e){return s;}
+}
+
+function parseQuery(search){
+  var s=search.replace(/^\?/,'');
+  var pairs=[];
+  if(s.length){
+    var parts=s.split('&');
+    for(var i=0;i<parts.length;i++){
+      var p=parts[i];
+      if(!p){continue;}
+      var eq=p.indexOf('=');
+      var rawKey=eq<0?p:p.slice(0,eq);
+      var rawValue=eq<0?'':p.slice(eq+1);
+      pairs.push({key:decodePart(rawKey),value:decodePart(rawValue),rawKey:rawKey,rawValue:rawValue});
+    }
+  }
+  return pairs;
+}
+
+function mergeGroups(pairs){
+  var order=[];
+  var map={};
+  for(var i=0;i<pairs.length;i++){
+    var k=pairs[i].key;
+    if(!Object.prototype.hasOwnProperty.call(map,k)){map[k]=[];order.push(k);}
+    map[k].push(pairs[i]);
+  }
+  return {order:order,map:map};
+}
+
+function parseUrl(text){
+  var trimmed=text.trim();
+  if(!trimmed){return {ok:false,msg:'输入为空，粘一条 URL 进来。'};}
+  var relative=false;
+  var u;
+  try{
+    u=new URL(trimmed);
+  }catch(e1){
+    try{
+      u=new URL(trimmed,location.href);
+      relative=true;
+    }catch(e2){
+      return {ok:false,msg:'无法解析为 URL：'+((e2&&e2.message)?e2.message:String(e2))};
+    }
+  }
+  return {ok:true,url:u,relative:relative};
+}
+
+function currentEncoding(raw){
+  return document.getElementById('mode').value==='full'?encodeURI(raw):encodeURIComponent(raw);
+}
+
+var last={enc:'',dec:'',split:'',table:''};
+
+function render(){
+  var text=ta.value;
+  var res=parseUrl(text);
+  if(!res.ok){
+    status.textContent='解析失败';
+    status.className='status bad';
+    out.textContent=res.msg;
+    splitEl.textContent='';
+    qbody.innerHTML='<tr><td colspan="4">暂无查询参数</td></tr>';
+    stats.textContent='';
+    last={enc:'',dec:'',split:'',table:''};
+    return;
+  }
+  var raw=res.url.href;
+  var enc=currentEncoding(raw);
+  var altEnc=(document.getElementById('mode').value==='full')?encodeURIComponent(raw):encodeURI(raw);
+  var dec='';
+  var decErr=null;
+  try{dec=decodeURIComponent(raw);}catch(e){decErr=(e&&e.message)?e.message:String(e);}
+
+  last.enc=enc;
+  last.dec=decErr?('解码失败：'+decErr):dec;
+
+  var lines=[];
+  lines.push('原文 '+raw.length+' 个字符'+(res.relative?'（按相对地址解析，基准为当前站点）':''));
+  lines.push('encodeURIComponent：'+encodeURIComponent(raw));
+  lines.push('encodeURI：'+encodeURI(raw));
+  lines.push('decodeURIComponent：'+(decErr?('解码失败 '+decErr+'（原文里有不合法的百分号序列）'):dec));
+  out.textContent=lines.join('\n');
+
+  var parts=[
+    ['origin',res.url.origin],
+    ['protocol',res.url.protocol],
+    ['hostname',res.url.hostname||'（空）'],
+    ['port',res.url.port||'（未显式指定，走协议默认）'],
+    ['pathname',res.url.pathname],
+    ['search',res.url.search||'（无查询串）'],
+    ['hash',res.url.hash||'（无锚点）']
+  ];
+  var splitLines=[];
+  for(var i=0;i<parts.length;i++){splitLines.push(parts[i][0]+' = '+parts[i][1]);}
+  last.split=splitLines.join('\n');
+  splitEl.textContent=last.split;
+
+  var pairs=parseQuery(res.url.search);
+  var groups=mergeGroups(pairs);
+  qbody.innerHTML='';
+  for(var g=0;g<groups.order.length;g++){
+    var k=groups.order[g];
+    var items=groups.map[k];
+    var vals=[];
+    var raws=[];
+    for(var m=0;m<items.length;m++){vals.push(items[m].value);raws.push(items[m].rawValue);}
+    var tr=document.createElement('tr');
+    var tdKey=document.createElement('td');
+    var codeKey=document.createElement('code');
+    codeKey.textContent=k;
+    tdKey.appendChild(codeKey);
+    var tdCount=document.createElement('td');
+    tdCount.textContent=String(items.length);
+    var tdVal=document.createElement('td');
+    var codeVal=document.createElement('code');
+    codeVal.textContent=vals.join(' ｜ ');
+    tdVal.appendChild(codeVal);
+    var tdRaw=document.createElement('td');
+    var codeRaw=document.createElement('code');
+    codeRaw.textContent=raws.join(' ｜ ');
+    tdRaw.appendChild(codeRaw);
+    tr.appendChild(tdKey);tr.appendChild(tdCount);tr.appendChild(tdVal);tr.appendChild(tdRaw);
+    qbody.appendChild(tr);
+  }
+  if(!groups.order.length){
+    var empty=document.createElement('tr');
+    var tdEmpty=document.createElement('td');
+    tdEmpty.setAttribute('colspan','4');
+    tdEmpty.textContent='这条 URL 没有查询参数';
+    empty.appendChild(tdEmpty);
+    qbody.appendChild(empty);
+  }
+  var dup=0;
+  for(var j=0;j<groups.order.length;j++){if(groups.map[groups.order[j]].length>1){dup++;}}
+  last.table=JSON.stringify(groups.order.map(function(k){
+    return {key:k,values:groups.map[k].map(function(it){return it.value;})};
+  }),null,2);
+
+  status.textContent='已解析';
+  status.className='status';
+  stats.textContent='查询参数 '+pairs.length+' 个，唯一键 '+groups.order.length+' 个，其中重复键 '+dup+
+    ' 个；编码输出 '+enc.length+' 个字符，解码输出 '+(decErr?0:dec.length)+' 个字符。';
+}
+
+ta.addEventListener('input',render);
+document.getElementById('mode').addEventListener('change',render);
+
+function copyText(text,label){
+  if(!text){status.textContent='没有可复制的内容';status.className='status bad';return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){
+      status.textContent=label+'已复制到剪贴板';
+      status.className='status';
+    },function(){
+      status.textContent='复制被浏览器拒绝，请手动选中输出';
+      status.className='status bad';
+    });
+  }else{
+    var sel=document.createElement('textarea');
+    sel.value=text;document.body.appendChild(sel);sel.select();
+    document.execCommand('copy');document.body.removeChild(sel);
+    status.textContent=label+'已复制到剪贴板';
+    status.className='status';
+  }
+}
+
+document.getElementById('copyenc').addEventListener('click',function(){copyText(last.enc,'编码');});
+document.getElementById('copydec').addEventListener('click',function(){copyText(last.dec,'解码');});
+document.getElementById('copysplit').addEventListener('click',function(){copyText(last.split,'拆分结果');});
+document.getElementById('copytable').addEventListener('click',function(){copyText(last.table,'参数表');});
+
+render();
+</script>
+</body>
+</html>

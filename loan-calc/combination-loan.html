@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>组合贷计算器：公积金 + 商贷月供拆分 | 房贷计算器</title>
+<meta name="description" content="组合贷把公积金贷款与商业贷款拆成两段，分别算月供和总利息再汇总：输入两段金额、公积金利率与商贷 LPR 加减点即时更新，并算出公积金贷满额度比全走商贷能省多少利息。">
+<link rel="canonical" href="https://fangdai.long-one.run/combination-loan.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="房贷计算器 LoanCalc">
+<meta property="og:title" content="组合贷计算器：公积金 + 商贷月供拆分与利息差">
+<meta property="og:description" content="公积金段与商贷段分开设金额和利率，算合计月供、两段总利息，再对比公积金贷满额度省下的利息。">
+<meta property="og:url" content="https://fangdai.long-one.run/combination-loan.html">
+<meta property="og:image" content="https://fangdai.long-one.run/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="组合贷两段月供与利息拆分示意，公积金段利率低于商贷段">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="组合贷计算器：公积金 + 商贷月供拆分与利息差">
+<meta name="twitter:description" content="公积金段与商贷段分开设金额和利率，算合计月供、两段总利息，再对比公积金贷满额度省下的利息。">
+<meta name="twitter:image" content="https://fangdai.long-one.run/og.png">
+<meta name="twitter:image:alt" content="组合贷两段月供与利息拆分示意，公积金段利率低于商贷段">
+<style>
+:root{--ink:#1f2933;--muted:#5c6b7a;--line:#dfe3e8;--accent:#17614a;--bg:#f7f8f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;font-size:16px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line);background:#fff;padding:14px 0}
+.brand{font-weight:700;font-size:18px;margin:0}
+.brand span{color:var(--muted);font-weight:400;font-size:14px;margin-left:6px}
+nav ol{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:10px 0 0;padding:0}
+nav a{color:var(--accent);text-decoration:none;font-size:14px}
+nav a:hover{text-decoration:underline}
+main{padding:24px 0 8px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:14px}
+.crumb a{color:var(--muted)}
+h1{font-size:26px;margin:0 0 10px}
+h2{font-size:19px;margin:26px 0 10px}
+p.lead{margin:0 0 20px;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+input[type=number],select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--ink)}
+.btn{display:inline-block;margin-top:14px;padding:10px 18px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:6px;font-size:15px;cursor:pointer}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;white-space:nowrap}
+th{background:#eef1f4;font-weight:600;position:sticky;top:0}
+tbody tr:nth-child(even){background:#fafbfc}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.total td{background:#eef6f2;font-weight:700}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.split{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fbfcfd}
+.kpi b{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.kpi em{font-style:normal;font-size:20px;font-weight:700}
+.bar{display:flex;height:14px;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:10px;background:#fff}
+.bar span{display:block;height:100%}
+.bar .g{background:#17614a}
+.bar .o{background:#b5732a}
+footer{border-top:1px solid var(--line);margin-top:26px;padding:16px 0;font-size:13px;color:var(--muted)}
+footer nav{margin-top:8px}
+footer nav a{color:var(--accent);margin-right:12px;font-size:13px;text-decoration:none}
+footer .ext{margin-top:8px}
+footer .ext a{color:var(--muted);margin-right:12px;font-size:13px;text-decoration:none}
+footer .ext a:hover{color:var(--accent)}
+@media (max-width:640px){.grid,.grid4,.split{grid-template-columns:1fr}h1{font-size:22px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="brand">房贷计算器 LoanCalc<span>月供、利息与还款计划</span></p>
+    <nav aria-label="站点导航">
+      <ol>
+        <li><a href="./index.html">月供计算</a></li>
+        <li><a href="./lpr.html">利率对照</a></li>
+        <li><a href="./combo.html">组合贷</a></li>
+        <li><a href="./prepay.html">提前还款</a></li>
+        <li><a href="./schedule.html">还款计划表</a></li>
+        <li><a href="./equal-vs-principal.html">本息 vs 本金</a></li>
+        <li><a href="./combination-loan.html">组合贷拆分</a></li>
+        <li><a href="./early-repay.html">提前还款划算</a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumb"><a href="./index.html">首页</a> / 组合贷拆分</div>
+  <h1>组合贷：公积金段与商贷段分开算月供</h1>
+  <p class="lead">组合贷是公积金贷款加商业贷款拼成一笔购房贷款，两段利率、额度、期限各自独立，月供要分别算再相加。下面填两段金额与利率，即时得到分段月供、分段总利息，以及「公积金尽量多贷能省多少利息」。</p>
+
+  <div class="card">
+    <div class="grid4">
+      <div>
+        <label for="totalNeed">贷款总额（元）</label>
+        <input type="number" id="totalNeed" value="1600000" min="1" step="10000">
+      </div>
+      <div>
+        <label for="fundCap">公积金可贷上限（元）</label>
+        <input type="number" id="fundCap" value="1200000" min="0" step="10000">
+      </div>
+      <div>
+        <label for="fundAmt">实际申请公积金额（元）</label>
+        <input type="number" id="fundAmt" value="1200000" min="0" step="10000">
+      </div>
+      <div>
+        <label for="fundRate">公积金利率（%）</label>
+        <select id="fundRate">
+          <option value="3.1" selected>首套 · 5 年以上 3.1</option>
+          <option value="3.575">二套 · 5 年以上 3.575</option>
+          <option value="2.6">首套 · 5 年以下（含 5 年）2.6</option>
+          <option value="2.875">二套 · 5 年以下（含 5 年）2.875</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid4" style="margin-top:14px">
+      <div>
+        <label for="lpr">商贷定价基准 LPR（%）</label>
+        <input type="number" id="lpr" value="3.95" min="0.01" max="10" step="0.05">
+      </div>
+      <div>
+        <label for="spread">商贷加减点（bp，可负）</label>
+        <input type="number" id="spread" value="-20" min="-100" max="300" step="5">
+      </div>
+      <div>
+        <label for="years">期限（年）</label>
+        <select id="years">
+          <option value="10">10 年</option>
+          <option value="15">15 年</option>
+          <option value="20">20 年</option>
+          <option value="25">25 年</option>
+          <option value="30" selected>30 年</option>
+        </select>
+      </div>
+      <div>
+        <label for="method">还款方式</label>
+        <select id="method">
+          <option value="annuity" selected>两段都等额本息</option>
+          <option value="principal">两段都等额本金</option>
+          <option value="mix">公积金本息 + 商贷本金</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" id="calc" type="button">重新计算</button>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">合计概览</h2>
+    <div class="split">
+      <div class="kpi"><b>合计月供（首期）</b><em id="combinedMonthly">—</em></div>
+      <div class="kpi"><b>合计总利息</b><em id="combinedInterest">—</em></div>
+      <div class="kpi"><b>合计总还款额</b><em id="combinedPaid">—</em></div>
+    </div>
+    <div class="bar" aria-hidden="true"><span class="g" id="barFund"></span><span class="o" id="barComm"></span></div>
+    <p class="note" id="splitNote">—</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">分段明细</h2>
+    <div class="scroll">
+      <table id="segTable">
+        <thead>
+          <tr><th>贷款段</th><th>金额</th><th>年利率</th><th>期数</th><th>首期月供</th><th>末期月供</th><th>总利息</th><th>总还款额</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">两段各自按等额本息或等额本金独立摊销；末期差异来自等额本金月供递减，合计月供也随之下降。</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">公积金尽量多贷能省多少</h2>
+    <div class="split">
+      <div class="kpi"><b>贷满公积金上限的总利息</b><em id="maxFundInterest">—</em></div>
+      <div class="kpi"><b>全部走商贷的总利息</b><em id="allCommInterest">—</em></div>
+      <div class="kpi"><b>省下的利息</b><em id="savedByFund">—</em></div>
+    </div>
+    <p class="note" id="fundNote">—</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">常见额度与利率口径</h2>
+    <ul>
+      <li><strong>公积金额度上限</strong>：多数城市按「账户余额 × 倍数」再加最高限额双重封顶，首套个人常见 60–120 万，夫妻双缴存常见 100–160 万；有的城市按缴存基数月供倍数封顶。上限取两个口径的较小值，本页用可输入的单一上限表示。</li>
+      <li><strong>公积金利率</strong>：5 年以上首套现行档 3.1%，二套上浮到 3.575%；5 年以下（含 5 年）首套 2.6%、二套 2.875%。公积金贷款不按 LPR 浮动，整个期限内利率固定。</li>
+      <li><strong>商贷利率</strong>：定价 = 5 年期以上 LPR + 加减点（bp），加减点可以是负值；重定价周期（常见 1 年或按合同）到期后按新 LPR 换档，点数一般不变。</li>
+      <li><strong>为什么公积金尽量多贷</strong>：同样期限下利率差（约 0.85 个百分点，二套口径差更小）乘以年限和剩余本金，省的是总利息而不是月供；额度每多用 10 万，30 年口径下利息差额就有数万。</li>
+      <li><strong>注意事项</strong>：组合贷要两边都审批通过才放款，周期比纯商贷长；公积金段额度受余额、缴存时长、房屋套数与网签价影响；提前还款时优先还利率高的商贷段，公积金段利率低一般不必提前结清。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">接着看</h2>
+    <ul>
+      <li><a href="./lpr.html">现行 LPR 与利率对照</a></li>
+      <li><a href="./equal-vs-principal.html">等额本息与等额本金选哪种</a></li>
+      <li><a href="./early-repay.html">提前还款三种方案对比</a></li>
+      <li><a href="./schedule.html">逐年还款计划表</a></li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>计算结果仅供参考，实际以银行合同为准；本站不收集个人信息。</p>
+    <nav aria-label="页脚导航">
+      <a href="./index.html">月供计算</a><a href="./lpr.html">利率对照</a><a href="./combo.html">组合贷</a><a href="./prepay.html">提前还款</a><a href="./schedule.html">还款计划表</a><a href="./equal-vs-principal.html">本息 vs 本金</a><a href="./combination-loan.html">组合贷拆分</a><a href="./early-repay.html">提前还款划算</a>
+    </nav>
+    <div class="ext" aria-label="其它工具站">
+      <a href="https://gesui.long-one.run/">其它工具站 · 归算</a><a href="https://devtools.long-one.run/">其它工具站 · 开发工具</a><a href="https://kingkong.long-one.run/">其它工具站 · KingKong</a><a href="https://longone.long-one.run/">其它工具站 · LongOne</a>
+    </div>
+    <nav aria-label="站点目录"><a href="https://long-one.run/">站点目录</a></nav>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "组合贷月供拆分计算器",
+  "description": "把公积金贷款与商业贷款分成两段，按各自金额、利率（公积金首套 3.1% / 二套 3.575%，商贷 LPR 加减点）和期限分别计算月供与总利息并汇总，同时对比公积金贷满额度与全部商贷的利息差额。",
+  "url": "https://fangdai.long-one.run/combination-loan.html",
+  "image": "https://fangdai.long-one.run/og.png",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "dateModified": "2026-12-30",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "房贷计算器 LoanCalc",
+    "url": "https://fangdai.long-one.run/"
+  }
+}
+</script>
+
+<script>
+const MONTHS_PER_YEAR = 12;
+
+function monthlyRate(annualPercent) {
+  return annualPercent / 100 / MONTHS_PER_YEAR;
+}
+
+function annuityPayment(principal, i, n) {
+  if (principal <= 0 || n <= 0) return 0;
+  if (i === 0) return principal / n;
+  const pow = Math.pow(1 + i, n);
+  return principal * i * pow / (pow - 1);
+}
+
+function annuityInterest(principal, i, n) {
+  return principal <= 0 || n <= 0 ? 0 : annuityPayment(principal, i, n) * n - principal;
+}
+
+function principalFirst(principal, i, n) {
+  return principal <= 0 || n <= 0 ? 0 : principal / n + principal * i;
+}
+
+function principalLast(principal, i, n) {
+  return principal <= 0 || n <= 0 ? 0 : principal / n + (principal / n) * i;
+}
+
+function principalInterest(principal, i, n) {
+  return principal <= 0 || n <= 0 ? 0 : principal * i * (n + 1) / 2;
+}
+
+function segment(principal, annualPercent, n, method) {
+  const i = monthlyRate(annualPercent);
+  if (method === "principal") {
+    return {
+      paymentFirst: principalFirst(principal, i, n),
+      paymentLast: principalLast(principal, i, n),
+      interest: principalInterest(principal, i, n)
+    };
+  }
+  const pay = annuityPayment(principal, i, n);
+  return { paymentFirst: pay, paymentLast: pay, interest: annuityInterest(principal, i, n) };
+}
+
+function formatMoney(value) {
+  return value.toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function render() {
+  const totalNeed = Number(document.getElementById("totalNeed").value);
+  const fundCap = Number(document.getElementById("fundCap").value);
+  const years = Number(document.getElementById("years").value);
+  const n = years * MONTHS_PER_YEAR;
+  const lpr = Number(document.getElementById("lpr").value);
+  const spread = Number(document.getElementById("spread").value);
+  const commRate = lpr + spread / 100;
+  const fundRate = Number(document.getElementById("fundRate").value);
+  const fund = Math.min(Math.max(Number(document.getElementById("fundAmt").value), 0), fundCap, totalNeed);
+  const comm = Math.max(totalNeed - fund, 0);
+  const method = document.getElementById("method").value;
+
+  const fundMethod = method === "mix" ? "annuity" : method;
+  const commMethod = method === "mix" ? "principal" : method;
+
+  const f = segment(fund, fundRate, n, fundMethod);
+  const c = segment(comm, commRate, n, commMethod);
+  const totalInterest = f.interest + c.interest;
+
+  document.getElementById("combinedMonthly").textContent = formatMoney(f.paymentFirst + c.paymentFirst) + " 元";
+  document.getElementById("combinedInterest").textContent = formatMoney(totalInterest) + " 元";
+  document.getElementById("combinedPaid").textContent = formatMoney(totalNeed + totalInterest) + " 元";
+
+  const fundShare = totalNeed > 0 ? fund / totalNeed * 100 : 0;
+  document.getElementById("barFund").style.width = fundShare.toFixed(1) + "%";
+  document.getElementById("barComm").style.width = (100 - fundShare).toFixed(1) + "%";
+  document.getElementById("splitNote").textContent = "公积金 " + formatMoney(fund) + " 元（" + fundRate + "%）占 " + fundShare.toFixed(1) + "%，商贷 " + formatMoney(comm) + " 元（" + commRate.toFixed(3) + "% = LPR " + lpr + "% " + (spread >= 0 ? "+" : "") + spread + "bp）；合计末期月供 " + formatMoney(f.paymentLast + c.paymentLast) + " 元。";
+
+  const tbody = document.querySelector("#segTable tbody");
+  tbody.innerHTML = "";
+  const rows = [
+    { name: "公积金贷款段", amount: fund, rate: fundRate.toFixed(3), first: f.paymentFirst, last: f.paymentLast, interest: f.interest },
+    { name: "商业贷款段", amount: comm, rate: commRate.toFixed(3), first: c.paymentFirst, last: c.paymentLast, interest: c.interest }
+  ];
+  rows.forEach(r => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + r.name + "</td>"
+      + "<td class=\"num\">" + formatMoney(r.amount) + "</td>"
+      + "<td class=\"num\">" + r.rate + "%</td>"
+      + "<td class=\"num\">" + n + "</td>"
+      + "<td class=\"num\">" + formatMoney(r.first) + "</td>"
+      + "<td class=\"num\">" + formatMoney(r.last) + "</td>"
+      + "<td class=\"num\">" + formatMoney(r.interest) + "</td>"
+      + "<td class=\"num\">" + formatMoney(r.amount + r.interest) + "</td>";
+    tbody.appendChild(tr);
+  });
+  const totalRow = document.createElement("tr");
+  totalRow.className = "total";
+  totalRow.innerHTML = "<td>合计</td>"
+    + "<td class=\"num\">" + formatMoney(totalNeed) + "</td>"
+    + "<td class=\"num\">—</td>"
+    + "<td class=\"num\">" + n + "</td>"
+    + "<td class=\"num\">" + formatMoney(f.paymentFirst + c.paymentFirst) + "</td>"
+    + "<td class=\"num\">" + formatMoney(f.paymentLast + c.paymentLast) + "</td>"
+    + "<td class=\"num\">" + formatMoney(totalInterest) + "</td>"
+    + "<td class=\"num\">" + formatMoney(totalNeed + totalInterest) + "</td>";
+  tbody.appendChild(totalRow);
+
+  const fundMax = Math.min(fundCap, totalNeed);
+  const commMax = Math.max(totalNeed - fundMax, 0);
+  const maxFund = segment(fundMax, fundRate, n, fundMethod);
+  const commOfMax = segment(commMax, commRate, n, commMethod);
+  const maxFundInterest = maxFund.interest + commOfMax.interest;
+  const allCommInterest = segment(totalNeed, commRate, n, commMethod).interest;
+  const saved = allCommInterest - maxFundInterest;
+
+  document.getElementById("maxFundInterest").textContent = formatMoney(maxFundInterest) + " 元";
+  document.getElementById("allCommInterest").textContent = formatMoney(allCommInterest) + " 元";
+  document.getElementById("savedByFund").textContent = (saved >= 0 ? "省 " : "多付 ") + formatMoney(Math.abs(saved)) + " 元";
+  document.getElementById("fundNote").textContent = "贷满公积金 " + formatMoney(fundMax) + " 元时合计月供 " + formatMoney(maxFund.paymentFirst + commOfMax.paymentFirst) + " 元；全走商贷合计月供 " + formatMoney(segment(totalNeed, commRate, n, commMethod).paymentFirst) + " 元，利息差 " + formatMoney(Math.abs(saved)) + " 元，利率差 " + (commRate - fundRate).toFixed(3) + " 个百分点是当前口径下的主要来源。";
+}
+
+document.getElementById("calc").addEventListener("click", render);
+document.getElementById("years").addEventListener("change", render);
+document.getElementById("method").addEventListener("change", render);
+document.getElementById("fundRate").addEventListener("change", render);
+document.getElementById("totalNeed").addEventListener("input", render);
+document.getElementById("fundCap").addEventListener("input", render);
+document.getElementById("fundAmt").addEventListener("input", render);
+document.getElementById("lpr").addEventListener("input", render);
+document.getElementById("spread").addEventListener("input", render);
+render();
+</script>
+</body>
+</html>

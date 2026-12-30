@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>颜色转换 HEX / RGB / HSL 与对比度检查 — 小工具集 DevTools</title>
+<meta name="description" content="HEX、RGB、HSL 三种写法互相转换，自动生成 tint 与 shade 调色板，并用 WCAG 相对亮度公式算出前景与背景的对比度，直接标出 AA 与 AAA 是否通过；附常用配色示例，全在浏览器本地计算。">
+<link rel="canonical" href="https://devtools.long-one.run/color.html">
+<meta property="og:site_name" content="小工具集 DevTools">
+<meta property="og:title" content="颜色转换 HEX / RGB / HSL 与对比度检查 — 小工具集 DevTools">
+<meta property="og:description" content="HEX、RGB、HSL 互转，生成 tint 与 shade 调色板，并按 WCAG 公式判定前景背景对比度是否达到 AA 与 AAA。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://devtools.long-one.run/color.html">
+<meta property="og:image" content="https://devtools.long-one.run/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="颜色转换与可访问性检查工具的界面示意图：色块调色板与 AA、AAA 对比度判定表">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="颜色转换 HEX / RGB / HSL 与对比度检查 — 小工具集 DevTools">
+<meta name="twitter:description" content="HEX、RGB、HSL 互转，生成 tint 与 shade 调色板，并按 WCAG 公式判定前景背景对比度是否达到 AA 与 AAA。">
+<meta name="twitter:image" content="https://devtools.long-one.run/og.png">
+<meta name="twitter:image:alt" content="颜色转换与可访问性检查工具的界面示意图：色块调色板与 AA、AAA 对比度判定表">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "颜色转换 HEX / RGB / HSL 与对比度检查",
+  "url": "https://devtools.long-one.run/color.html",
+  "description": "把 HEX、RGB、HSL 三种颜色写法互相转换，生成 tint 与 shade 调色板，并用 WCAG 相对亮度公式计算前景与背景的对比度，标出 AA 与 AAA 是否通过。",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "浏览器",
+  "browserRequirements": "任何支持原生 JavaScript 的现代浏览器，无需网络",
+  "featureList": ["HEX 转 RGB", "RGB 转 HEX", "RGB 转 HSL", "HSL 转 RGB", "tint 与 shade 调色板", "WCAG 相对亮度", "对比度 AA 与 AAA 判定"],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f9;color:#1c2330;font:16px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:14px 16px 24px}
+header.site{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-bottom:1px solid #dfe3ea;background:#fff;padding:12px 16px}
+.brand{font-weight:700;color:#1c2330;text-decoration:none}
+nav.tools{display:flex;flex-wrap:wrap;gap:6px}
+nav.tools a{padding:6px 10px;border:1px solid #dfe3ea;border-radius:6px;color:#2b3a52;text-decoration:none;font-size:14px;background:#fff}
+nav.tools a:hover{border-color:#1a6bd6;color:#1a6bd6}
+nav.tools a[aria-current]{background:#eaf3ff;border-color:#1a6bd6;color:#12509f}
+a:focus-visible,button:focus-visible{outline:2px solid #1a6bd6;outline-offset:2px}
+.crumb{font-size:13px;color:#6b7686;padding:10px 0}
+.crumb a{color:#1a6bd6;text-decoration:none}
+h1{font-size:26px;margin:6px 0}
+.lede{color:#5b6675;margin:0 0 18px}
+.card{background:#fff;border:1px solid #dfe3ea;border-radius:10px;padding:16px;margin:0 0 16px}
+textarea{width:100%;min-height:200px;resize:vertical;padding:10px;border:1px solid #cfd6e0;border-radius:8px;background:#fff;color:#1c2330;font:14px/1.6 ui-monospace,Consolas,"Courier New",monospace}
+input[type=text],input[type=number]{padding:6px;border:1px solid #cfd6e0;border-radius:6px;background:#fff;color:#1c2330;font:14px/1.5 ui-monospace,Consolas,"Courier New",monospace}
+input[type=text]{width:120px}
+input[type=number]{width:70px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+button{font-size:14px;padding:8px 12px;border:1px solid #cfd6e0;background:#fff;color:#1c2330;border-radius:8px;cursor:pointer}
+button:hover{border-color:#1a6bd6;color:#1a6bd6}
+select{padding:6px;border:1px solid #cfd6e0;border-radius:6px;background:#fff;color:#1c2330;font-size:14px}
+label{font-size:14px;color:#33404f}
+.out{white-space:pre-wrap;word-break:break-word;background:#0f1720;color:#dce6f0;padding:12px;border-radius:8px;font:14px/1.6 ui-monospace,Consolas,"Courier New",monospace;min-height:60px}
+.status{font-size:14px;margin:10px 0 4px;color:#1f6b46;font-weight:600}
+.status.bad{color:#b3261e}
+.stats{font-size:13px;color:#6b7686;margin:8px 0 0}
+.note{font-size:14px;color:#5b6675}
+h2{font-size:17px;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:12px 0}
+.sw{border:1px solid #dfe3ea;border-radius:8px;padding:8px;background:#fff;font:13px/1.5 ui-monospace,Consolas,"Courier New",monospace;color:#1c2330}
+.sw .chip{display:block;height:26px;border-radius:6px;border:1px solid #cfd6e0;margin-bottom:6px}
+table.q{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+table.q th,table.q td{border:1px solid #dfe3ea;padding:8px;text-align:left;vertical-align:top}
+table.q th{background:#f2f5f9;color:#33404f;font-weight:600}
+table.q td code{font:13px/1.5 ui-monospace,Consolas,"Courier New",monospace}
+.pass{color:#1f6b46;font-weight:600}
+.fail{color:#b3261e;font-weight:600}
+footer{border-top:1px solid #dfe3ea;margin-top:24px;padding:14px 0;font-size:13px;color:#6b7686;text-align:center}
+@media (max-width:640px){h1{font-size:22px}textarea{min-height:150px}.grid{grid-template-columns:repeat(auto-fill,minmax(90px,1fr))}}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="./index.html">小工具集 DevTools</a>
+  <nav class="tools" aria-label="工具导航">
+    <a href="./index.html">首页</a>
+    <a href="./json.html">JSON</a>
+    <a href="./regex.html">正则</a>
+    <a href="./uuid.html">UUID</a>
+    <a href="./base64.html">Base64</a>
+    <a href="./timestamp.html">时间戳</a>
+    <a href="./password.html">密码</a>
+    <a href="./url.html">URL</a>
+    <a href="./hash.html">哈希</a>
+    <a href="./diff.html">Diff</a>
+    <a href="./color.html" aria-current="page">颜色</a>
+  </nav>
+</header>
+<div class="wrap">
+  <nav class="crumb" aria-label="面包屑"><a href="./index.html">首页</a><span> › </span><span aria-current="page">颜色工具</span></nav>
+  <h1>颜色转换 HEX / RGB / HSL 与对比度检查</h1>
+  <p class="lede">改任意一种写法，另外两种同步更新；下面按当前颜色生成 tint（往白混）与 shade（往黑混）两列色板；再给前景色和背景色算 WCAG 对比度，直接标出正文与大字的 AA、AAA 是否达标。</p>
+
+  <div class="card">
+    <div class="row">
+      <label for="hex">HEX</label>
+      <input id="hex" type="text" value="#1a6bd6" spellcheck="false" aria-label="HEX 颜色">
+      <label for="r">R</label><input id="r" type="number" min="0" max="255" value="26">
+      <label for="g">G</label><input id="g" type="number" min="0" max="255" value="107">
+      <label for="b">B</label><input id="b" type="number" min="0" max="255" value="214">
+      <label for="h">H</label><input id="h" type="number" min="0" max="360" value="214">
+      <label for="s">S%</label><input id="s" type="number" min="0" max="100" value="72">
+      <label for="l">L%</label><input id="l" type="number" min="0" max="100" value="47">
+    </div>
+    <div class="row">
+      <button id="copyhex">复制 HEX</button>
+      <button id="copypalette">复制调色板</button>
+    </div>
+    <p class="status" id="status">已读取颜色</p>
+    <pre class="out" id="out">（三种写法与相对亮度会出现在这里）</pre>
+    <div class="grid" id="palette"></div>
+    <p class="stats" id="stats"></p>
+  </div>
+
+  <div class="card">
+    <h2>前景 / 背景对比度</h2>
+    <div class="row">
+      <label for="fg">前景色</label><input id="fg" type="text" value="#1a6bd6" spellcheck="false" aria-label="前景色">
+      <label for="bg">背景色</label><input id="bg" type="text" value="#ffffff" spellcheck="false" aria-label="背景色">
+      <button id="swapfg">互换</button>
+    </div>
+    <div class="row">
+      <button data-fg="#1a6bd6" data-bg="#ffffff">示例 蓝/白</button>
+      <button data-fg="#12509f" data-bg="#eaf3ff">示例 深蓝/浅蓝</button>
+      <button data-fg="#b3261e" data-bg="#ffffff">示例 红/白</button>
+      <button data-fg="#1f6b46" data-bg="#ffffff">示例 绿/白</button>
+      <button data-fg="#dce6f0" data-bg="#0f1720">示例 浅字/深块</button>
+      <button data-fg="#6b7686" data-bg="#f6f7f9">示例 灰字/灰底</button>
+    </div>
+    <p class="status" id="cstatus">等待计算</p>
+    <pre class="out" id="cout">（对比度数值会出现在这里）</pre>
+    <table class="q" id="ctable">
+      <thead><tr><th>用途</th><th>WCAG 阈值</th><th>实测</th><th>结论</th></tr></thead>
+      <tbody id="cbody"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>公式与判定口径</h2>
+    <p class="note">相对亮度先把每个通道除以 255，再按 sRGB 线性化：值 ≤ 0.03928 时用 <code>v/1.292</code>，否则用 <code>((v+0.055)/1.055)^2.4</code>；亮度 = <code>0.2126R + 0.7152G + 0.0722B</code>。对比度 = <code>(较亮亮度 + 0.05) / (较暗亮度 + 0.05)</code>，范围 1 到 21。判定按 WCAG 2.1：正文文字 AA 需 ≥ 4.5、AAA 需 ≥ 7；大字（约 18pt 或 14pt 粗体）AA 需 ≥ 3、AAA 需 ≥ 4.5；图形与非文本控件 UI 需 ≥ 3。HEX 支持 3 位缩写（<code>#1ad</code> 展开成 <code>#11aadd</code>）；HSL 的色相超出 0–360 会取模，S/L 按百分比。</p>
+  </div>
+
+  <footer>© 2026 小工具集 DevTools · 所有处理都在浏览器本地完成，数据不会上传 · 其它工具站：<a href="https://gesui.long-one.run/">gesui</a> · <a href="https://fangdai.long-one.run/">fangdai</a> · <a href="https://kingkong.long-one.run/">kingkong</a> · <a href="https://longone.long-one.run/">longone</a> · <a href="https://long-one.run/">站点目录</a>
+</footer>
+</div>
+<script>
+/* --- color:start --- */
+function clampInt(v,lo,hi){
+  var n=Number(v);
+  if(!isFinite(n)){return lo;}
+  n=Math.round(n);
+  if(n<lo){return lo;}
+  if(n>hi){return hi;}
+  return n;
+}
+
+function parseHex(str){
+  var s=String(str).trim().replace(/^#/,'');
+  if(/^[0-9a-fA-F]{3}$/.test(s)){
+    return [
+      parseInt(s.charAt(0)+s.charAt(0),16),
+      parseInt(s.charAt(1)+s.charAt(1),16),
+      parseInt(s.charAt(2)+s.charAt(2),16)
+    ];
+  }
+  if(/^[0-9a-fA-F]{6}$/.test(s)){
+    return [
+      parseInt(s.slice(0,2),16),
+      parseInt(s.slice(2,4),16),
+      parseInt(s.slice(4,6),16)
+    ];
+  }
+  return null;
+}
+
+function rgbToHex(r,g,b){
+  var HEX='0123456789abcdef';
+  var v=[clampInt(r,0,255),clampInt(g,0,255),clampInt(b,0,255)];
+  var s='#';
+  for(var i=0;i<3;i++){
+    s+=HEX.charAt(v[i]>>>4)+HEX.charAt(v[i]&15);
+  }
+  return s;
+}
+
+function rgbToHsl(r,g,b){
+  var rr=clampInt(r,0,255)/255,gg=clampInt(g,0,255)/255,bb=clampInt(b,0,255)/255;
+  var max=Math.max(rr,gg,bb);
+  var min=Math.min(rr,gg,bb);
+  var d=max-min;
+  var h=0,s=0,l=(max+min)/2;
+  if(d===0){s=0;}
+  else{
+    s=l>0.5?d/(2-d):d/(max+min);
+    if(max===rr){h=(gg-bb)/d+(gg<bb?6:0);}
+    else if(max===gg){h=(bb-rr)/d+2;}
+    else{h=(rr-gg)/d+4;}
+    h*=60;
+  }
+  return [Math.round(h),Math.round(s*100),Math.round(l*100)];
+}
+
+function hslToRgb(h,s,l){
+  var hh=((Number(h)%360)+360)%360;
+  var ss=clampInt(s,0,100)/100;
+  var ll=clampInt(l,0,100)/100;
+  if(ss===0){
+    var v=Math.round(ll*255);
+    return [v,v,v];
+  }
+  var c=(1-Math.abs(2*ll-1))*ss;
+  var x=c*(1-Math.abs((hh/60)%2-1));
+  var m=ll-c/2;
+  var r=0,g=0,b=0;
+  if(hh<60){r=c;g=x;b=0;}
+  else if(hh<120){r=x;g=c;b=0;}
+  else if(hh<180){r=0;g=c;b=x;}
+  else if(hh<240){r=0;g=x;b=c;}
+  else if(hh<300){r=x;g=0;b=c;}
+  else{r=c;g=0;b=x;}
+  return [Math.round((r+m)*255),Math.round((g+m)*255),Math.round((b+m)*255)];
+}
+
+function channelLinear(c){
+  var v=clampInt(c,0,255)/255;
+  return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);
+}
+
+function relativeLuminance(rgb){
+  return 0.2126*channelLinear(rgb[0])+0.7152*channelLinear(rgb[1])+0.0722*channelLinear(rgb[2]);
+}
+
+function contrastRatio(rgbA,rgbB){
+  var l1=relativeLuminance(rgbA);
+  var l2=relativeLuminance(rgbB);
+  var hi=Math.max(l1,l2);
+  var lo=Math.min(l1,l2);
+  return (hi+0.05)/(lo+0.05);
+}
+
+function mixTone(rgb,target,t){
+  return [
+    Math.round(rgb[0]+(target[0]-rgb[0])*t),
+    Math.round(rgb[1]+(target[1]-rgb[1])*t),
+    Math.round(rgb[2]+(target[2]-rgb[2])*t)
+  ];
+}
+/* --- color:end --- */
+
+var hexIn=document.getElementById('hex');
+var rIn=document.getElementById('r');
+var gIn=document.getElementById('g');
+var bIn=document.getElementById('b');
+var hIn=document.getElementById('h');
+var sIn=document.getElementById('s');
+var lIn=document.getElementById('l');
+var out=document.getElementById('out');
+var status=document.getElementById('status');
+var stats=document.getElementById('stats');
+var palette=document.getElementById('palette');
+var fgIn=document.getElementById('fg');
+var bgIn=document.getElementById('bg');
+var cout=document.getElementById('cout');
+var cstatus=document.getElementById('cstatus');
+var cbody=document.getElementById('cbody');
+var currentHex='#1a6bd6';
+var paletteText='';
+
+function renderColor(rgb){
+  currentHex=rgbToHex(rgb[0],rgb[1],rgb[2]);
+  var hsl=rgbToHsl(rgb[0],rgb[1],rgb[2]);
+  hexIn.value=currentHex;
+  rIn.value=rgb[0];gIn.value=rgb[1];bIn.value=rgb[2];
+  hIn.value=hsl[0];sIn.value=hsl[1];lIn.value=hsl[2];
+
+  out.textContent='HEX '+currentHex+
+    '\nRGB rgb('+rgb[0]+', '+rgb[1]+', '+rgb[2]+')'+
+    '\nHSL hsl('+hsl[0]+', '+hsl[1]+'%, '+hsl[2]+'%)'+
+    '\n相对亮度 '+relativeLuminance(rgb).toFixed(5)+
+    '\n与 #ffffff 对比 '+contrastRatio(rgb,[255,255,255]).toFixed(2)+':1'+
+    '\n与 #0f1720 对比 '+contrastRatio(rgb,[15,23,32]).toFixed(2)+':1';
+
+  var white=[255,255,255];
+  var black=[0,0,0];
+  palette.innerHTML='';
+  var lines=['基准 '+currentHex];
+  var base=document.createElement('div');
+  base.className='sw';
+  var chip=document.createElement('span');
+  chip.className='chip';
+  chip.style.background=currentHex;
+  base.appendChild(chip);
+  base.appendChild(document.createTextNode('基准 '+currentHex));
+  palette.appendChild(base);
+
+  for(var t=1;t<=9;t++){
+    var tint=mixTone(rgb,white,t/10);
+    var shade=mixTone(rgb,black,t/10);
+    var tintHex=rgbToHex(tint[0],tint[1],tint[2]);
+    var shadeHex=rgbToHex(shade[0],shade[1],shade[2]);
+    var a=document.createElement('div');
+    a.className='sw';
+    var ca=document.createElement('span');
+    ca.className='chip';
+    ca.style.background=tintHex;
+    a.appendChild(ca);
+    a.appendChild(document.createTextNode('tint '+t*10+'% '+tintHex));
+    palette.appendChild(a);
+    var b=document.createElement('div');
+    b.className='sw';
+    var cb=document.createElement('span');
+    cb.className='chip';
+    cb.style.background=shadeHex;
+    b.appendChild(cb);
+    b.appendChild(document.createTextNode('shade '+t*10+'% '+shadeHex));
+    palette.appendChild(b);
+    lines.push('tint '+t*10+'% '+tintHex);
+    lines.push('shade '+t*10+'% '+shadeHex);
+  }
+  paletteText=lines.join('\n');
+
+  status.textContent='颜色已更新';
+  status.className='status';
+  stats.textContent='H '+hsl[0]+'°，S '+hsl[1]+'%，L '+hsl[2]+'%；调色板 19 档（基准 + tint 9 档 + shade 9 档）。';
+}
+
+function fromHex(){
+  var rgb=parseHex(hexIn.value);
+  if(!rgb){
+    status.textContent='HEX 不合法（支持 #abc 或 #abcdef）';
+    status.className='status bad';
+    return;
+  }
+  renderColor(rgb);
+}
+
+function fromRgb(){
+  renderColor([clampInt(rIn.value,0,255),clampInt(gIn.value,0,255),clampInt(bIn.value,0,255)]);
+}
+
+function fromHsl(){
+  renderColor(hslToRgb(hIn.value,sIn.value,lIn.value));
+}
+
+hexIn.addEventListener('input',fromHex);
+rIn.addEventListener('input',fromRgb);
+gIn.addEventListener('input',fromRgb);
+bIn.addEventListener('input',fromRgb);
+hIn.addEventListener('input',fromHsl);
+sIn.addEventListener('input',fromHsl);
+lIn.addEventListener('input',fromHsl);
+
+var RULES=[
+  ['正文文字 AA',4.5],
+  ['正文文字 AAA',7],
+  ['大字 AA（约 18pt）',3],
+  ['大字 AAA（约 18pt）',4.5],
+  ['图形 / 非文本控件 AA',3]
+];
+
+function renderContrast(){
+  var fg=parseHex(fgIn.value);
+  var bg=parseHex(bgIn.value);
+  if(!fg||!bg){
+    cstatus.textContent='前景或背景 HEX 不合法';
+    cstatus.className='status bad';
+    cbody.innerHTML='';
+    return;
+  }
+  var ratio=contrastRatio(fg,bg);
+  cout.textContent='前景 '+rgbToHex(fg[0],fg[1],fg[2])+' 亮度 '+relativeLuminance(fg).toFixed(5)+
+    '\n背景 '+rgbToHex(bg[0],bg[1],bg[2])+' 亮度 '+relativeLuminance(bg).toFixed(5)+
+    '\n对比度 '+ratio.toFixed(2)+':1（取值范围 1–21）';
+  cbody.innerHTML='';
+  var passed=[];
+  for(var i=0;i<RULES.length;i++){
+    var ok=ratio>=RULES[i][1];
+    if(ok){passed.push(RULES[i][0]);}
+    var tr=document.createElement('tr');
+    var td1=document.createElement('td');
+    td1.textContent=RULES[i][0];
+    var td2=document.createElement('td');
+    var code2=document.createElement('code');
+    code2.textContent='≥ '+RULES[i][1];
+    td2.appendChild(code2);
+    var td3=document.createElement('td');
+    var code3=document.createElement('code');
+    code3.textContent=ratio.toFixed(2)+':1';
+    td3.appendChild(code3);
+    var td4=document.createElement('td');
+    td4.className=ok?'pass':'fail';
+    td4.textContent=ok?'通过':'不通过';
+    tr.appendChild(td1);tr.appendChild(td2);tr.appendChild(td3);tr.appendChild(td4);
+    cbody.appendChild(tr);
+  }
+  cstatus.textContent=passed.length?('对比度 '+ratio.toFixed(2)+':1，通过：'+passed.join('、')):
+    ('对比度 '+ratio.toFixed(2)+':1，全部判定都不通过');
+  cstatus.className=passed.length?'status':'status bad';
+}
+
+fgIn.addEventListener('input',renderContrast);
+bgIn.addEventListener('input',renderContrast);
+
+document.getElementById('swapfg').addEventListener('click',function(){
+  var t=fgIn.value;
+  fgIn.value=bgIn.value;
+  bgIn.value=t;
+  renderContrast();
+});
+
+var examples=document.querySelectorAll('#ctable, .row button[data-fg]');
+for(var i=0;i<examples.length;i++){
+  if(!examples[i].getAttribute('data-fg')){continue;}
+  examples[i].addEventListener('click',function(){
+    fgIn.value=this.getAttribute('data-fg');
+    bgIn.value=this.getAttribute('data-bg');
+    renderContrast();
+    renderColor(parseHex(fgIn.value)||[26,107,214]);
+  });
+}
+
+function copyText(text,label){
+  if(!text){status.textContent='没有可复制的内容';status.className='status bad';return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){
+      status.textContent=label+'已复制到剪贴板';
+      status.className='status';
+    },function(){
+      status.textContent='复制被浏览器拒绝，请手动选中输出';
+      status.className='status bad';
+    });
+  }else{
+    var sel=document.createElement('textarea');
+    sel.value=text;document.body.appendChild(sel);sel.select();
+    document.execCommand('copy');document.body.removeChild(sel);
+    status.textContent=label+'已复制到剪贴板';
+    status.className='status';
+  }
+}
+
+document.getElementById('copyhex').addEventListener('click',function(){copyText(currentHex,'HEX');});
+document.getElementById('copypalette').addEventListener('click',function(){copyText(paletteText,'调色板');});
+
+renderColor(parseHex(hexIn.value)||[26,107,214]);
+renderContrast();
+</script>
+</body>
+</html>

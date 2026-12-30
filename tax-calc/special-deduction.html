@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>专项附加扣除对照表_六项标准条件与互斥规则 - 个税计算器 TaxCalc</title>
+<meta name="description" content="子女教育、继续教育、大病医疗、住房贷款利息、住房租金、赡养老人六项的扣除标准、填写条件、期限上限与互斥规则，房贷利息和房租不能同时扣写得很清楚。勾选项目即时汇总每月和全年可扣总额。">
+<link rel="canonical" href="https://gesui.long-one.run/special-deduction.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="专项附加扣除对照表_六项标准条件与互斥规则 - 个税计算器 TaxCalc">
+<meta property="og:description" content="一张对照表看清六项专项附加扣除的标准金额、谁来扣、扣多久，以及大病医疗 80000 元限额、房贷与房租互斥、非独生子女分摊上限，勾一下就能算出全年合计能扣多少。">
+<meta property="og:url" content="https://gesui.long-one.run/special-deduction.html">
+<meta property="og:image" content="https://gesui.long-one.run/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="六项专项附加扣除标准对照表与勾选合计计算器示意">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="专项附加扣除对照表_六项标准条件与互斥规则 - 个税计算器 TaxCalc">
+<meta name="twitter:description" content="六项专项附加扣除的标准、条件、上限与互斥规则对照表，勾选后即时算出每月与全年扣除合计。">
+<meta name="twitter:image" content="https://gesui.long-one.run/og.png">
+<style>
+:root{--fg:#1f2430;--muted:#5c6675;--bg:#f6f7f9;--card:#ffffff;--line:#d8dde5;--accent:#155e75;--accent-bg:#e8f2f6;--warn:#8a5a00}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.7;font-size:16px}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .wrap{padding:16px}
+.brand{font-size:20px;font-weight:700;color:var(--accent)}
+.brand small{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+nav.top a{color:var(--fg);text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:14px}
+nav.top a.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+nav.top a:hover{border-color:var(--accent)}
+.crumbs{font-size:13px;color:var(--muted);margin:14px 0 6px}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--accent)}
+.crumbs span{margin:0 6px}
+h1{font-size:26px;margin:6px 0 10px}
+h2{font-size:20px;margin:28px 0 10px}
+p.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--accent-bg);color:var(--accent);font-weight:600}
+tbody tr:nth-child(even){background:var(--bg)}
+.note{font-size:13px;color:var(--muted)}
+.warn{color:var(--warn);font-size:13px}
+ul{margin:8px 0 0;padding-left:20px}
+li{margin:4px 0}
+.try{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:720px){.try{grid-template-columns:1fr}h1{font-size:22px}}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+input[type=number]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--fg)}
+input[type=number]:focus{border-color:var(--accent);outline:none}
+select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--fg)}
+select:focus{border-color:var(--accent);outline:none}
+.kv{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg)}
+.kv b{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.kv i{font-style:normal;font-size:20px;font-weight:700;color:var(--accent)}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:720px){.grid4{grid-template-columns:1fr}}
+.chk{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);margin:8px 0;flex-wrap:wrap}
+.chk input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);margin:0}
+.chk .ct{flex:1;min-width:140px;font-size:14px}
+.chk .ct b{color:var(--fg)}
+.chk select,.chk input[type=number]{width:160px}
+@media(max-width:720px){.chk select,.chk input[type=number]{width:100%}}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-top:16px;font-size:13px;color:var(--muted)}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--accent)}
+.flinks{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "专项附加扣除对照表与合计计算器",
+  "url": "https://gesui.long-one.run/special-deduction.html",
+  "description": "列出子女教育每个子女每月 2000 元、继续教育学历每月 400 元与职业资格当年 360 元、大病医疗个人自付超 15000 元部分在 80000 元限额内据实扣除、住房贷款利息每月 1000 元最长 240 个月、住房租金 1500/1100/800 元每月、赡养老人每月 3000 元非独生子女每人不超过 1500 元的标准、填写条件与互斥规则，并提供勾选式计算器汇总每月与全年扣除总额。全部在浏览器本地计算。",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "zh-CN",
+  "browserRequirements": "Requires JavaScript",
+  "image": "https://gesui.long-one.run/og.png",
+  "dateModified": "2026-12-30",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div class="brand">个税计算器 TaxCalc<small>纯本地计算，不上传数据</small></div>
+    <nav class="top">
+      <a href="/index.html">工资个税</a>
+      <a href="/table.html">税率表</a>
+      <a href="/bonus.html">年终奖对比</a>
+      <a href="/faq.html">常见问题</a>
+      <a href="/social-insurance.html">五险一金到手</a>
+      <a href="/annual-settlement.html">年度汇算</a>
+      <a href="/special-deduction.html" class="on">专项附加扣除</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="面包屑">
+    <a href="/index.html">个税计算器 TaxCalc</a><span>/</span><em>专项附加扣除对照表</em>
+  </nav>
+
+  <h1>专项附加扣除对照表</h1>
+  <p class="sub">六项扣除的标准金额、谁来扣、扣多久，以及上限与互斥规则。核对日期 2026-12-30，以官方口径为准。</p>
+
+  <div class="card">
+    <h2 style="margin-top:0">六项扣除标准与填写条件</h2>
+    <table>
+      <thead><tr><th>项目</th><th>扣除标准</th><th>填写条件</th><th>上限与期限</th></tr></thead>
+      <tbody>
+        <tr><td>子女教育</td><td>每个子女每月 2,000 元</td><td>满 3 岁至高中阶段学历教育，以及高等教育、职业教育；填子女姓名与受教育起止时间</td><td>按子女数累加；父母一方按 100% 扣或双方各按 50% 扣</td></tr>
+        <tr><td>继续教育</td><td>学历继续教育每月 400 元；职业资格取得证书当年一次性 360 元</td><td>在中国境内接受学历（学位）继续教育，或取得职业技能职业资格并填写证书名称与编号</td><td>同一学历继续教育扣除期限最长 48 个月；职业资格只在证书发证当年扣</td></tr>
+        <tr><td>大病医疗</td><td>年度据实扣除，限额 80,000 元</td><td>医保目录范围内个人自付部分累计超过 15,000 元的余额；年度汇算时填写</td><td>最多扣 80,000 元；本人、配偶、未成年子女的支出可选本人或配偶扣除</td></tr>
+        <tr><td>住房贷款利息</td><td>每月 1,000 元</td><td>实际发生的首套住房贷款利息；填贷款合同编号、住房地址与还款起止</td><td>扣除期限最长 240 个月；夫妻同城有首套贷款只能一方扣；婚前各自首套可选一方全额或双方各 50%</td></tr>
+        <tr><td>住房租金</td><td>1,500 / 1,100 / 800 元每月</td><td>本人及配偶在主要工作城市无自有住房；填租住地址、出租人信息与租赁起止</td><td>直辖市、省会、计划单列市 1,500；市辖区户籍人口超过 100 万的其他城市 1,100；不超过 100 万 800；夫妻同城只能一方扣</td></tr>
+        <tr><td>赡养老人</td><td>每月 3,000 元</td><td>被赡养人年满 60 岁：父母，以及子女均已去世的祖父母、外祖父母</td><td>独生子女按 3,000 元全额扣；非独生子女与兄弟姐妹分摊，每人不超过 1,500 元</td></tr>
+      </tbody>
+    </table>
+    <p class="note">另有 3 岁以下婴幼儿照护，每个婴幼儿每月 2,000 元，分配方式与子女教育相同。</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">上限与互斥规则</h2>
+    <ul>
+      <li><b>住房贷款利息与住房租金不能同时扣除</b>：有首套贷款利息就扣利息，租房且无自有住房才扣租金，两者只能选一项。</li>
+      <li>大病医疗只能在年度汇算时办理，平时发工资阶段扣不了，限额 80,000 元。</li>
+      <li>非独生子女赡养老人每人分摊不超过 1,500 元，分摊方式可变更但一年内不重复改。</li>
+      <li>子女教育与婴幼儿照护可按孩子分别扣，父母之间分配后合计仍是每个孩子 2,000 元。</li>
+      <li>继续教育不能与同一学历的扣除期重叠计算；职业资格一次性 360 元按发证年度计。</li>
+      <li>专项附加扣除与基本减除费用 60,000 元、三险一金专项扣除可以同时使用，互不重复。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">扣除合计计算器</h2>
+    <div class="chk">
+      <input type="checkbox" id="ckChild" checked>
+      <div class="ct"><b>子女教育</b> 每个子女每月 2,000 元</div>
+      <label for="childCount" style="display:none">子女数</label>
+      <input type="number" id="childCount" value="1" min="0" max="8" step="1" aria-label="子女数">
+      <select id="childShare" aria-label="分配方式">
+        <option value="1">本人扣 100%</option>
+        <option value="0.5">本人扣 50%</option>
+      </select>
+    </div>
+    <div class="chk">
+      <input type="checkbox" id="ckStudy">
+      <div class="ct"><b>继续教育</b> 学历每月 400 元，或证书当年 360 元</div>
+      <select id="studyType" aria-label="继续教育类型">
+        <option value="month">学历继续教育（每月 400）</option>
+        <option value="once">职业资格（当年一次性 360）</option>
+      </select>
+    </div>
+    <div class="chk">
+      <input type="checkbox" id="ckIll">
+      <div class="ct"><b>大病医疗</b> 自付超过 15,000 元的余额，限额 80,000</div>
+      <label for="illSelf" style="display:none">年度个人自付</label>
+      <input type="number" id="illSelf" value="20000" min="0" step="100" aria-label="医保目录个人自付年度金额">
+    </div>
+    <div class="chk">
+      <input type="checkbox" id="ckLoan" checked>
+      <div class="ct"><b>住房贷款利息</b> 每月 1,000 元，最长 240 个月</div>
+      <label for="loanShare" style="display:none">分配方式</label>
+      <select id="loanShare" aria-label="房贷分配方式">
+        <option value="1">本人扣 100%</option>
+        <option value="0.5">本人扣 50%</option>
+      </select>
+    </div>
+    <div class="chk">
+      <input type="checkbox" id="ckRent">
+      <div class="ct"><b>住房租金</b> 与住房贷款利息互斥，只能扣一项</div>
+      <select id="rentLevel" aria-label="城市档位">
+        <option value="1500">直辖市/省会/计划单列市 1,500</option>
+        <option value="1100">户籍人口超 100 万城市 1,100</option>
+        <option value="800">户籍人口不超 100 万 800</option>
+      </select>
+    </div>
+    <div class="chk">
+      <input type="checkbox" id="ckElder" checked>
+      <div class="ct"><b>赡养老人</b> 独生子女 3,000 元每月，非独生每人不超 1,500</div>
+      <select id="elderType" aria-label="赡养方式">
+        <option value="3000">独生子女（3,000）</option>
+        <option value="share">非独生分摊（≤1,500）</option>
+      </select>
+      <label for="elderShare" style="display:none">本人分摊额</label>
+      <input type="number" id="elderShare" value="1500" min="0" max="1500" step="100" aria-label="本人分摊额">
+    </div>
+    <div class="grid4">
+      <div class="kv"><b>每月扣除合计</b><i id="sdMonthly">—</i></div>
+      <div class="kv"><b>全年扣除合计</b><i id="sdAnnual">—</i></div>
+      <div class="kv"><b>年度可少缴税（近似）</b><i id="sdSave">—</i></div>
+      <div class="kv"><b>参与项目数</b><i id="sdCount">—</i></div>
+    </div>
+    <p class="note" id="sdDetail">—</p>
+    <p class="warn" id="sdHint"></p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">扣除之后查哪一档税率</h2>
+    <p class="note">应纳税所得额 = 收入合计 − 60,000 元基本减除 − 专项扣除 − 专项附加扣除 − 其他扣除，再查下表；本页的合计可直接填到<a href="/annual-settlement.html">年度汇算</a>的专项附加扣除栏。</p>
+    <table>
+      <thead><tr><th>级数</th><th>全年应纳税所得额</th><th>税率</th><th>速算扣除数</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>不超过 36,000 元</td><td>3%</td><td>0</td></tr>
+        <tr><td>2</td><td>36,000 至 144,000 元</td><td>10%</td><td>2,520</td></tr>
+        <tr><td>3</td><td>144,000 至 300,000 元</td><td>20%</td><td>16,920</td></tr>
+        <tr><td>4</td><td>300,000 至 420,000 元</td><td>25%</td><td>31,920</td></tr>
+        <tr><td>5</td><td>420,000 至 660,000 元</td><td>30%</td><td>52,920</td></tr>
+        <tr><td>6</td><td>660,000 至 960,000 元</td><td>35%</td><td>85,920</td></tr>
+        <tr><td>7</td><td>超过 960,000 元</td><td>45%</td><td>181,920</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    <div class="flinks">
+      <a href="/index.html">工资个税</a><a href="/table.html">税率表</a><a href="/bonus.html">年终奖对比</a><a href="/faq.html">常见问题</a><a href="/social-insurance.html">五险一金到手</a><a href="/annual-settlement.html">年度汇算</a><a href="/special-deduction.html">专项附加扣除</a>
+    </div>
+    <p class="note">其它工具站</p>
+    <div class="flinks">
+      <a href="https://fangdai.long-one.run/">房贷计算器</a><a href="https://devtools.long-one.run/">开发工具</a><a href="https://kingkong.long-one.run/">金刚工具</a><a href="https://longone.long-one.run/">隆一</a>
+    </div>
+    <p>本站只提供计算与说明，不收集任何个人信息。</p>
+    <p>标准与条件依据现行口径，核对日期 2026-12-30；以官方口径为准。</p>
+    <a href="https://long-one.run/">站点目录</a>
+  </footer>
+</div>
+
+<script>
+const COMPREHENSIVE_BRACKETS = [
+  {limit: 36000, rate: 0.03, deduction: 0},
+  {limit: 144000, rate: 0.10, deduction: 2520},
+  {limit: 300000, rate: 0.20, deduction: 16920},
+  {limit: 420000, rate: 0.25, deduction: 31920},
+  {limit: 660000, rate: 0.30, deduction: 52920},
+  {limit: 960000, rate: 0.35, deduction: 85920},
+  {limit: Infinity, rate: 0.45, deduction: 181920}
+];
+
+function bracketOf(taxable, brackets) {
+  if (taxable <= 0) return brackets[0];
+  for (const b of brackets) {
+    if (taxable <= b.limit) return b;
+  }
+  return brackets[brackets.length - 1];
+}
+
+function marginalTax(taxable, delta) {
+  if (!(taxable > 0)) return 0;
+  const before = taxOf(taxable);
+  const after = taxOf(Math.max(0, taxable - delta));
+  return Math.max(0, before - after);
+}
+
+function taxOf(taxable) {
+  if (!(taxable > 0)) return 0;
+  const b = bracketOf(taxable, COMPREHENSIVE_BRACKETS);
+  return Math.max(0, taxable * b.rate - b.deduction);
+}
+
+function fmt(n) {
+  const v = Math.round(n * 100) / 100;
+  return v.toLocaleString('zh-CN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+}
+
+function num(id) {
+  const v = parseFloat(document.getElementById(id).value);
+  return Number.isFinite(v) && v >= 0 ? v : 0;
+}
+
+function checked(id) {
+  return document.getElementById(id).checked;
+}
+
+let mutexNotice = '';
+
+function enforceExclusive() {
+  const loan = document.getElementById('ckLoan');
+  const rent = document.getElementById('ckRent');
+  mutexNotice = '';
+  if (loan.checked && rent.checked) {
+    rent.checked = false;
+    mutexNotice = '住房贷款利息与住房租金不能同时扣除，已取消住房租金。';
+  }
+}
+
+function calc() {
+  const parts = [];
+  let monthly = 0, annualOnly = 0, count = 0;
+
+  if (checked('ckChild')) {
+    const n = Math.min(num('childCount'), 8);
+    const share = parseFloat(document.getElementById('childShare').value) || 1;
+    const v = n * 2000 * share;
+    monthly += v; count++;
+    parts.push('子女教育 ' + fmt(v) + ' 元/月（' + n + ' 个子女，本人扣 ' + (share * 100).toFixed(0) + '%）');
+  }
+  if (checked('ckStudy')) {
+    const type = document.getElementById('studyType').value;
+    if (type === 'month') {
+      monthly += 400; count++;
+      parts.push('继续教育 400.00 元/月（学历继续教育）');
+    } else {
+      annualOnly += 360; count++;
+      parts.push('继续教育 360.00 元/年（职业资格，发证当年）');
+    }
+  }
+  if (checked('ckIll')) {
+    const self = num('illSelf');
+    const v = Math.max(0, Math.min(self - 15000, 80000));
+    annualOnly += v; count++;
+    parts.push('大病医疗 ' + fmt(v) + ' 元/年（自付 ' + fmt(self) + ' 元，超 15,000 元部分，限额 80,000）');
+  }
+  if (checked('ckLoan')) {
+    const share = parseFloat(document.getElementById('loanShare').value) || 1;
+    const v = 1000 * share;
+    monthly += v; count++;
+    parts.push('住房贷款利息 ' + fmt(v) + ' 元/月（本人扣 ' + (share * 100).toFixed(0) + '%）');
+  }
+  if (checked('ckRent')) {
+    const v = parseFloat(document.getElementById('rentLevel').value) || 0;
+    monthly += v; count++;
+    parts.push('住房租金 ' + fmt(v) + ' 元/月');
+  }
+  if (checked('ckElder')) {
+    const type = document.getElementById('elderType').value;
+    const v = type === 'share' ? Math.min(num('elderShare'), 1500) : 3000;
+    monthly += v; count++;
+    parts.push('赡养老人 ' + fmt(v) + ' 元/月' + (type === 'share' ? '（非独生子女分摊，上限 1,500）' : '（独生子女）'));
+  }
+
+  const annual = monthly * 12 + annualOnly;
+  document.getElementById('sdMonthly').textContent = fmt(monthly);
+  document.getElementById('sdAnnual').textContent = fmt(annual);
+  document.getElementById('sdCount').textContent = String(count);
+  document.getElementById('sdDetail').textContent = parts.length ? parts.join('；') + '。月度项按 12 个月计，大病医疗与职业资格按年度计。' : '未勾选任何项目，扣除合计为 0。';
+  document.getElementById('sdSave').textContent = fmt(marginalTax(120000, annual));
+
+  document.getElementById('sdHint').textContent = mutexNotice
+    ? mutexNotice
+    : '年度可少缴税按假设应纳税所得额 120,000 元估算，实际取决于你的收入与所处税率档。';
+}
+
+['ckChild', 'ckStudy', 'ckIll', 'ckLoan', 'ckRent', 'ckElder', 'childCount', 'childShare', 'studyType', 'illSelf', 'loanShare', 'rentLevel', 'elderType', 'elderShare']
+  .forEach(id => document.getElementById(id).addEventListener('input', () => { enforceExclusive(); calc(); }));
+calc();
+</script>
+</body>
+</html>

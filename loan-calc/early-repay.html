@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>提前还款划不划算：三种方案对比与省息测算 | 房贷计算器</title>
+<meta name="description" content="提前还款按一次性结清、缩短年限月供不变、减少月供年限不变三种方案对比节省利息、违约金与资金机会成本：填入理财年化就能判断该不该还，并说明次数限制与不宜提前还款的情形。">
+<link rel="canonical" href="https://fangdai.long-one.run/early-repay.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="房贷计算器 LoanCalc">
+<meta property="og:title" content="提前还款划不划算：三种方案对比与省息测算">
+<meta property="og:description" content="结清、缩短年限、减少月供三种方案对照节省利息与机会成本，可输入理财年化和违约金比例判断是否划算。">
+<meta property="og:url" content="https://fangdai.long-one.run/early-repay.html">
+<meta property="og:image" content="https://fangdai.long-one.run/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="提前还款三种方案节省利息与资金机会成本对照示意">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="提前还款划不划算：三种方案对比与省息测算">
+<meta name="twitter:description" content="结清、缩短年限、减少月供三种方案对照节省利息与机会成本，可输入理财年化和违约金比例判断是否划算。">
+<meta name="twitter:image" content="https://fangdai.long-one.run/og.png">
+<meta name="twitter:image:alt" content="提前还款三种方案节省利息与资金机会成本对照示意">
+<style>
+:root{--ink:#1f2933;--muted:#5c6b7a;--line:#dfe3e8;--accent:#17614a;--bg:#f7f8f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;font-size:16px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line);background:#fff;padding:14px 0}
+.brand{font-weight:700;font-size:18px;margin:0}
+.brand span{color:var(--muted);font-weight:400;font-size:14px;margin-left:6px}
+nav ol{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:10px 0 0;padding:0}
+nav a{color:var(--accent);text-decoration:none;font-size:14px}
+nav a:hover{text-decoration:underline}
+main{padding:24px 0 8px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:14px}
+.crumb a{color:var(--muted)}
+h1{font-size:26px;margin:0 0 10px}
+h2{font-size:19px;margin:26px 0 10px}
+p.lead{margin:0 0 20px;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+input[type=number],select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--ink)}
+.btn{display:inline-block;margin-top:14px;padding:10px 18px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:6px;font-size:15px;cursor:pointer}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;white-space:nowrap}
+th{background:#eef1f4;font-weight:600;position:sticky;top:0}
+tbody tr:nth-child(even){background:#fafbfc}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.total td{background:#eef6f2;font-weight:700}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.split{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fbfcfd}
+.kpi b{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.kpi em{font-style:normal;font-size:20px;font-weight:700}
+.verdict{border:1px solid var(--accent);background:#eef6f2;border-radius:8px;padding:12px;font-size:15px;margin-top:10px}
+footer{border-top:1px solid var(--line);margin-top:26px;padding:16px 0;font-size:13px;color:var(--muted)}
+footer nav{margin-top:8px}
+footer nav a{color:var(--accent);margin-right:12px;font-size:13px;text-decoration:none}
+footer .ext{margin-top:8px}
+footer .ext a{color:var(--muted);margin-right:12px;font-size:13px;text-decoration:none}
+footer .ext a:hover{color:var(--accent)}
+@media (max-width:640px){.grid,.grid4,.split{grid-template-columns:1fr}h1{font-size:22px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="brand">房贷计算器 LoanCalc<span>月供、利息与还款计划</span></p>
+    <nav aria-label="站点导航">
+      <ol>
+        <li><a href="./index.html">月供计算</a></li>
+        <li><a href="./lpr.html">利率对照</a></li>
+        <li><a href="./combo.html">组合贷</a></li>
+        <li><a href="./prepay.html">提前还款</a></li>
+        <li><a href="./schedule.html">还款计划表</a></li>
+        <li><a href="./equal-vs-principal.html">本息 vs 本金</a></li>
+        <li><a href="./combination-loan.html">组合贷拆分</a></li>
+        <li><a href="./early-repay.html">提前还款划算</a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumb"><a href="./index.html">首页</a> / 提前还款划算</div>
+  <h1>提前还款三种方案：省多少利息，扣多少机会成本</h1>
+  <p class="lead">提前还款省钱的前提是「这笔钱留在手里赚不到比贷款利率更多的收益」。下面按一次性结清、缩短年限月供不变、减少月供年限不变三种方案算节省利息，再扣掉违约金和资金机会成本（理财年化可自己填），给出净收益结论。</p>
+
+  <div class="card">
+    <div class="grid4">
+      <div>
+        <label for="principal">贷款金额（元）</label>
+        <input type="number" id="principal" value="1000000" min="1" step="1000">
+      </div>
+      <div>
+        <label for="rate">年利率（%）</label>
+        <input type="number" id="rate" value="3.5" min="0.01" max="20" step="0.05">
+      </div>
+      <div>
+        <label for="years">期限（年）</label>
+        <select id="years">
+          <option value="10">10 年</option>
+          <option value="15">15 年</option>
+          <option value="20">20 年</option>
+          <option value="25">25 年</option>
+          <option value="30" selected>30 年</option>
+        </select>
+      </div>
+      <div>
+        <label for="paidMonths">已还期数（期）</label>
+        <input type="number" id="paidMonths" value="24" min="0" step="1">
+      </div>
+    </div>
+    <div class="grid4" style="margin-top:14px">
+      <div>
+        <label for="prepayAmt">本次提前还款额（元）</label>
+        <input type="number" id="prepayAmt" value="200000" min="0" step="10000">
+        <p class="note">填 0 或超过剩余本金时按全部剩余本金计</p>
+      </div>
+      <div>
+        <label for="altRate">资金理财年化假设（%）</label>
+        <input type="number" id="altRate" value="3.0" min="0" max="20" step="0.1">
+      </div>
+      <div>
+        <label for="feeRate">违约金比例（%）</label>
+        <input type="number" id="feeRate" value="1" min="0" max="5" step="0.5">
+      </div>
+      <div>
+        <label for="method">原贷款还款方式</label>
+        <select id="method">
+          <option value="annuity" selected>等额本息</option>
+          <option value="principal">等额本金</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" id="calc" type="button">重新计算</button>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">还款现状</h2>
+    <div class="split">
+      <div class="kpi"><b>原月供</b><em id="origMonthly">—</em></div>
+      <div class="kpi"><b>剩余本金</b><em id="balance">—</em></div>
+      <div class="kpi"><b>剩余期不提前还款的利息</b><em id="futureInterest">—</em></div>
+    </div>
+    <p class="note" id="statusNote">—</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">三种方案对比</h2>
+    <div class="scroll">
+      <table id="planTable">
+        <thead>
+          <tr>
+            <th>方案</th>
+            <th>本次还款额</th>
+            <th>之后月供</th>
+            <th>剩余期数</th>
+            <th>剩余年限</th>
+            <th>之后利息</th>
+            <th>节省利息</th>
+            <th>违约金</th>
+            <th>机会成本</th>
+            <th>净收益</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">机会成本按「这笔钱若不还进贷款、投理财到它原本被月供消耗的加权平均时点」的复利收益计（还款额 ×（1 + 理财年化）^平均占用年 − 还款额）；违约金按本次还款额的比例计。净收益 = 节省利息 − 违约金 − 机会成本。</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">结论</h2>
+    <div class="verdict" id="verdict">—</div>
+    <p class="note" id="verdictNote">—</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">违约金与次数限制</h2>
+    <ul>
+      <li><strong>违约金</strong>：不少银行对提前还款收 1%–3%，也有按「还款额的若干个月利息」计的；多数合同规定放款满 12 个月（部分满 24 个月）后免违约金，且要提前预约（常见提前 15–30 个工作日）。</li>
+      <li><strong>部分提前还款次数</strong>：常见每年 1–2 次，有的要求两次间隔满一年，单次最低金额（常见 1 万元或月供的若干倍），超出次数需重新申请或按结清处理。</li>
+      <li><strong>方案约束</strong>：缩短年限要求月供不变且剩余本金能在原月供下摊完；剩余本金过大时会提示「月供不够，需加额」；减少月供年限不变则期数不动、只重算月供。</li>
+      <li><strong>组合贷</strong>：两段分开还，违约金规则各自适用；优先还利率高的商贷段，公积金段利率低一般不动。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">什么时候不该提前还</h2>
+    <ul>
+      <li><strong>理财或稳健收益高于贷款利率</strong>：净收益为负时，钱留在手里更划算；利率 3.1% 的公积金贷款尤其如此。</li>
+      <li><strong>已经还到后期</strong>：等额本息后期月供里本金占比高、利息很少，结清省下的利息远不如头几年，还要付违约金。</li>
+      <li><strong>现金流吃紧或有更高优先级支出</strong>：应急资金、装修、子女教育、房贷之外的更高利率债务（信用卡分期、消费贷）应先处理。</li>
+      <li><strong>利率处在低位且预期下行</strong>：LPR 下行时月供利息本来就在减少，提前还款锁定的收益变小；反之利率上行周期提前还款更划算。</li>
+      <li><strong>为了抵税或额度规划</strong>：住房贷款利息专项附加扣除按每年定额扣，结清后不能再扣，这也是不该结清的理由之一。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">接着看</h2>
+    <ul>
+      <li><a href="./schedule.html">先看逐年利息分布，再决定还款时点</a></li>
+      <li><a href="./equal-vs-principal.html">等额本息与等额本金的利息差</a></li>
+      <li><a href="./combination-loan.html">组合贷哪一段该先还</a></li>
+      <li><a href="./lpr.html">现行利率对照</a></li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>计算结果仅供参考，实际以银行合同为准；本站不收集个人信息。</p>
+    <nav aria-label="页脚导航">
+      <a href="./index.html">月供计算</a><a href="./lpr.html">利率对照</a><a href="./combo.html">组合贷</a><a href="./prepay.html">提前还款</a><a href="./schedule.html">还款计划表</a><a href="./equal-vs-principal.html">本息 vs 本金</a><a href="./combination-loan.html">组合贷拆分</a><a href="./early-repay.html">提前还款划算</a>
+    </nav>
+    <div class="ext" aria-label="其它工具站">
+      <a href="https://gesui.long-one.run/">其它工具站 · 归算</a><a href="https://devtools.long-one.run/">其它工具站 · 开发工具</a><a href="https://kingkong.long-one.run/">其它工具站 · KingKong</a><a href="https://longone.long-one.run/">其它工具站 · LongOne</a>
+    </div>
+    <nav aria-label="站点目录"><a href="https://long-one.run/">站点目录</a></nav>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "提前还款方案对比计算器",
+  "description": "按一次性结清、缩短年限月供不变、减少月供年限不变三种方案计算提前还款的节省利息、违约金与资金机会成本，输入理财年化假设给出净收益结论，并说明次数限制与不宜提前还款的情形。",
+  "url": "https://fangdai.long-one.run/early-repay.html",
+  "image": "https://fangdai.long-one.run/og.png",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "dateModified": "2026-12-30",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "房贷计算器 LoanCalc",
+    "url": "https://fangdai.long-one.run/"
+  }
+}
+</script>
+
+<script>
+const MONTHS_PER_YEAR = 12;
+
+function monthlyRate(annualPercent) {
+  return annualPercent / 100 / MONTHS_PER_YEAR;
+}
+
+function annuityPayment(principal, i, n) {
+  if (principal <= 0 || n <= 0) return 0;
+  if (i === 0) return principal / n;
+  const pow = Math.pow(1 + i, n);
+  return principal * i * pow / (pow - 1);
+}
+
+function balanceAfterMonths(principal, payment, i, k) {
+  if (i === 0) return Math.max(principal - payment * k, 0);
+  const pow = Math.pow(1 + i, k);
+  return Math.max(principal * pow - payment * (pow - 1) / i, 0);
+}
+
+function interestPaidSoFar(principal, payment, i, k) {
+  return payment * k - (principal - balanceAfterMonths(principal, payment, i, k));
+}
+
+function amortizeRemaining(balance, i, months, payment) {
+  let bal = balance, interest = 0, last = 0;
+  for (let m = 0; m < months; m++) {
+    const it = bal * i;
+    const pr = m === months - 1 ? bal : Math.max(Math.min(payment - it, bal), 0);
+    bal -= pr;
+    interest += it;
+    last = pr + it;
+  }
+  return { interest, last, left: Math.max(bal, 0) };
+}
+
+function monthsToRepay(balance, payment, i) {
+  if (balance <= 0) return 0;
+  if (i === 0) return Math.ceil(balance / payment);
+  if (payment <= balance * i) return null;
+  return Math.ceil(Math.log(payment / (payment - balance * i)) / Math.log(1 + i));
+}
+
+function opportunityCost(amount, annualPercent, yearsLeft) {
+  if (amount <= 0 || yearsLeft <= 0) return 0;
+  return amount * (Math.pow(1 + annualPercent / 100, yearsLeft) - 1);
+}
+
+function formatMoney(value) {
+  return value.toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function render() {
+  const principal = Number(document.getElementById("principal").value);
+  const annualRate = Number(document.getElementById("rate").value);
+  const years = Number(document.getElementById("years").value);
+  const n = years * MONTHS_PER_YEAR;
+  const i = monthlyRate(annualRate);
+  let paidMonths = Math.min(Math.max(Math.round(Number(document.getElementById("paidMonths").value)), 0), n);
+  const method = document.getElementById("method").value;
+  const altRate = Number(document.getElementById("altRate").value);
+  const feePercent = Number(document.getElementById("feeRate").value);
+
+  const origPayment = method === "principal" ? principal / n + principal * i : annuityPayment(principal, i, n);
+  const balance = balanceAfterMonths(principal, origPayment, i, paidMonths);
+  const monthsLeft = n - paidMonths;
+  const yearsLeft = monthsLeft / MONTHS_PER_YEAR;
+
+  const futureInterest = method === "principal"
+    ? amortizeRemaining(balance, i, monthsLeft, origPayment).interest
+    : origPayment * monthsLeft - balance;
+
+  document.getElementById("origMonthly").textContent = formatMoney(origPayment) + " 元";
+  document.getElementById("balance").textContent = formatMoney(balance) + " 元";
+  document.getElementById("futureInterest").textContent = formatMoney(futureInterest) + " 元";
+  const paidInterest = interestPaidSoFar(principal, origPayment, i, paidMonths);
+  document.getElementById("statusNote").textContent = "已还 " + paidMonths + " 期（" + (paidMonths / 12).toFixed(1) + " 年），累计已付利息 " + formatMoney(paidInterest) + " 元，还剩 " + monthsLeft + " 期；不提前还款的话还要付利息 " + formatMoney(futureInterest) + " 元。";
+
+  const rawPrepay = Number(document.getElementById("prepayAmt").value);
+  const prepay = rawPrepay > 0 ? Math.min(rawPrepay, balance) : balance;
+  const carry = Math.max(balance - prepay, 0);
+  const fee = prepay * feePercent / 100;
+
+  const midMonths = (monthsLeft + 1) / 2;
+  const plans = [];
+  plans.push({
+    name: "一次性结清",
+    amount: balance,
+    monthly: 0,
+    monthsLeft: 0,
+    yearsLeft: 0,
+    futureInterest: 0,
+    saved: futureInterest,
+    fee: balance * feePercent / 100,
+    midYears: midMonths / MONTHS_PER_YEAR,
+    applicable: monthsLeft > 0
+  });
+
+  const shortMonths = monthsToRepay(carry, origPayment, i);
+  plans.push({
+    name: "缩短年限 · 月供不变",
+    amount: prepay,
+    monthly: origPayment,
+    monthsLeft: shortMonths === null ? null : shortMonths,
+    yearsLeft: shortMonths === null ? null : shortMonths / MONTHS_PER_YEAR,
+    futureInterest: shortMonths === null ? null : amortizeRemaining(carry, i, shortMonths, origPayment).interest,
+    saved: shortMonths === null ? null : futureInterest - amortizeRemaining(carry, i, shortMonths, origPayment).interest,
+    fee,
+    midYears: shortMonths === null ? yearsLeft : (shortMonths + 1 + monthsLeft) / 2 / MONTHS_PER_YEAR,
+    applicable: shortMonths !== null && shortMonths > 0
+  });
+
+  const newPayment = annuityPayment(carry, i, monthsLeft);
+  const newInterest = monthsLeft > 0 ? amortizeRemaining(carry, i, monthsLeft, newPayment).interest : 0;
+  plans.push({
+    name: "减少月供 · 年限不变",
+    amount: prepay,
+    monthly: newPayment,
+    monthsLeft,
+    yearsLeft,
+    futureInterest: newInterest,
+    saved: futureInterest - newInterest,
+    fee,
+    midYears: midMonths / MONTHS_PER_YEAR,
+    applicable: monthsLeft > 0
+  });
+
+  plans.forEach(p => {
+    p.opportunity = opportunityCost(p.amount, altRate, p.midYears);
+    p.net = p.applicable && p.saved !== null ? p.saved - p.fee - p.opportunity : null;
+  });
+
+  const tbody = document.querySelector("#planTable tbody");
+  tbody.innerHTML = "";
+  plans.forEach(p => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + p.name + "</td>"
+      + "<td class=\"num\">" + formatMoney(p.amount) + "</td>"
+      + "<td class=\"num\">" + (p.monthly > 0 ? formatMoney(p.monthly) : "0.00") + "</td>"
+      + "<td class=\"num\">" + (p.monthsLeft === null ? "需加月供" : p.monthsLeft) + "</td>"
+      + "<td class=\"num\">" + (p.yearsLeft === null ? "—" : p.yearsLeft.toFixed(1)) + "</td>"
+      + "<td class=\"num\">" + (p.futureInterest === null ? "—" : formatMoney(p.futureInterest)) + "</td>"
+      + "<td class=\"num\">" + (p.saved === null ? "—" : formatMoney(p.saved)) + "</td>"
+      + "<td class=\"num\">" + formatMoney(p.fee) + "</td>"
+      + "<td class=\"num\">" + formatMoney(p.opportunity) + "</td>"
+      + "<td class=\"num\">" + (p.net === null ? "—" : formatMoney(p.net)) + "</td>";
+    tbody.appendChild(tr);
+  });
+
+  const best = plans.filter(p => p.net !== null).sort((a, b) => b.net - a.net)[0];
+  const verdictEl = document.getElementById("verdict");
+  if (!best) {
+    verdictEl.textContent = "当前输入下三种方案都不成立（剩余本金为 0 或期数已走完）。";
+    document.getElementById("verdictNote").textContent = "把已还期数调小或填入贷款金额后重新计算。";
+    return;
+  }
+  verdictEl.textContent = best.name + " 净收益最高：" + formatMoney(best.net) + " 元（节省利息 " + formatMoney(best.saved) + " 元 − 违约金 " + formatMoney(best.fee) + " 元 − 机会成本 " + formatMoney(best.opportunity) + " 元）。";
+  const worst = plans.filter(p => p.net !== null).sort((a, b) => a.net - b.net)[0];
+  document.getElementById("verdictNote").textContent = "理财年化按 " + altRate + "% 计；若稳健收益能超过贷款利率 " + annualRate + "%，净收益会转负（当前最低是 " + worst.name + "：" + formatMoney(worst.net) + " 元），此时不该提前还款。缩短年限省利息最多但不改善现金流，减少月供改善现金流但省息较少。";
+}
+
+document.getElementById("calc").addEventListener("click", render);
+document.getElementById("years").addEventListener("change", render);
+document.getElementById("method").addEventListener("change", render);
+document.getElementById("principal").addEventListener("input", render);
+document.getElementById("rate").addEventListener("input", render);
+document.getElementById("paidMonths").addEventListener("input", render);
+document.getElementById("prepayAmt").addEventListener("input", render);
+document.getElementById("altRate").addEventListener("input", render);
+document.getElementById("feeRate").addEventListener("input", render);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>年度汇算清缴补退怎么算_汇算公式与补退测算器 - 个税计算器 TaxCalc</title>
+<meta name="description" content="收入合计减 6 万基本减除、专项扣除、专项附加扣除后查综合所得 7 级税率，再减已预缴就是补或退。填几项数字即时给出补退金额、次年 3 月 1 日至 6 月 30 日的办理时间和三种办理方式，先算清楚再动手。">
+<link rel="canonical" href="https://gesui.long-one.run/annual-settlement.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="年度汇算清缴补退怎么算_汇算公式与补退测算器 - 个税计算器 TaxCalc">
+<meta property="og:description" content="把工资、劳务报酬、稿酬、特许权使用费合并成收入额，减去基本减除与各类扣除得出应纳税所得额，查税率算应纳税额，减去已预缴得到补税或退税。附办理时间、三种方式和常见误区。">
+<meta property="og:url" content="https://gesui.long-one.run/annual-settlement.html">
+<meta property="og:image" content="https://gesui.long-one.run/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="个人所得税年度汇算清缴公式与补退测算器示意">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="年度汇算清缴补退怎么算_汇算公式与补退测算器 - 个税计算器 TaxCalc">
+<meta name="twitter:description" content="汇算公式一步步算出应纳税所得额与应纳税额，再与已预缴比较，即时判断要补多少或能退多少。">
+<meta name="twitter:image" content="https://gesui.long-one.run/og.png">
+<style>
+:root{--fg:#1f2430;--muted:#5c6675;--bg:#f6f7f9;--card:#ffffff;--line:#d8dde5;--accent:#155e75;--accent-bg:#e8f2f6;--warn:#8a5a00}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.7;font-size:16px}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .wrap{padding:16px}
+.brand{font-size:20px;font-weight:700;color:var(--accent)}
+.brand small{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+nav.top a{color:var(--fg);text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:14px}
+nav.top a.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+nav.top a:hover{border-color:var(--accent)}
+.crumbs{font-size:13px;color:var(--muted);margin:14px 0 6px}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--accent)}
+.crumbs span{margin:0 6px}
+h1{font-size:26px;margin:6px 0 10px}
+h2{font-size:20px;margin:28px 0 10px}
+p.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--accent-bg);color:var(--accent);font-weight:600}
+tbody tr:nth-child(even){background:var(--bg)}
+.note{font-size:13px;color:var(--muted)}
+.warn{color:var(--warn);font-size:13px}
+ul{margin:8px 0 0;padding-left:20px}
+li{margin:4px 0}
+.try{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:720px){.try{grid-template-columns:1fr}h1{font-size:22px}}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+input[type=number]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--fg)}
+input[type=number]:focus{border-color:var(--accent);outline:none}
+select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--fg)}
+select:focus{border-color:var(--accent);outline:none}
+.kv{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg)}
+.kv b{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.kv i{font-style:normal;font-size:20px;font-weight:700;color:var(--accent)}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:720px){.grid4{grid-template-columns:1fr}}
+.formula{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);font-size:14px;margin:10px 0}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-top:16px;font-size:13px;color:var(--muted)}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--accent)}
+.flinks{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "个人所得税年度汇算清缴补退测算器",
+  "url": "https://gesui.long-one.run/annual-settlement.html",
+  "description": "按汇算公式计算居民个人年度汇算：四项收入合计换算成收入额，减除 60000 元基本减除费用、专项扣除、专项附加扣除与其他扣除得到应纳税所得额，查综合所得 7 级累进税率与速算扣除数得到应纳税额，再减去已预缴税额，即时判断需要补税还是可以退税。页面同时说明办理时间次年 3 月 1 日至 6 月 30 日、三种办理方式和常见误区。全部在浏览器本地计算。",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "zh-CN",
+  "browserRequirements": "Requires JavaScript",
+  "image": "https://gesui.long-one.run/og.png",
+  "dateModified": "2026-12-30",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div class="brand">个税计算器 TaxCalc<small>纯本地计算，不上传数据</small></div>
+    <nav class="top">
+      <a href="/index.html">工资个税</a>
+      <a href="/table.html">税率表</a>
+      <a href="/bonus.html">年终奖对比</a>
+      <a href="/faq.html">常见问题</a>
+      <a href="/social-insurance.html">五险一金到手</a>
+      <a href="/annual-settlement.html" class="on">年度汇算</a>
+      <a href="/special-deduction.html">专项附加扣除</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="面包屑">
+    <a href="/index.html">个税计算器 TaxCalc</a><span>/</span><em>年度汇算清缴</em>
+  </nav>
+
+  <h1>年度汇算清缴：补退怎么算</h1>
+  <p class="sub">汇算就是把全年四项收入合在一起重算一遍税，与平时已经预缴的差额比较：多了退，少了补。核对日期 2026-12-30，以官方口径为准。</p>
+
+  <div class="card">
+    <h2 style="margin-top:0">汇算公式</h2>
+    <div class="formula">收入合计 − 60,000 元基本减除费用 − 专项扣除 − 专项附加扣除 − 其他扣除 = 应纳税所得额</div>
+    <div class="formula">应纳税额 = 应纳税所得额 × 税率 − 速算扣除数</div>
+    <div class="formula">应补或应退 = 应纳税额 − 已预缴税额（正数补税，负数退税）</div>
+    <table>
+      <thead><tr><th>项目</th><th>换算成收入额</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>工资薪金</td><td>全额</td><td>实发加代扣个税与五险一金的口径，按税前工资</td></tr>
+        <tr><td>劳务报酬</td><td>收入 × 80%</td><td>减除 20% 费用后并入综合所得</td></tr>
+        <tr><td>稿酬</td><td>收入 × 56%</td><td>先减 20% 费用，再按 70% 计算</td></tr>
+        <tr><td>特许权使用费</td><td>收入 × 80%</td><td>减除 20% 费用后并入综合所得</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>专项扣除 = 三险一金的个人部分（养老、医疗、失业、住房公积金）。</li>
+      <li>专项附加扣除六项标准见<a href="/special-deduction.html">专项附加扣除对照表</a>。</li>
+      <li>其他扣除包括企业年金、职业年金、符合规定的商业健康保险、个人养老金等。</li>
+      <li>全年一次性奖金选择单独计税时不并入收入合计；选择并入时按全额并入。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">综合所得年度税率表（7 级累进）</h2>
+    <table>
+      <thead><tr><th>级数</th><th>全年应纳税所得额</th><th>税率</th><th>速算扣除数</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>不超过 36,000 元</td><td>3%</td><td>0</td></tr>
+        <tr><td>2</td><td>36,000 至 144,000 元</td><td>10%</td><td>2,520</td></tr>
+        <tr><td>3</td><td>144,000 至 300,000 元</td><td>20%</td><td>16,920</td></tr>
+        <tr><td>4</td><td>300,000 至 420,000 元</td><td>25%</td><td>31,920</td></tr>
+        <tr><td>5</td><td>420,000 至 660,000 元</td><td>30%</td><td>52,920</td></tr>
+        <tr><td>6</td><td>660,000 至 960,000 元</td><td>35%</td><td>85,920</td></tr>
+        <tr><td>7</td><td>超过 960,000 元</td><td>45%</td><td>181,920</td></tr>
+      </tbody>
+    </table>
+    <p class="note">应纳税所得额为负数按 0 计税，不会因扣除多于收入而产生退税。</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">补退测算器</h2>
+    <div class="try">
+      <div><label for="asSalary">工资薪金收入（元/年）</label><input type="number" id="asSalary" value="180000" min="0" step="1000"></div>
+      <div><label for="asLabor">劳务报酬收入（元/年）</label><input type="number" id="asLabor" value="0" min="0" step="1000"></div>
+      <div><label for="asAuthor">稿酬收入（元/年）</label><input type="number" id="asAuthor" value="0" min="0" step="1000"></div>
+      <div><label for="asRoyalty">特许权使用费收入（元/年）</label><input type="number" id="asRoyalty" value="0" min="0" step="1000"></div>
+      <div><label for="asSpecial">专项扣除：三险一金（元/年）</label><input type="number" id="asSpecial" value="32400" min="0" step="1000"></div>
+      <div><label for="asExtra">专项附加扣除（元/年）</label><input type="number" id="asExtra" value="24000" min="0" step="1000"></div>
+      <div><label for="asOther">其他扣除（元/年）</label><input type="number" id="asOther" value="0" min="0" step="1000"></div>
+      <div><label for="asPrepaid">已预缴税额（元/年）</label><input type="number" id="asPrepaid" value="10000" min="0" step="100"></div>
+    </div>
+    <div class="grid4">
+      <div class="kv"><b>收入额合计</b><i id="asIncome">—</i></div>
+      <div class="kv"><b>应纳税所得额</b><i id="asTaxable">—</i></div>
+      <div class="kv"><b>应纳税额</b><i id="asTax">—</i></div>
+      <div class="kv"><b id="asResultLabel">应补或应退</b><i id="asDiff">—</i></div>
+    </div>
+    <p class="note" id="asDetail">—</p>
+    <p class="warn" id="asHint"></p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">办理时间与三种方式</h2>
+    <table>
+      <thead><tr><th>事项</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>办理时间</td><td>次年 3 月 1 日至 6 月 30 日</td></tr>
+        <tr><td>方式一</td><td>个人所得税 APP：进入年度汇算，确认或修改收入与扣除后提交</td></tr>
+        <tr><td>方式二</td><td>自然人电子税务局网页端：同一流程，适合需要导出报表或多次修改的人</td></tr>
+        <tr><td>方式三</td><td>邮寄申报或到办税服务厅办理，适合不便使用线上渠道的情况</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>汇算结果需要补税且金额超过 400 元的，必须在期限内补缴，否则会加收滞纳金并影响纳税信用。</li>
+      <li>申请退税要选一张本人名下的银行卡，退税直接打到这张卡。</li>
+      <li>收入与扣除可以在申报前逐项核对，已填报的专项附加扣除随时可修改。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">常见误区</h2>
+    <ul>
+      <li>以为「预缴了多少就交了多少」：多处发工资、有劳务报酬的人常常预缴不足，汇算要补税。</li>
+      <li>只有一处工资且全年收入不超过 6 万加各项扣除的，通常无需办理汇算，也不用去填。</li>
+      <li>漏填专项附加扣除：子女教育、房贷利息、房租、赡养老人漏填会多交税，补填后能退税。</li>
+      <li>住房贷款利息与住房租金同时填：两者不能同时扣除，只能选一个。</li>
+      <li>大病医疗忘了在汇算时填：这项只能在年度汇算阶段扣除，平时发工资扣不了。</li>
+      <li>把税前收入当实发工资填：应以税前收入与税务系统里的收入额为准。</li>
+      <li>年终奖选择单独计税还是并入不比较就提交：两种算法差额可达数千元，先在本站<a href="/bonus.html">年终奖对比</a>算一遍。</li>
+    </ul>
+  </div>
+
+  <footer>
+    <div class="flinks">
+      <a href="/index.html">工资个税</a><a href="/table.html">税率表</a><a href="/bonus.html">年终奖对比</a><a href="/faq.html">常见问题</a><a href="/social-insurance.html">五险一金到手</a><a href="/annual-settlement.html">年度汇算</a><a href="/special-deduction.html">专项附加扣除</a>
+    </div>
+    <p class="note">其它工具站</p>
+    <div class="flinks">
+      <a href="https://fangdai.long-one.run/">房贷计算器</a><a href="https://devtools.long-one.run/">开发工具</a><a href="https://kingkong.long-one.run/">金刚工具</a><a href="https://longone.long-one.run/">隆一</a>
+    </div>
+    <p>本站只提供计算与说明，不收集任何个人信息。</p>
+    <p>公式与期限依据现行口径，核对日期 2026-12-30；以官方口径为准。</p>
+    <a href="https://long-one.run/">站点目录</a>
+  </footer>
+</div>
+
+<script>
+const COMPREHENSIVE_BRACKETS = [
+  {limit: 36000, rate: 0.03, deduction: 0},
+  {limit: 144000, rate: 0.10, deduction: 2520},
+  {limit: 300000, rate: 0.20, deduction: 16920},
+  {limit: 420000, rate: 0.25, deduction: 31920},
+  {limit: 660000, rate: 0.30, deduction: 52920},
+  {limit: 960000, rate: 0.35, deduction: 85920},
+  {limit: Infinity, rate: 0.45, deduction: 181920}
+];
+const BASIC_DEDUCTION = 60000;
+
+function bracketOf(taxable, brackets) {
+  if (taxable <= 0) return brackets[0];
+  for (const b of brackets) {
+    if (taxable <= b.limit) return b;
+  }
+  return brackets[brackets.length - 1];
+}
+
+function annualTax(taxable) {
+  if (!(taxable > 0)) return 0;
+  const b = bracketOf(taxable, COMPREHENSIVE_BRACKETS);
+  return Math.max(0, taxable * b.rate - b.deduction);
+}
+
+function fmt(n) {
+  const v = Math.round(n * 100) / 100;
+  return v.toLocaleString('zh-CN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+}
+
+function num(id) {
+  const v = parseFloat(document.getElementById(id).value);
+  return Number.isFinite(v) && v >= 0 ? v : 0;
+}
+
+function calc() {
+  const salary = num('asSalary');
+  const labor = num('asLabor');
+  const author = num('asAuthor');
+  const royalty = num('asRoyalty');
+  const special = num('asSpecial');
+  const extra = num('asExtra');
+  const other = num('asOther');
+  const prepaid = num('asPrepaid');
+
+  const income = salary + labor * 0.8 + author * 0.56 + royalty * 0.8;
+  const deductions = BASIC_DEDUCTION + special + extra + other;
+  const taxable = Math.max(0, income - deductions);
+  const tax = annualTax(taxable);
+  const diff = tax - prepaid;
+
+  document.getElementById('asIncome').textContent = fmt(income);
+  document.getElementById('asTaxable').textContent = fmt(taxable);
+  document.getElementById('asTax').textContent = fmt(tax);
+  document.getElementById('asDiff').textContent = fmt(Math.abs(diff));
+  document.getElementById('asResultLabel').textContent = diff > 0 ? '应补税额' : (diff < 0 ? '可申请退税' : '无需补退');
+
+  const b = taxable > 0 ? bracketOf(taxable, COMPREHENSIVE_BRACKETS) : null;
+  document.getElementById('asDetail').textContent =
+    '收入额 ' + fmt(income) + ' 元（劳务 ×80%、稿酬 ×56%、特许权 ×80%），减除合计 ' + fmt(deductions) +
+    ' 元，应纳税所得额 ' + fmt(taxable) + ' 元' +
+    (b ? '，税率 ' + (b.rate * 100).toFixed(0) + '%，速算扣除数 ' + fmt(b.deduction) + ' 元，应纳税额 ' + fmt(tax) + ' 元' : '，无需缴税') +
+    '；已预缴 ' + fmt(prepaid) + ' 元，差额 ' + fmt(diff) + ' 元。';
+
+  const hint = [];
+  if (diff > 400) hint.push('补税金额超过 400 元，需在 3 月 1 日至 6 月 30 日内补缴。');
+  if (diff > 0 && diff <= 400) hint.push('补税不超过 400 元，通常可免办理汇算。');
+  if (diff < 0) hint.push('差额为负，可在汇算期内申请退税，需填本人名下银行卡。');
+  if (income === 0) hint.push('收入为 0，无需办理汇算。');
+  document.getElementById('asHint').textContent = hint.join(' ');
+}
+
+['asSalary', 'asLabor', 'asAuthor', 'asRoyalty', 'asSpecial', 'asExtra', 'asOther', 'asPrepaid']
+  .forEach(id => document.getElementById(id).addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>
