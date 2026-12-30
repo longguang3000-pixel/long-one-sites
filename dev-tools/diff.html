@@ -139,7 +139,7 @@ location /hash {
     <p class="note">先建一张 <code>(n+1)×(m+1)</code> 的表：<code>dp[i][j]</code> 是左边前 <code>i</code> 行与右边前 <code>j</code> 行的最长公共子序列长度，行相同就走对角 <code>dp[i-1][j-1]+1</code>，否则取 <code>max(dp[i-1][j], dp[i][j-1])</code>。时间 <code>O(n×m)</code>。再从右下角回溯：行相同记未变，否则优先删除左边行；走到尽头剩下的行全部记成删除或新增。回溯时用的是比较键，显示出来的仍是原始行，所以忽略空白时你能看到实际空格差别。两边行数乘积超过 400000 时会截断并提示，避免卡顿。</p>
   </div>
 
-  <footer>© 2026 小工具集 DevTools · 所有处理都在浏览器本地完成，数据不会上传 · 其它工具站：<a href="https://gesui.long-one.run/">gesui</a> · <a href="https://fangdai.long-one.run/">fangdai</a> · <a href="https://kingkong.long-one.run/">kingkong</a> · <a href="https://longone.long-one.run/">longone</a> · <a href="https://long-one.run/">站点目录</a>
+  <footer>© 2026 小工具集 DevTools · 所有处理都在浏览器本地完成，数据不会上传 · 其它工具站：<a href="https://gesui.long-one.run/">gesui</a> · <a href="https://fangdai.long-one.run/">fangdai</a> · <a href="https://kingkong.long-one.run/">kingkong</a> · <a href="https://longone.long-one.run/">longone</a> · <a href="https://danwei.long-one.run/">单位换算</a><a href="https://zishu.long-one.run/">字数统计</a><a href="https://riqi.long-one.run/">日期计算</a><a href="https://long-one.run/">站点目录</a>
 </footer>
 </div>
 <script>

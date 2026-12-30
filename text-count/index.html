@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在线字数统计_中文字数英文词数字符数行数段落数对照工具</title>
+<meta name="description" content="在线字数统计工具，粘贴文本即时统计中文字数、英文词数、总字符数、不含空格字符数、行数与段落数，并对照公众号摘要、论文摘要、简历、作文、微博等常见字数限制，中日韩英混合文本分别计数，全部统计在本机浏览器完成，不上传任何内容。">
+<link rel="canonical" href="https://zishu.long-one.run/">
+<meta property="og:site_name" content="字数统计工具站">
+<meta property="og:type" content="website">
+<meta property="og:title" content="在线字数统计_中文字数英文词数字符数行数段落数对照工具">
+<meta property="og:description" content="粘贴文本即时统计中文字数、英文词数、总字符数、不含空格字符数、行数与段落数，并对照常见字数限制；中日韩英混合文本分别计数，统计口径公开可查。">
+<meta property="og:url" content="https://zishu.long-one.run/index.html">
+<meta property="og:image" content="https://zishu.long-one.run/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="在线字数统计_中文字数英文词数字符数行数段落数对照工具">
+<meta name="twitter:description" content="粘贴文本即时统计中文字数、英文词数、总字符数、不含空格字符数、行数与段落数，并对照常见字数限制。">
+<meta name="twitter:image" content="https://zishu.long-one.run/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "在线字数统计工具",
+  "url": "https://zishu.long-one.run/index.html",
+  "description": "粘贴文本即时统计中文字数、英文词数、总字符数、不含空格字符数、行数与段落数，并对照常见字数限制，支持中日韩英混合文本分别计数。",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "zh-CN",
+  "isRelatedTo": [
+    {"@type": "WebApplication", "name": "文本拆分工具", "url": "https://zishu.long-one.run/split.html"},
+    {"@type": "WebApplication", "name": "文本清理工具", "url": "https://zishu.long-one.run/clean.html"}
+  ],
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://long-one.run/"},
+    {"@type": "ListItem", "position": 2, "name": "字数统计工具站", "item": "https://zishu.long-one.run/"},
+    {"@type": "ListItem", "position": 3, "name": "字数统计", "item": "https://zishu.long-one.run/index.html"}
+  ]
+}
+</script>
+<style>
+:root{--bg:#f5f6f8;--card:#ffffff;--ink:#1f2430;--muted:#6b7280;--line:#e5e7eb;--accent:#2f6f4e;--warn:#b4530a;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);line-height:1.65;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:16px 16px 32px}
+header.site{border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:14px}
+.brand{font-size:20px;font-weight:700;color:var(--accent)}
+.brand small{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+nav.top{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:14px}
+nav.top a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--card)}
+nav.top a:hover{border-color:var(--accent);color:var(--accent)}
+h1{font-size:22px;margin:6px 0 6px}
+h2{font-size:17px;margin:16px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+p.intro{margin:4px 0;color:var(--muted);font-size:14px}
+textarea{width:100%;min-height:170px;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:15px;background:#fbfcfd;color:var(--ink);resize:vertical}
+textarea:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfcfd}
+.stat b{display:block;font-size:22px;font-weight:700;color:var(--accent)}
+.stat span{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;font-weight:600}
+.ok{color:var(--accent)}
+.over{color:var(--warn)}
+.note{font-size:13px;color:var(--muted)}
+code{background:#eef1f4;border-radius:6px;padding:2px 6px;font-size:13px}
+footer{margin-top:20px}
+.foot-title{font-size:14px;font-weight:600;margin:10px 0 6px;color:var(--ink)}
+ul.links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+ul.links a{font-size:14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+ul.links a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <div class="brand">字数统计<small>zishu.long-one.run · 纯本地文本统计</small></div>
+  <nav class="top">
+    <a href="https://zishu.long-one.run/index.html">字数统计</a>
+    <a href="https://zishu.long-one.run/split.html">文本拆分</a>
+    <a href="https://zishu.long-one.run/clean.html">文本清理</a>
+    <a href="https://long-one.run/">龙一工具首页</a>
+  </nav>
+</header>
+
+<main>
+  <h1>在线字数统计：中文字数、英文词数、总字符数、行数与段落数</h1>
+  <p class="intro">把文本粘贴到下面的框里，统计实时刷新；不经过服务器，也不写入本地文件。空文本全部计为 0，不会报错。</p>
+
+  <section class="card">
+    <h2>粘贴文本</h2>
+    <textarea id="input" placeholder="在此粘贴或输入文本……" spellcheck="false"></textarea>
+    <p class="note" id="hint">输入为空时各项均为 0。</p>
+  </section>
+
+  <section class="card">
+    <h2>主要统计</h2>
+    <div class="grid">
+      <div class="stat"><b id="s-cjk">0</b><span>中文字数（CJK 码点）</span></div>
+      <div class="stat"><b id="s-en">0</b><span>英文词数</span></div>
+      <div class="stat"><b id="s-total">0</b><span>总字符数（含空格与标点）</span></div>
+      <div class="stat"><b id="s-nospace">0</b><span>不含空格字符数</span></div>
+      <div class="stat"><b id="s-lines">0</b><span>行数</span></div>
+      <div class="stat"><b id="s-para">0</b><span>段落数</span></div>
+    </div>
+    <h2>混合文本分项计数</h2>
+    <table>
+      <tbody>
+        <tr><td>中文字数</td><td class="num" id="m-cjk">0</td><td class="note">CJK 统一表意文字区间码点，标点不计入字数</td></tr>
+        <tr><td>日文字数</td><td class="num" id="m-kana">0</td><td class="note">平假名、片假名、片假名扩展区间的码点</td></tr>
+        <tr><td>韩文字数</td><td class="num" id="m-hangul">0</td><td class="note">韩文音节与初声/中声/终声、兼容字母区间的码点</td></tr>
+        <tr><td>英文词数</td><td class="num" id="m-en">0</td><td class="note">空白切分后含拉丁字母的片段数（标点粘连词按一个词计）</td></tr>
+        <tr><td>词片段总数</td><td class="num" id="m-tokens">0</td><td class="note">空白切分后的全部非空片段数（含纯中文片段）</td></tr>
+        <tr><td>拉丁字母数</td><td class="num" id="m-latin">0</td><td class="note">A–Z 与 a–z 的码点数</td></tr>
+        <tr><td>数字字符数</td><td class="num" id="m-digits">0</td><td class="note">半角数字 0–9 的码点数</td></tr>
+        <tr><td>标点符号数</td><td class="num" id="m-punct">0</td><td class="note">既非空白、也非上述文字与数字的码点数</td></tr>
+        <tr><td>总字符数</td><td class="num" id="m-total">0</td><td class="note">用码点迭代得到，包含空格与标点，emoji 与扩展区汉字按 1 个字符计</td></tr>
+        <tr><td>不含空格字符数</td><td class="num" id="m-nospace">0</td><td class="note">总字符数减去空白码点（空格、制表符、换行、全角空格）</td></tr>
+        <tr><td>行数</td><td class="num" id="m-lines">0</td><td class="note">按 \n 切分，连续换行视为一次分隔后得到的片段数</td></tr>
+        <tr><td>换行符数</td><td class="num" id="m-newlines">0</td><td class="note">\n 出现的次数</td></tr>
+        <tr><td>非空行数</td><td class="num" id="m-nonblank">0</td><td class="note">去掉首尾空白后仍有内容的行数</td></tr>
+        <tr><td>段落数</td><td class="num" id="m-para">0</td><td class="note">按连续空行切分，只计含内容的段落</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>常见字数限制对照</h2>
+    <table>
+      <thead><tr><th>场景</th><th>口径</th><th>上限</th><th>当前值</th><th>状态</th></tr></thead>
+      <tbody id="limits"></tbody>
+    </table>
+    <p class="note">对照值随输入实时计算；「中文字数」按 CJK 码点计，「字符数」按全部码点计（含空格与标点）。</p>
+  </section>
+
+  <section class="card">
+    <h2>统计口径说明</h2>
+    <table>
+      <tbody>
+        <tr><td>中文字数</td><td>统计下列区间的码点数量：<code>0x4E00–0x9FFF</code>、<code>0x3400–0x4DBF</code>、<code>0xF900–0xFAFF</code>、扩展 B <code>0x20000–0x2A6DF</code>；标点不算字数。</td></tr>
+        <tr><td>英文词数</td><td>先用空白（空格、制表符、换行、全角空格）切分，非空片段计为一个词；片段中含拉丁字母者记入英文词数，标点粘连词如 <code>hello,world</code> 按一个词计。</td></tr>
+        <tr><td>总字符数</td><td>包含空格与标点的所有码点；用码点迭代遍历文本，避免把代理对（surrogate pair）拆成两个字符。</td></tr>
+        <tr><td>不含空格字符数</td><td>总字符数减去全部空白码点。</td></tr>
+        <tr><td>行数</td><td>按 <code>\n</code> 切分，连续换行合并为一次分隔；末尾换行留下的空片段也计入，因此 <code>"&nbsp;&nbsp;a&nbsp;&nbsp;b\n\n\n"</code> 为 2 行。</td></tr>
+        <tr><td>段落数</td><td>按连续空行（换行之间只有空白）切分，只统计含内容的段落；纯空文本计为 0。</td></tr>
+        <tr><td>混合文本</td><td>中文、日文、韩文、英文词各自独立计数，互不影响。</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer class="card">
+  <div class="foot-title">站内导航</div>
+  <ul class="links">
+    <li><a href="https://zishu.long-one.run/index.html">字数统计</a></li>
+    <li><a href="https://zishu.long-one.run/split.html">文本拆分</a></li>
+    <li><a href="https://zishu.long-one.run/clean.html">文本清理</a></li>
+  </ul>
+  <div class="foot-title">姊妹工具站</div>
+  <ul class="links">
+    <li><a href="https://danwei.long-one.run/">单位换算</a></li>
+    <li><a href="https://gesui.long-one.run/">个税计算</a></li>
+    <li><a href="https://fangdai.long-one.run/">房贷计算</a></li>
+    <li><a href="https://devtools.long-one.run/">开发者工具</a></li>
+    <li><a href="https://kingkong.long-one.run/">金刚参数</a></li>
+    <li><a href="https://long-one.run/">龙一工具首页</a></li>
+  </ul>
+  <p class="note">© long-one.run · 统计只在本机浏览器内存中完成，不上传文本。</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var CJK=[[0x4E00,0x9FFF],[0x3400,0x4DBF],[0xF900,0xFAFF],[0x20000,0x2A6DF]];
+  var KANA=[[0x3040,0x30FF],[0x31F0,0x31FF]];
+  var HANGUL=[[0x1100,0x11FF],[0x3130,0x318F],[0xA960,0xA97F],[0xAC00,0xD7FF]];
+  function cpIn(cp,r){for(var i=0;i<r.length;i++){if(cp>=r[i][0]&&cp<=r[i][1])return true;}return false;}
+  function isBlank(ch){return /\s/.test(ch);}
+  function count(text){
+    if(typeof text!=="string"){text="";}
+    var chars=[...text];
+    var out={cjk:0,kana:0,hangul:0,englishWords:0,tokens:0,latin:0,digits:0,punct:0,totalChars:0,noSpace:0,lines:0,newlines:0,nonBlankLines:0,paragraphs:0,error:null};
+    if(chars.length===0){return out;}
+    var blank=0;
+    for(var i=0;i<chars.length;i++){
+      var ch=chars[i], cp=ch.codePointAt(0);
+      if(isBlank(ch)){blank++;continue;}
+      if(cpIn(cp,CJK)){out.cjk++;}
+      else if(cpIn(cp,KANA)){out.kana++;}
+      else if(cpIn(cp,HANGUL)){out.hangul++;}
+      else if(/[A-Za-z]/.test(ch)){out.latin++;}
+      else if(/[0-9]/.test(ch)){out.digits++;}
+      else {out.punct++;}
+    }
+    out.totalChars=chars.length;
+    out.noSpace=chars.length-blank;
+    var tokens=text.split(/\s+/).filter(function(s){return s.length>0;});
+    out.tokens=tokens.length;
+    var latinTokens=0;
+    for(var j=0;j<tokens.length;j++){if(/[A-Za-z]/.test(tokens[j])){latinTokens++;}}
+    out.englishWords=latinTokens;
+    out.lines=text.split(/\n+/).length;
+    out.newlines=(text.match(/\n/g)||[]).length;
+    out.nonBlankLines=text.split("\n").filter(function(l){return l.trim().length>0;}).length;
+    out.paragraphs=text.split(/\n[ \t]*\n/).filter(function(p){return p.trim().length>0;}).length;
+    return out;
+  }
+  function toHalf(s){
+    var arr=[...s];
+    for(var i=0;i<arr.length;i++){
+      var cp=arr[i].codePointAt(0);
+      if(cp>=0xFF01&&cp<=0xFF5E){arr[i]=String.fromCharCode(cp-0xFEE0);}
+      else if(cp===0x3000){arr[i]=" ";}
+    }
+    return arr.join("");
+  }
+  function toFull(s){
+    var arr=[...s];
+    for(var i=0;i<arr.length;i++){
+      var cp=arr[i].codePointAt(0);
+      if(cp>=0x21&&cp<=0x7E){arr[i]=String.fromCharCode(cp+0xFEE0);}
+      else if(cp===0x20){arr[i]="\u3000";}
+    }
+    return arr.join("");
+  }
+  function reverseChars(s){return [...String(s)].reverse().join("");}
+  function splitText(text,sep,mode,keepEmpty){
+    var empty={items:[],unique:[],asc:[],desc:[],error:null};
+    if(typeof text!=="string"||text.length===0){empty.error="输入为空，请先粘贴文本";return empty;}
+    var parts;
+    if(mode==="custom"){
+      if(typeof sep!=="string"||sep.length===0){empty.error="分隔符不能为空";return empty;}
+      parts=text.split(sep);
+    }else if(mode==="newline"){parts=text.split(/\n+/);}
+    else if(mode==="space"){parts=text.split(/\s+/);}
+    else if(mode==="comma"){parts=text.split(/[,，]+/);}
+    else{empty.error="未知的分隔方式";return empty;}
+    parts=parts.map(function(p){return p.replace(/^\s+/,"").replace(/\s+$/,"");});
+    if(!keepEmpty){parts=parts.filter(function(p){return p.length>0;});}
+    var seen={},uniq=[];
+    for(var i=0;i<parts.length;i++){if(!Object.prototype.hasOwnProperty.call(seen,parts[i])){seen[parts[i]]=1;uniq.push(parts[i]);}}
+    var asc=parts.slice().sort(function(a,b){return a.length-b.length;});
+    var desc=parts.slice().sort(function(a,b){return b.length-a.length;});
+    return {items:parts,unique:uniq,asc:asc,desc:desc,error:null};
+  }
+  window.zishu={count:count,toHalf:toHalf,toFull:toFull,reverseChars:reverseChars,splitText:splitText};
+
+  var LIMITS=[
+    {label:"论文摘要",metric:"cjk",cap:300},
+    {label:"简历自我评价",metric:"cjk",cap:200},
+    {label:"高考作文",metric:"cjk",cap:800},
+    {label:"公众号摘要",metric:"cjk",cap:120},
+    {label:"小红书笔记正文",metric:"cjk",cap:1000},
+    {label:"微博正文",metric:"cjk",cap:2000},
+    {label:"X / Twitter 帖子",metric:"totalChars",cap:280},
+    {label:"GSM 短信",metric:"totalChars",cap:70}
+  ];
+  var el=function(id){return document.getElementById(id);};
+  function render(){
+    var t=el("input").value;
+    var r=count(t);
+    el("s-cjk").textContent=r.cjk;
+    el("s-en").textContent=r.englishWords;
+    el("s-total").textContent=r.totalChars;
+    el("s-nospace").textContent=r.noSpace;
+    el("s-lines").textContent=r.lines;
+    el("s-para").textContent=r.paragraphs;
+    el("m-cjk").textContent=r.cjk;
+    el("m-kana").textContent=r.kana;
+    el("m-hangul").textContent=r.hangul;
+    el("m-en").textContent=r.englishWords;
+    el("m-tokens").textContent=r.tokens;
+    el("m-latin").textContent=r.latin;
+    el("m-digits").textContent=r.digits;
+    el("m-punct").textContent=r.punct;
+    el("m-total").textContent=r.totalChars;
+    el("m-nospace").textContent=r.noSpace;
+    el("m-lines").textContent=r.lines;
+    el("m-newlines").textContent=r.newlines;
+    el("m-nonblank").textContent=r.nonBlankLines;
+    el("m-para").textContent=r.paragraphs;
+    var rows="";
+    for(var i=0;i<LIMITS.length;i++){
+      var L=LIMITS[i], v=r[L.metric];
+      var state=v>L.cap?("超出 "+(v-L.cap)):"未超";
+      var cls=v>L.cap?"over":"ok";
+      rows+="<tr><td>"+L.label+"</td><td>"+(L.metric==="cjk"?"中文字数":"总字符数")+"</td><td class=\"num\">"+L.cap+"</td><td class=\"num\">"+v+"</td><td class=\""+cls+"\">"+state+"</td></tr>";
+    }
+    el("limits").innerHTML=rows;
+    el("hint").textContent=t.length===0?"输入为空，各项统计均为 0。":"已读取 "+r.totalChars+" 个字符，统计实时刷新。";
+  }
+  el("input").addEventListener("input",render);
+  render();
+})();
+</script>
+</body>
+</html>

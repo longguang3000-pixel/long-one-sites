@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>体积容积换算工具：升毫升加仑立方米，英里公里换算与油耗口径说明</title>
+<meta name="description" content="体积与容积在线换算：升、毫升、立方米、立方厘米、立方英尺、美制加仑、英制加仑、美制杯与汤匙；同时提供英里与公里、海里的换算，并说明美制mpg、英制mpg与每百公里升数三种油耗口径的差异和换算方法，系数采用国际精确定义。">
+<link rel="canonical" href="https://danwei.long-one.run/volume.html">
+<meta property="og:site_name" content="单位换算 danwei">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="体积容积换算工具：升毫升加仑立方米，英里公里换算与油耗口径说明">
+<meta property="og:description" content="体积与容积在线换算：升、毫升、立方米、立方厘米、立方英尺、美制加仑、英制加仑、美制杯与汤匙；同时提供英里与公里、海里的换算，并说明美制mpg、英制mpg与每百公里升数三种油耗口径的差异和换算方法，系数采用国际精确定义。">
+<meta property="og:url" content="https://danwei.long-one.run/volume.html">
+<meta property="og:image" content="https://danwei.long-one.run/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="体积容积换算工具：升毫升加仑立方米，英里公里换算与油耗口径说明">
+<meta name="twitter:description" content="体积与容积在线换算：升、毫升、立方米、立方厘米、立方英尺、美制加仑、英制加仑、美制杯与汤匙；同时提供英里与公里、海里的换算，并说明美制mpg、英制mpg与每百公里升数三种油耗口径的差异和换算方法，系数采用国际精确定义。">
+<meta name="twitter:image" content="https://danwei.long-one.run/og.png">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#f5f6f8;color:#1f2430;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC",sans-serif;font-size:15px;line-height:1.65}
+.wrap{max-width:900px;margin:0 auto;padding:22px 16px 40px}
+.card{background:#fff;border:1px solid #e4e7ec;border-radius:14px;padding:18px 20px;margin:0 0 20px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+h1{font-size:22px;margin:0 0 6px}
+h2{font-size:17px;margin:0 0 12px}
+nav a,footer a{color:#2f6f4f;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:12px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#6b7280}
+input[type=text]{width:150px;padding:8px 10px;border:1px solid #cbd3dc;border-radius:8px;font-size:15px;background:#fff;color:#1f2430}
+select{padding:8px 10px;border:1px solid #cbd3dc;border-radius:8px;font-size:14px;background:#fff;color:#1f2430;max-width:300px}
+.result{font-size:18px;margin:10px 0}
+.result strong{color:#1c6b4a}
+.err{color:#b4232a;font-size:13px;margin:6px 0;min-height:18px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th,td{border:1px solid #e4e7ec;padding:7px 10px;text-align:left}
+th{background:#f7f8fa;font-weight:600}
+td.num{font-variant-numeric:tabular-nums;text-align:right}
+tr.cur td{background:#eef6f1}
+.note{font-size:13px;color:#6b7280}
+.note ul{margin:6px 0 0 18px;padding:0}
+.note li{margin:4px 0}
+.foot{border-top:1px solid #e4e7ec;padding-top:14px;font-size:13px;color:#6b7280}
+.foot div{margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="card">
+<h1>单位换算 danwei · 体积/容积</h1>
+<p class="note">体积与容积、英里与公里的在线换算，并说明油耗的三种口径。长度与重量见首页，温度与速度见温度页。</p>
+<nav><a href="https://danwei.long-one.run/">首页</a> · <a href="https://danwei.long-one.run/index.html">长度/重量/面积</a> · <a href="https://danwei.long-one.run/temp.html">温度与速度</a></nav>
+</header>
+
+<section class="card">
+<h2>体积 / 容积换算</h2>
+<div class="row">
+<label class="field">数值<input id="in-vol" type="text" inputmode="decimal" value="1"></label>
+<label class="field">从<select id="from-vol"></select></label>
+<label class="field">到<select id="to-vol"></select></label>
+</div>
+<div class="result" id="out-vol"></div>
+<div class="err" id="err-vol"></div>
+<table id="tbl-vol"></table>
+</section>
+
+<section class="card">
+<h2>英里与公里换算</h2>
+<div class="row">
+<label class="field">数值<input id="in-dist" type="text" inputmode="decimal" value="1"></label>
+<label class="field">从<select id="from-dist"></select></label>
+<label class="field">到<select id="to-dist"></select></label>
+</div>
+<div class="result" id="out-dist"></div>
+<div class="err" id="err-dist"></div>
+<table id="tbl-dist"></table>
+</section>
+
+<section class="card">
+<h2>油耗口径换算</h2>
+<div class="row">
+<label class="field">数值<input id="in-fuel" type="text" inputmode="decimal" value="30"></label>
+<label class="field">从<select id="from-fuel"></select></label>
+<label class="field">到<select id="to-fuel"></select></label>
+</div>
+<div class="result" id="out-fuel"></div>
+<div class="err" id="err-fuel"></div>
+<table id="tbl-fuel"></table>
+<div class="note">
+<p>油耗口径说明（数值方向相反，别混用）：</p>
+<ul>
+<li>美制 mpg：英里每<b>美制</b>加仑（mile per US gallon），美国常用；数值越大越省油。</li>
+<li>英制 mpg：英里每<b>英制</b>加仑（mile per imperial gallon），英国历史口径；同一辆车比美制 mpg 高出约 20%（4.54609 / 3.785411784 ≈ 1.2005）。</li>
+<li>L/100km：每百公里消耗升数，中国与欧洲常用；数值越小越省油。</li>
+<li>km/L：每升可行驶公里数；数值越大越省油，等于 100 ÷ (L/100km)。</li>
+<li>换算依据 1 mile = 1.609344 km、1 US gallon = 3.785411784 L、1 imperial gallon = 4.54609 L：
+L/100km = 235.214524 ÷ mpg(US)，L/100km = 282.198427 ÷ mpg(imp)。</li>
+</ul>
+</div>
+</section>
+
+<footer class="foot">
+<div>站内：<a href="https://danwei.long-one.run/">单位换算首页</a> · <a href="https://danwei.long-one.run/index.html">长度/重量/面积换算</a> · <a href="https://danwei.long-one.run/temp.html">温度/速度换算</a></div>
+<div>兄弟站：<a href="https://zishu.long-one.run/">字数统计</a>
+      <a href="https://riqi.long-one.run/">日期计算</a>
+      <a href="https://gesui.long-one.run/">追溯 gesui</a> · <a href="https://fangdai.long-one.run/">房贷 fangdai</a> · <a href="https://devtools.long-one.run/">开发工具 devtools</a> · <a href="https://kingkong.long-one.run/">金刚 kingkong</a> · <a href="https://long-one.run/">long-one 目录页</a></div>
+</footer>
+</div>
+
+<script>
+/* 换算系数常量表（来源口径）：
+   体积/容积基准为升 L：1 liter = 0.001 m³（精确定义）；1 US gallon = 3.785411784 L；
+   1 imperial gallon = 4.54609 L；1 cup (US) = 236.5882365 mL；1 tablespoon (US) = 14.7867625 mL；
+   派生（由上述精确定义推导）：1 teaspoon (US) = tablespoon/3 = 4.928920833 mL；
+   1 fl oz (US) = cup/8 = 29.5735295625 mL；1 pint (US) = 2 cup = 473.176473 mL；
+   1 quart (US) = 4 cup = 946.352946 mL；1 imperial gallon = 8 imp pint = 160 imp fl oz，
+   故 1 imp pint = 4.54609/8 = 0.56826125 L；1 imp fl oz = 4.54609/160 = 28.4130625 mL。
+   立方单位由 1 foot = 0.3048 m、1 inch = 2.54 cm、1 yard = 0.9144 m 精确推导：
+   1 ft³ = 28.316846592 L；1 in³ = 0.016387064 L；1 yd³ = 764.554861216 L；1 m³ = 1000 L。
+   距离：1 mile = 1.609344 km；1 nautical mile = 1.852 km；1 yard = 0.9144 m；1 foot = 0.3048 m；市里 = 500 m。 */
+const UNITS = {
+  vol: { kind: 'linear', base: 'l', table: {
+    ml:      { label: '毫升 mL', f: 0.001 },
+    cl:      { label: '厘升 cL', f: 0.01 },
+    l:       { label: '升 L', f: 1 },
+    m3:      { label: '立方米 m³', f: 1000 },
+    cm3:     { label: '立方厘米 cm³', f: 0.001 },
+    galus:   { label: '美制加仑 gal (US)', f: 3.785411784 },
+    galimp:  { label: '英制加仑 gal (imp)', f: 4.54609 },
+    cup:     { label: '美制杯 cup (US)', f: 0.2365882365 },
+    tbsp:    { label: '美制汤匙 tablespoon', f: 0.0147867625 },
+    tsp:     { label: '美制茶匙 teaspoon（= tablespoon/3）', f: 0.0147867625 / 3 },
+    flozus:  { label: '美制液盎司 fl oz (US)', f: 0.2365882365 / 8 },
+    pintus:  { label: '美制品脱 pint (US)', f: 0.2365882365 * 2 },
+    quartus: { label: '美制夸脱 quart (US)', f: 0.2365882365 * 4 },
+    flozimp: { label: '英制液盎司 fl oz (imp)', f: 4.54609 / 160 },
+    pintimp: { label: '英制品脱 pint (imp)', f: 4.54609 / 8 },
+    ft3:     { label: '立方英尺 ft³', f: 28.316846592 },
+    in3:     { label: '立方英寸 in³', f: 0.016387064 },
+    yd3:     { label: '立方码 yd³', f: 764.554861216 }
+  } },
+  dist: { kind: 'linear', base: 'km', table: {
+    m:   { label: '米 m', f: 0.001 },
+    km:  { label: '千米 km', f: 1 },
+    mi:  { label: '英里 mi', f: 1.609344 },
+    nmi: { label: '海里 nmi', f: 1.852 },
+    yd:  { label: '码 yd', f: 0.0009144 },
+    ft:  { label: '英尺 ft', f: 0.0003048 },
+    li:  { label: '市里（500 m）', f: 500 }
+  } },
+  fuel: { kind: 'fuel', base: 'l100', table: {
+    l100:   { label: '升每百公里 L/100km', to: function(x){ return x; },        from: function(x){ return x; } },
+    kml:    { label: '千米每升 km/L',      to: function(x){ return 100 / x; },  from: function(x){ return 100 / x; } },
+    mpgus:  { label: '英里每美制加仑 mpg (US)',  to: function(x){ return 100 / (x * 1.609344 / 3.785411784); }, from: function(x){ return (100 / x) * (3.785411784 / 1.609344); } },
+    mpgimp: { label: '英里每英制加仑 mpg (imp)', to: function(x){ return 100 / (x * 1.609344 / 4.54609); },     from: function(x){ return (100 / x) * (4.54609 / 1.609344); } }
+  } }
+};
+
+const UI = {
+  vol:  { in: 'in-vol',  from: 'from-vol',  to: 'to-vol',  out: 'out-vol',  err: 'err-vol',  tbl: 'tbl-vol',  dfrom: 'galus', dto: 'l' },
+  dist: { in: 'in-dist', from: 'from-dist', to: 'to-dist', out: 'out-dist', err: 'err-dist', tbl: 'tbl-dist', dfrom: 'mi',  dto: 'km' },
+  fuel: { in: 'in-fuel', from: 'from-fuel', to: 'to-fuel', out: 'out-fuel', err: 'err-fuel', tbl: 'tbl-fuel', dfrom: 'mpgus', dto: 'l100' }
+};
+
+function parseNum(s){
+  const t = String(s).trim();
+  if (t === '') return null;
+  if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(t)) return null;
+  const v = Number(t);
+  return Number.isFinite(v) ? v : null;
+}
+
+/* 显示口径：至少保留 6 位有效数字，最多 12 位有效数字，并去掉多余的小数尾零。 */
+function fmt(v){
+  if (!Number.isFinite(v)) return '—';
+  if (v === 0) return '0';
+  return Number(v.toPrecision(12)).toString();
+}
+
+function convert(sys, value, from, to){
+  const g = UNITS[sys];
+  if (!g || !g.table[from] || !g.table[to]) return null;
+  if (value === null || !Number.isFinite(value)) return null;
+  if (g.kind === 'fuel') {
+    if (value === 0) return null;
+    const b = g.table[from].to(value);
+    if (!Number.isFinite(b)) return null;
+    const r = g.table[to].from(b);
+    return Number.isFinite(r) ? r : null;
+  }
+  return value * g.table[from].f / g.table[to].f;
+}
+
+function rowValue(sys, v, k){
+  const g = UNITS[sys];
+  if (g.kind === 'fuel') {
+    if (v === 0) return null;
+    const r = g.table[k].from(g.table[k].to(v));
+    return Number.isFinite(r) ? r : null;
+  }
+  return v * g.table[k].f;
+}
+
+function render(sys){
+  const ui = UI[sys], g = UNITS[sys];
+  const inEl = document.getElementById(ui.in);
+  const fromEl = document.getElementById(ui.from);
+  const toEl = document.getElementById(ui.to);
+  const outEl = document.getElementById(ui.out);
+  const errEl = document.getElementById(ui.err);
+  const tblEl = document.getElementById(ui.tbl);
+  const v = parseNum(inEl.value);
+  if (v === null) {
+    errEl.textContent = '输入无效：请填写一个有限数字（可用负号、小数点或 1.2e3 写法）。';
+    outEl.textContent = '';
+    tblEl.innerHTML = '';
+    return;
+  }
+  if (g.kind === 'fuel' && v === 0) {
+    errEl.textContent = '油耗数值需大于 0：这些口径是比值，0 会除零。';
+    outEl.textContent = '';
+    tblEl.innerHTML = '';
+    return;
+  }
+  errEl.textContent = '';
+  const r = convert(sys, v, fromEl.value, toEl.value);
+  outEl.innerHTML = fmt(v) + ' ' + g.table[fromEl.value].label + ' = <strong>' + fmt(r) + '</strong> ' + g.table[toEl.value].label;
+  let html = '<thead><tr><th>同值其它单位</th><th>数量</th></tr></thead><tbody>';
+  for (const k in g.table) {
+    if (k === toEl.value) continue;
+    const mark = (k === fromEl.value) ? ' class="cur"' : '';
+    html += '<tr' + mark + '><td>' + g.table[k].label + '</td><td class="num">' + fmt(rowValue(sys, v, k)) + '</td></tr>';
+  }
+  html += '</tbody>';
+  tblEl.innerHTML = html;
+}
+
+function init(sys){
+  const ui = UI[sys], g = UNITS[sys];
+  const fromEl = document.getElementById(ui.from), toEl = document.getElementById(ui.to);
+  for (const k in g.table) {
+    fromEl.appendChild(new Option(g.table[k].label, k));
+    toEl.appendChild(new Option(g.table[k].label, k));
+  }
+  fromEl.value = ui.dfrom;
+  toEl.value = ui.dto;
+  document.getElementById(ui.in).addEventListener('input', function(){ render(sys); });
+  fromEl.addEventListener('change', function(){ render(sys); });
+  toEl.addEventListener('change', function(){ render(sys); });
+  render(sys);
+}
+
+window.convert = convert;
+window.fmt = fmt;
+window.render = render;
+init('vol'); init('dist'); init('fuel');
+</script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"体积容积换算工具（含英里公里与油耗口径）","url":"https://danwei.long-one.run/volume.html","description":"体积与容积在线换算：升、毫升、立方米、立方厘米、立方英尺、美制加仑、英制加仑、美制杯与汤匙；同时提供英里与公里、海里的换算，并说明美制mpg、英制mpg与每百公里升数三种油耗口径的差异和换算方法，系数采用国际精确定义。","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"单位换算首页","item":"https://danwei.long-one.run/"},{"@type":"ListItem","position":2,"name":"体积容积与英里公里换算","item":"https://danwei.long-one.run/volume.html"}]}
+</script>
+</body>
+</html>
