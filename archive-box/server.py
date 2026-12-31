@@ -12,6 +12,10 @@ MAX = 5 * 1024 * 1024
 def db_init():
     c = sqlite3.connect(DB)
     c.execute('CREATE TABLE IF NOT EXISTS docs(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, date TEXT, ext TEXT, bytes INTEGER, path TEXT)')
+    try:
+        c.execute('ALTER TABLE docs ADD COLUMN hash TEXT')
+    except Exception:
+        pass
     c.execute('CREATE VIRTUAL TABLE IF NOT EXISTS docs_fts USING fts5(name, text, content=docs, content_rowid=id)')
     c.commit()
     return c
