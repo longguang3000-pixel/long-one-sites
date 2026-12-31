@@ -141,7 +141,8 @@ class H(BaseHTTPRequestHandler):
             rows = db().execute('SELECT id, customer, phone, service, slot, day, status, note FROM bookings '
                                 'WHERE day >= ? AND day <= ? ORDER BY day, slot',
                                 (monday.isoformat(), sunday.isoformat())).fetchall()
-            body = ('<div class="note">本周共 %d 条预约，占用 %d 个时段。</div>' % (len(rows), len(set((r[5], r[4]) for r in rows))) if rows else '') + (self.table(rows) if rows else '<div class="note">本周没有预约。</div>') + 
+            body = ('<div class="note">本周共 %d 条预约，占用 %d 个时段。</div>' % (len(rows), len(set((r[5], r[4]) for r in rows))) if rows else '') + (self.table(rows) if rows else '<div class="note">本周没有预约。</div>') + '<p class="mono">本周区间 '
+            body += monday.isoformat() + ' 至 ' + sunday.isoformat()
             body += ' · <a href="/week">本周</a><a href="/search?customer=%E5%BC%A0">查客户</a> · <a href="/day">今日</a></p>'
             return self.send(200, page('本周排期', '本周 ' + monday.isoformat() + ' 到 ' + sunday.isoformat()
                                        + ' 的预约、时段与到店状态。', body, 'https://dianzhang.long-one.run/week'))
