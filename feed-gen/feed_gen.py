@@ -68,9 +68,34 @@ def atom_feed(title, subtitle, feed_url, updated, entries):
 
 def refresh_banner():
     st = json.load(open(WATCH_STATE, encoding='utf-8'))
+    wd = json.load(open(WATCH_STATE2, encoding='utf-8'))
     changes = st.get('changes', [])
-    latest = changes[-1]['name'] if changes else '还没有改动记录'
-    txt = '今天记录到 ' + str(len(changes)) + ' 条改动，最新一条来自「' + latest + '」'
+    bits = ['今天记录到 ' + str(len(changes)) + ' 条改动']
+    try:
+        b = json.load(open('/srv/banshi/checks.json', encoding='utf-8'))
+        checks = b.get('checks', [])
+        total = sum(len(c.get('sources', [])) for c in checks)
+        good = sum(1 for c in checks for s in c.get('sources', []) if s.get('ok'))
+        bits.append('办事来源 ' + str(good) + '/' + str(total) + ' 可达')
+    except Exception:
+        pass
+    try:
+        e = json.load(open('/srv/ershou/checks.json', encoding='utf-8'))
+        items = e.get('checks', [])
+        alive = sum(1 for c in items if c.get('alive'))
+        bits.append('挂牌链接 ' + str(alive) + '/' + str(len(items)) + ' 存活')
+    except Exception:
+        pass
+    try:
+        certs = [c for c in wd.get('certs', []) if c.get('status') == 'ok']
+        if certs:
+            bits.append('已签证书剩余最少 ' + str(min(c.get('days_left', 999) for c in certs)) + ' 天')
+        pending = sum(1 for c in wd.get('certs', []) if c.get('status') == 'pending')
+        if pending:
+            bits.append('待签 ' + str(pending) + ' 张')
+    except Exception:
+        pass
+    txt = ' · '.join(bits)
     t = open(HUB, encoding='utf-8').read()
     if '.today{' not in t:
         t = re.sub(r'\n</style>',
@@ -83,6 +108,27 @@ def refresh_banner():
         t = re.sub(r'(<p class="sub">)', lambda m: banner + '\n  ' + m.group(1), t, count=1)
     open(HUB, 'w', encoding='utf-8').write(t)
     return txt
+
+
+def refresh_run_banners():
+    out = []
+    for path, state_path, label in [('/srv/jiankong/changes.html', WATCH_STATE, '抓取'),
+                                    ('/srv/shouwei/alerts.html', WATCH_STATE2, '检查')]:
+        try:
+            st = json.load(open(state_path, encoding='utf-8'))
+        except Exception:
+            continue
+        run_at = st.get('run_at', '')[:16].replace('T', ' ')
+        txt = '最近一次' + label + ' ' + run_at
+        t = open(path, encoding='utf-8').read()
+        banner = '<div class="note run-banner">' + txt + '</div>'
+        if 'run-banner' in t:
+            t = re.sub(r'<div class="note run-banner">.*?</div>', lambda m, b=banner: b, t, count=1, flags=re.S)
+        else:
+            t = re.sub(r'(<p class="sub">)', lambda m, b=banner: m.group(1) + '\n' + b, t, count=1)
+        open(path, 'w', encoding='utf-8').write(t)
+        out.append(path + ': ' + txt)
+    return out
 
 
 def refresh_check_banners():
@@ -165,5 +211,5 @@ def build_alerts_feed():
 
 print('changes feed entries:', build_changes_feed(), '| alerts feed entries:', build_alerts_feed(),
       '| hub cards stamped:', refresh_hub(), '| banner:', refresh_banner())
-for line in refresh_check_banners():
+for line in refresh_check_banners() + refresh_run_banners():
     print(line)

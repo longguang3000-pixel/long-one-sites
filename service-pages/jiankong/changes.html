@@ -8,16 +8,136 @@
 <link rel="canonical" href="https://jiankong.long-one.run/">
 <meta property="og:title" content="变更时间线">
 <meta property="og:description" content="每次改动的原文 URL、抓取时间、新增与删除行，逐行可核对。">
+            '<link rel="alternate" type="application/atom+xml" title="RSS" href="/feed.xml">
+'
 <link rel="icon" href="/favicon.png" type="image/png">
 <style>body{font-family:system-ui,sans-serif;margin:0;color:#1a2230;background:#f7f9fb;line-height:1.7}.nav{background:#0f1720;color:#e8eef5;padding:14px 22px}.nav a{color:#9fb3c8;text-decoration:none;margin-right:14px;font-size:14px}main{max-width:900px;margin:28px auto;padding:0 22px}h1{font-size:30px;margin:0 0 8px}.sub{color:#5a6a7d;font-size:17px;margin:0 0 22px}table{width:100%;border-collapse:collapse;background:#fff;font-size:15px}th,td{padding:9px 12px;border-bottom:1px solid #dde5ee;text-align:left}.ok{color:#1f6b46}.failed{color:#9a3b3b}.changed{color:#8a5b22;font-weight:600}.note{background:#fff;border-left:4px solid #3b82f6;padding:12px 16px;font-size:15px;color:#39485c;margin:18px 0}pre{background:#0f1720;color:#dbe6f1;padding:12px;font-size:13px;overflow:auto;white-space:pre-wrap}footer{margin-top:34px;font-size:14px;color:#6b7a8d}</style>
 </head>
 <body>
-<div class="nav"><a href="https://long-one.run/">站点目录</a><a href="/changes.html">变更时间线</a><a href="https://github.com/longguang3000-pixel/long-one-sites">源码仓库</a></div>
+<div class="nav"><a href="https://long-one.run/">站点目录</a><a href="/feed.xml">RSS</a><a href="/changes.html">变更时间线</a><a href="https://github.com/longguang3000-pixel/long-one-sites">源码仓库</a></div>
 <main>
 <h1>变更时间线</h1>
-<p class="sub">每次改动的原文 URL、抓取时间、新增与删除行，逐行可核对。</p>
+<p class="sub">
+<div class="note run-banner">最近一次抓取 2027-01-01 00:03</div>每次改动的原文 URL、抓取时间、新增与删除行，逐行可核对。</p>
+<h2 id="svc-shouwei">2027-01-01 — 值守面板（告警与证书剩余）</h2><p>抓取时间 2027-01-01T00:03:05 · 原文 <a href="http://127.0.0.1/">http://127.0.0.1/</a> · 上次快照 2026-12-31 · 新增 3 行 / 删除 3 行</p><pre>--- 2026-12-31
++++ 2027-01-01
+@@ -1,4 +1,4 @@
+ 值守 Watchdog｜shouwei.long-one.run
+-站点目录  告警  源码仓库
+-值守 Watchdog  域名到期、TLS 证书剩余、站点可用性、服务与定时任务状态，每天自动检查并留档。  存在理由：到期、宕机、定时任务停掉这类事必须有人盯着；这个站替你跑，出问题靠通知找你，而不是你去搜。  域名到期    域名  到期  状态    long-one.run  2027-10-15T11:23:03.412Z   ok     TLS 证书剩余天数    主机  到期  剩余    long-one.run  2027-03-13   71 天     kingkong.long-one.run  2027-03-13   71 天     longone.long-one.run  2027-03-06   64 天     gesui.long-one.run  2027-03-29   87 天     fangdai.long-one.run  2027-03-29   87 天     devtools.long-one.run  2027-03-29   87 天     danwei.long-one.run  2027-03-30   88 天     zishu.long-one.run  2027-03-30   88 天     riqi.long-one.run  2027-03-30   88 天     jiankong.long-one.run  —   待上线（DNS/证书未接）     cesuo.long-one.run  —   待上线（DNS/证书未接）     banshi.long-one.run  —   待上线（DNS/证书未接）     shouwei.long-one.run  —   待上线（DNS/证书未接）     ershou.long-one.run  —   待上线（DNS/证书未接）     archive.long-one.run  —   待上线（DNS/证书未接）     dianzhang.long-one.run  —   待上线（DNS/证书未接）     可用性    地址  状态码  DNS    https://long-one.run/   200   已解析    https://kingkong.long-one.run/   200   已解析    https://longone.long-one.run/   200   已解析    https://gesui.long-one.run/   200   已解析    https://fangdai.long-one.run/   200   已解析    https://devtools.long-one.run/   200   已解析    https://danwei.long-one.run/   200   已解析    https://zishu.long-one.run/   200   已解析    https://riqi.long-one.run/   200   已解析    http://jiankong.long-one.run/   200   待填（本机可达）    http://cesuo.long-one.run/   200   待填（本机可达）    http://banshi.long-one.run/   200   待填（本机可达）    http://shouwei.long-one.run/   200   待填（本机可达）    http://ershou.long-one.run/   200   待填（本机可达）    http://archive.long-one.run/   200   待填（本机可达）    http://dianzhang.long-one.run/   200   待填（本机可达）    服务与定时任务    项目  状态    nginx   active     excelbot   active     cron watch.py   installed     cron check.py   installed     certbot.timer   present     监控最近运行   2026-12-31T18:36:24
+-shouwei.long-one.run · 检查时间 2026-12-31T22:10:46 ·  站点目录
++站点目录  RSS  告警  源码仓库
++值守 Watchdog  域名到期、TLS 证书剩余、站点可用性、服务与定时任务状态，每天自动检查并留档。  存在理由：到期、宕机、定时任务停掉这类事必须有人盯着；这个站替你跑，出问题靠通知找你，而不是你去搜。  域名到期    域名  到期  状态    long-one.run  2027-10-15T11:23:03.412Z   ok     TLS 证书剩余天数    主机  到期  剩余    long-one.run  2027-03-13   71 天     kingkong.long-one.run  2027-03-13   71 天     longone.long-one.run  2027-03-06   64 天     gesui.long-one.run  2027-03-29   87 天     fangdai.long-one.run  2027-03-29   87 天     devtools.long-one.run  2027-03-29   87 天     danwei.long-one.run  2027-03-30   88 天     zishu.long-one.run  2027-03-30   88 天     riqi.long-one.run  2027-03-30   88 天     jiankong.long-one.run  —   待上线（DNS/证书未接）     cesuo.long-one.run  —   待上线（DNS/证书未接）     banshi.long-one.run  —   待上线（DNS/证书未接）     shouwei.long-one.run  —   待上线（DNS/证书未接）     ershou.long-one.run  —   待上线（DNS/证书未接）     archive.long-one.run  —   待上线（DNS/证书未接）     dianzhang.long-one.run  —   待上线（DNS/证书未接）     DNS 归属  域名 NS：ns4.wixdns.net、ns5.wixdns.net；七个服务站子域还没有 A 记录，所以外部访问不到，本机用 Host 头可以访问。加上 A 记录指向这台服务器后，值守会把它们的证书剩余天数列出来。  可用性    地址  状态码  DNS    https://long-one.run/   200   已解析    https://kingkong.long-one.run/   200   已解析    https://longone.long-one.run/   200   已解析    https://gesui.long-one.run/   200   已解析    https://fangdai.long-one.run/   200   已解析    https://devtools.long-one.run/   200   已解析    https://danwei.long-one.run/   200   已解析    https://zishu.long-one.run/   200   已解析    https://riqi.long-one.run/   200   已解析    http://jiankong.long-one.run/   200   NXDOMAIN（本机可达）    http://cesuo.long-one.run/   200   NXDOMAIN（本机可达）    http://banshi.long-one.run/   200   NXDOMAIN（本机可达）    http://shouwei.long-one.run/   200   NXDOMAIN（本机可达）    http://ershou.long-one.run/   200   NXDOMAIN（本机可达）    http://archive.long-one.run/   200   NXDOMAIN（本机可达）    http://dianzhang.long-one.run/   200   NXDOMAIN（本机可达）    服务与定时任务    项目  状态    nginx   active     excelbot   active     cron watch.py   installed     cron check.py   installed     certbot.timer   present     监控最近运行   2026-12-31T22:43:07
++shouwei.long-one.run · 检查时间 2026-12-31T23:54:32 ·  站点目录  RSS</pre>
+<h2 id="svc-cesuo">2027-01-01 — 实测数据页（每天数字变化）</h2><p>抓取时间 2027-01-01T00:03:05 · 原文 <a href="http://127.0.0.1/">http://127.0.0.1/</a> · 上次快照 2026-12-31 · 新增 2 行 / 删除 2 行</p><pre>--- 2026-12-31
++++ 2027-01-01
+@@ -1,4 +1,4 @@
+ 实测数据 ProbeSet｜cesuo.long-one.run
+ 站点目录  原始数据  测量方法  源码仓库
+-实测数据 ProbeSet  每个数字都在本机跑出来：DNS 解析、TLS 握手、响应耗时、gzip 压缩比、并发吞吐。  存在理由：这些数字是这台机器上跑出来的，带运行时间、方法和原始 JSON；不引用别人的结论，别人也没法替你跑。  DNS 解析耗时    主机  毫秒    long-one.run  3.54    kingkong.long-one.run  1.5    longone.long-one.run  2.61    gesui.long-one.run  1.16    fangdai.long-one.run  2.54    devtools.long-one.run  2.67    danwei.long-one.run  1.25    zishu.long-one.run  2.38    riqi.long-one.run  1.37    TLS 握手耗时（含版本与套件）    主机  毫秒  版本  套件    long-one.run  27.02  TLSv1.3  TLS_AES_256_GCM_SHA384    kingkong.long-one.run  25.69  TLSv1.3  TLS_AES_256_GCM_SHA384    longone.long-one.run  25.81  TLSv1.3  TLS_AES_256_GCM_SHA384    gesui.long-one.run  27.81  TLSv1.3  TLS_AES_256_GCM_SHA384    fangdai.long-one.run  27.5  TLSv1.3  TLS_AES_256_GCM_SHA384    devtools.long-one.run  27.22  TLSv1.3  TLS_AES_256_GCM_SHA384    danwei.long-one.run  26.88  TLSv1.3  TLS_AES_256_GCM_SHA384    zishu.long-one.run  27.19  TLSv1.3  TLS_AES_256_GCM_SHA384    riqi.long-one.run  26.88  TLSv1.3  TLS_AES_256_GCM_SHA384    首页响应耗时    地址  毫秒  字节  压缩    https://long-one.run/  5.97  8043  none    https://kingkong.long-one.run/  4.15  16063  none    https://longone.long-one.run/  5.66  76649  none    https://gesui.long-one.run/  6.86  19743  none    https://fangdai.long-one.run/  6.65  14821  none    https://devtools.long-one.run/  5.93  10634  none    https://danwei.long-one.run/  9.38  13509  none    https://zishu.long-one.run/  14.47  18174  none    https://riqi.long-one.run/  5.4  15985  none    http://jiankong.long-one.run/  23.71  5491  none    http://cesuo.long-one.run/  0.51  7468  none    http://banshi.long-one.run/  0.47  10103  none    http://shouwei.long-one.run/  0.48  6369  none    http://ershou.long-one.run/  0.48  4385  none    http://archive.long-one.run/  3.13  3305  none    http://dianzhang.long-one.run/  1.74  7792  none    gzip 压缩比    主机  未压缩  压缩后  比值    long-one.run  8043  3456  0.43    kingkong.long-one.run  16063  6125  0.381    longone.long-one.run  76649  24230  0.316    gesui.long-one.run  19743  6957  0.352    fangdai.long-one.run  14821  5237  0.353    devtools.long-one.run  10634  3621  0.341    danwei.long-one.run  13509  4751  0.352    zishu.long-one.run  18174  6523  0.359    riqi.long-one.run  15985  5766  0.361    jiankong.long-one.run  5491  2150  0.392    cesuo.long-one.run  7468  2371  0.317    banshi.long-one.run  10103  3597  0.356    shouwei.long-one.run  6369  1803  0.283    ershou.long-one.run  4385  1915  0.437    archive.long-one.run  3305  1572  0.476    dianzhang.long-one.run  7792  2268  0.291    并发吞吐（16 线程）    地址  请求数  成功  秒  每秒请求    https://long-one.run/  80  80  0.18  446.6    https://longone.long-one.run/  80  80  0.22  356.2    http://jiankong.long-one.run/  40  40  0.02  2146.8    http://cesuo.long-one.run/  40  40  0.02  2230.6    http://banshi.long-one.run/  40  40  0.02  2024.9    http://shouwei.long-one.run/  40  40  0.02  2167.8    http://ershou.long-one.run/  40  40  0.02  2474.6    http://archive.long-one.run/  40  40  0.04  1097.6    http://dianzhang.long-one.run/  40  40  1.06  37.8
+-运行时间 2026-12-31T22:22:54 ·  raw.json  ·  站点目录
++实测数据 ProbeSet  每个数字都在本机跑出来：DNS 解析、TLS 握手、响应耗时、gzip 压缩比、并发吞吐。  存在理由：这些数字是这台机器上跑出来的，带运行时间、方法和原始 JSON；不引用别人的结论，别人也没法替你跑。  DNS 解析耗时    主机  毫秒    long-one.run  4.39    kingkong.long-one.run  4.56    longone.long-one.run  2.42    gesui.long-one.run  3.01    fangdai.long-one.run  4.94    devtools.long-one.run  9.43    danwei.long-one.run  4.43    zishu.long-one.run  4.14    riqi.long-one.run  3.98    jiankong.long-one.run   未通过     cesuo.long-one.run   未通过     banshi.long-one.run   未通过     shouwei.long-one.run   未通过     ershou.long-one.run   未通过     archive.long-one.run   未通过     dianzhang.long-one.run   未通过     TLS 握手耗时（含版本与套件）    主机  毫秒  版本  套件    long-one.run  26.63  TLSv1.3  TLS_AES_256_GCM_SHA384    kingkong.long-one.run  25.85  TLSv1.3  TLS_AES_256_GCM_SHA384    longone.long-one.run  26.24  TLSv1.3  TLS_AES_256_GCM_SHA384    gesui.long-one.run  27.21  TLSv1.3  TLS_AES_256_GCM_SHA384    fangdai.long-one.run  27.99  TLSv1.3  TLS_AES_256_GCM_SHA384    devtools.long-one.run  30.17  TLSv1.3  TLS_AES_256_GCM_SHA384    danwei.long-one.run  27.94  TLSv1.3  TLS_AES_256_GCM_SHA384    zishu.long-one.run  27.59  TLSv1.3  TLS_AES_256_GCM_SHA384    riqi.long-one.run  27.35  TLSv1.3  TLS_AES_256_GCM_SHA384    延迟分布（每站 20 次采样）    地址  最小  P50  P95  最大    https://long-one.run/  7.36 ms  7.86 ms  9.9 ms  9.9 ms    https://longone.long-one.run/  8.08 ms  9.46 ms  12.14 ms  12.14 ms    http://127.0.0.1/  0.27 ms  0.38 ms  0.62 ms  0.62 ms    http://127.0.0.1/  0.27 ms  0.36 ms  0.44 ms  0.44 ms    http://127.0.0.1/  0.27 ms  0.38 ms  0.46 ms  0.46 ms    http://127.0.0.1/  0.26 ms  0.27 ms  0.29 ms  0.29 ms    http://127.0.0.1/  0.25 ms  0.27 ms  0.41 ms  0.41 ms    http://127.0.0.1/  1.06 ms  1.16 ms  1.51 ms  1.51 ms    http://127.0.0.1/  1.18 ms  1.33 ms  1.53 ms  1.53 ms    首页响应耗时    地址  毫秒  字节  压缩    https://long-one.run/  7.24  8812  none    https://kingkong.long-one.run/  8.35  16063  none    https://longone.long-one.run/  8.0  76649  none    https://gesui.long-one.run/  11.31  19743  none    https://fangdai.long-one.run/  9.01  14821  none    https://devtools.long-one.run/  9.0  10634  none    https://danwei.long-one.run/  6.38  13509  none    https://zishu.long-one.run/  10.75  18174  none    https://riqi.long-one.run/  8.8  15985  none    http://jiankong.long-one.run/  22.16  5664  none    http://cesuo.long-one.run/  0.35  8523  none    http://banshi.long-one.run/  0.31  10103  none    http://shouwei.long-one.run/  0.3  6721  none    http://ershou.long-one.run/  0.29  4469  none    http://archive.long-one.run/  1.69  3396  none    http://dianzhang.long-one.run/  1.61  8301  none    gzip 压缩比    主机  未压缩  压缩后  比值    long-one.run  8812  3718  0.422    kingkong.long-one.run  16063  6125  0.381    longone.long-one.run  76649  24230  0.316    gesui.long-one.run  19743  6957  0.352    fangdai.long-one.run  14821  5237  0.353    devtools.long-one.run  10634  3621  0.341    danwei.long-one.run  13509  4751  0.352    zishu.long-one.run  18174  6523  0.359    riqi.long-one.run  15985  5766  0.361    jiankong.long-one.run  5664  2017  0.356    cesuo.long-one.run  8523  2573  0.302    banshi.long-one.run  10103  3597  0.356    shouwei.long-one.run  6721  2013  0.3    ershou.long-one.run  4469  1966  0.44    archive.long-one.run  3396  1621  0.477    dianzhang.long-one.run  8301  2340  0.282    并发吞吐（16 线程）    地址  请求数  成功  秒  每秒请求    https://long-one.run/  80  80  0.17  476.1    https://longone.long-one.run/  80  80  0.21  373.9    http://jiankong.long-one.run/  40  40  0.02  2122.4    http://cesuo.long-one.run/  40  40  0.02  2188.8    http://banshi.long-one.run/  40  40  0.02  2608.6    http://shouwei.long-one.run/  40  40  0.02  2576.5    http://ershou.long-one.run/  40  40  0.02  2531.8    http://archive.long-one.run/  40  40  0.04  1117.0    http://dianzhang.long-one.run/  40  40  0.05  785.1
++运行时间 2026-12-31T23:54:32 ·  raw.json  ·  站点目录</pre>
+<h2 id="self-hub">2027-01-01 — 本站目录页（机制自测）</h2><p>抓取时间 2027-01-01T00:03:05 · 原文 <a href="https://long-one.run/">https://long-one.run/</a> · 上次快照 2026-12-31 · 新增 8 行 / 删除 7 行</p><pre>--- 2026-12-31
++++ 2027-01-01
+@@ -1,5 +1,6 @@
+ long-one.run · 站点目录
+ long-one.run · 站点目录
++今天记录到 5 条改动，最新一条来自「本站目录页（机制自测）」
+ 同一台服务器上跑的十五个站点：八个工具站（简历工坊、公式精灵、个税、房贷、开发者小工具、单位换算、字数统计、日期计算），七个每天在跑的服务站（变更监控、实测数据、值守、归档柜、店长台账、办事清单、二手追踪）。
+ 工具站
+ ResumeForge 简历工坊  在线简历编辑器：引导式填写、6 套单栏 ATS 模板、实时预览，粘贴现有简历可打分，导出 PDF / DOCX / JSON / PNG。免费，无注册。
+@@ -11,11 +12,11 @@
+ 字数统计 WordCount  中文字数、英文词数、字符数、行数与段落数分开统计，附拆分去重、全角半角转换和常见平台字数上限对照。
+ 日期计算 DateCalc  两个日期相差天数、往后 N 天是哪一天、区间内工作日数（可扣除节假日），以及年龄与下一个生日倒计时。
+ 服务站（每天在跑）
+-变更监控 WatchChanges  盯住十个会变的页面：nginx 安全公告、Node 漏洞、OpenSSL 新闻、Debian 安全跟踪、CISA KEV、国务院与税务总局政策、央行公告、Firefox 发布，以及本站目录；每天抓取一次，有改动就留 diff 时间线。
+-实测数据 ProbeSet  本机跑出来的性能数据：DNS 解析耗时、TLS 握手耗时与套件、首页响应、gzip 压缩比、16 线程并发吞吐，带运行时间与原始 JSON。
+-值守 Watchdog  域名到期日、九张证书剩余天数、站点可用性、服务与定时任务状态，异常写进告警页；每天定时跑一次。
+-归档柜 ArchiveBox  把聊天记录、导出文件、文档放进来，在本机解析成可全文搜索的档案；SQLite FTS5 trigram 分词，中文关键词能命中，数据不经过第三方。
+-店长台账 ShopLedger  小店预约排期：客户、项目、日期、时段写入本机 sqlite，时段冲突会拒绝，状态可改到已确认、到店、完成；收款通道待接入。
+-办事清单 TaskChecklist  把一次办事拆成带来源的步骤：材料、窗口、时限、常见退回原因，条目带最后核验时间。
+-二手追踪 ResaleTrack  自己挂出去的东西的台账：挂牌时间、降价历史、链接存活每天检查一次，卖出后归档。
++变更监控 WatchChanges  盯住十二个会变的页面：nginx 安全公告、Node 漏洞、OpenSSL 新闻、Debian 安全跟踪、CISA KEV、国务院与税务总局政策、央行公告、Firefox 发布，以及本站目录与实测、值守页；每天抓取一次，有改动就留 diff 时间线，并可订阅 RSS。 最近运行 2026-12-31 22:43
++实测数据 ProbeSet  本机跑出来的性能数据：DNS 解析耗时、TLS 握手耗时与套件、首页响应、每站 20 次采样的 P50 与 P95、gzip 压缩比、并发吞吐，带运行时间与原始 JSON。 最近运行 2026-12-31 23:00
++值守 Watchdog  域名到期日、已签证书剩余天数、十五个站点的可用性、服务与定时任务状态，异常写进告警页并可订阅 RSS；每天定时跑一次。 最近运行 2026-12-31 22:43
++归档柜 ArchiveBox  把聊天记录、导出文件、文档放进来，在本机解析成可全文搜索的档案；SQLite FTS5 trigram 分词，中文关键词能命中，数据不经过第三方。 最近运行 2026-12-31 22:43
++店长台账 ShopLedger  小店预约排期：客户、项目、日期、时段写入本机 sqlite，时段冲突会拒绝，状态可改到已确认、到店、完成；台账可整表导出 CSV；收款通道待接入。 最近运行 2026-12-31 22:43
++办事清单 TaskChecklist  把一次办事拆成带来源的步骤：材料、窗口、时限、常见退回原因，条目带最后核验时间。 最近运行 2026-12-31 21:54
++二手追踪 ResaleTrack  自己挂出去的东西的台账：挂牌时间、降价历史、链接存活每天检查一次，卖出后归档。 最近运行 2026-12-31 21:55
+ 部署：nginx + Python / Node，单台服务器。源码： GitHub</pre>
+<h2 id="pbc">2027-01-01 — 人民银行首页（LPR 发布处）</h2><p>抓取时间 2027-01-01T00:03:04 · 原文 <a href="https://www.pbc.gov.cn/">https://www.pbc.gov.cn/</a> · 上次快照 2026-12-31 · 新增 5 行 / 删除 5 行</p><pre>--- 2026-12-31
++++ 2027-01-01
+@@ -42,6 +42,8 @@
+ 金融知识
+ 关于我们
+ 最新更新：
++夯实中央银行法律基础 加快建设金融强国
++全国人民代表大会常务委员会关于修改《中华人民共和国中国人民银行法》的决定
+ 中国人民银行行长潘功胜看望慰问外汇储备经营管理人员
+ 中国人民银行行长潘功胜看望慰问年终决算干部职工
+ 中国人民银行货币政策委员会召开2026年第四季度例会
+@@ -50,8 +52,6 @@
+ 中国人民银行行长潘功胜会见香港金融管理局总裁余伟文
+ 2027年贵金属纪念币项目发行计划
+ 2027年普通纪念币发行计划
+-中国人民银行与哈萨克斯坦国家银行举行中哈合作委员会金融合作分委会第十四次会议
+-中国人民银行副行长宣昌能出席金砖国家财政和央行副手视频会
+ 高级搜索
+ 潘功胜
+ 朱鹤新  曲吉山  宣昌能
+@@ -122,7 +122,7 @@
+ 政府信息公开年报
+ 相关链接
+ |
+-中国人民银行行长潘功胜看望慰问外汇储备经营管理人...
++夯实中央银行法律基础 加快建设金融强国
+ 中国人民银行行长潘功胜会...
+ 中国人民银行和国际货币基...
+ 中国人民银行举行新任局处...
+@@ -133,14 +133,14 @@
+ 3
+ 4
+ 5
++夯实中央银行法律基础 加快建设金...
++全国人民代表大会常务委员会关于修...
+ 中国人民银行行长潘功胜看望慰问外...
+ 中国人民银行行长潘功胜看望慰问年...
+ 中国人民银行货币政策委员会召开20...
+ 中国人民银行有关部门负责人就《储...
+ 中国人民银行行长潘功胜与中国证监...
+ 中国人民银行行长潘功胜会见香港金...
+-2027年贵金属纪念币项目发行计划
+-2027年普通纪念币发行计划
+ •  中俄两国元首互致新年贺电
+ •  新年戏曲晚会在京举行 习近平等出席观看
+ •  李强签署国务院令 公布《中华人民共和国反间谍法实施条例...</pre>
+<h2 id="cisa-kev">2027-01-01 — CISA 已知被利用漏洞目录</h2><p>抓取时间 2027-01-01T00:03:02 · 原文 <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">https://www.cisa.gov/known-exploited-vulnerabilities-catalog</a> · 上次快照 2026-12-31 · 新增 2 行 / 删除 2 行</p><pre>--- 2026-12-31
++++ 2027-01-01
+@@ -460,7 +460,7 @@
+ 2027-01-13
+ Action:  Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#039;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.
+ Additional Notes
+-https://www.papercut.com/kb/Main/security-bulletin-dec-2026/  ; BOD 26-04:  https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk  ; Forensics Triage Requirements:  https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk  ;  https://nvd.nist.gov/vuln/detail/CVE-2026-160616
++https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/  ; BOD 26-04:  https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk  ; Forensics Triage Requirements:  https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk  ;  https://nvd.nist.gov/vuln/detail/CVE-2026-160616
+ PaperCut | PaperCut NG/MF
+ CVE-2026-94182
+ PaperCut NG/MF Weak Authentication Vulnerability:          PaperCut NG/MF contains a weak authentication vulnerability in its Release Station XML-RPC functionality that can allow an unauthenticated remote attacker to obtain a valid authentication token and access protected application functionality.
+@@ -476,7 +476,7 @@
+ 2027-01-02
+ Action:  Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#039;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.
+ Additional Notes
+-https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/  ; BOD 26-04:  https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk  ; Forensics Triage Requirements:  https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk  ;  https://nvd.nist.gov/vuln/detail/CVE-2026-94182
++https://www.papercut.com/kb/Main/security-bulletin-dec-2026/  ; BOD 26-04:  https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk  ; Forensics Triage Requirements:  https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk  ;  https://nvd.nist.gov/vuln/detail/CVE-2026-94182
+ Trellix | Trellix HX Console
+ CVE-2026-107101
+ Trellix HX Console Authentication Bypass by Spoofing Vulnerability:          Trellix HX Console contains an authentication bypass by spoofing vulnerability caused by improper Host header validation. An unauthenticated remote attacker can inject a crafted Host header to bypass authentication and gain access to protected information. This vulnerability can be chained with CVE-2026-107105 and CVE-2026-13403.</pre>
+<h2 id="self-hub">2026-12-31 — 本站目录页（机制自测）</h2><p>抓取时间 2026-12-31T22:43:07 · 原文 <a href="https://long-one.run/">https://long-one.run/</a> · 上次快照 2026-12-31 · 新增 0 行 / 删除 0 行</p><pre></pre>
+<h2 id="pbc">2026-12-31 — 人民银行首页（LPR 发布处）</h2><p>抓取时间 2026-12-31T22:43:06 · 原文 <a href="https://www.pbc.gov.cn/">https://www.pbc.gov.cn/</a> · 上次快照 2026-12-31 · 新增 0 行 / 删除 0 行</p><pre></pre>
+<h2 id="chinatax">2026-12-31 — 税务总局首页</h2><p>抓取时间 2026-12-31T22:43:05 · 原文 <a href="https://www.chinatax.gov.cn/">https://www.chinatax.gov.cn/</a> · 上次快照 2026-12-31 · 新增 0 行 / 删除 0 行</p><pre></pre>
+<h2 id="gov-policy">2026-12-31 — 国务院政策频道</h2><p>抓取时间 2026-12-31T22:43:04 · 原文 <a href="https://www.gov.cn/zhengce/">https://www.gov.cn/zhengce/</a> · 上次快照 2026-12-31 · 新增 0 行 / 删除 0 行</p><pre></pre>
 <h2 id="chinatax">2026-12-31 — 税务总局首页</h2><p>抓取时间 2026-12-31T18:36:22 · 原文 <a href="https://www.chinatax.gov.cn/">https://www.chinatax.gov.cn/</a> · 上次快照 2026-12-31 · 新增 0 行 / 删除 0 行</p><pre></pre>
 </main>
-<footer>jiankong.long-one.run · 抓取时间 2026-12-31T18:36:24 · <a href="https://long-one.run/">站点目录</a></footer>
+<footer>jiankong.long-one.run · 抓取时间 2027-01-01T00:03:05 · <a href="https://long-one.run/">站点目录</a><a href="/feed.xml">RSS</a></footer>
 </body>
 </html>
