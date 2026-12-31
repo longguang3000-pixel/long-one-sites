@@ -202,6 +202,8 @@ class H(BaseHTTPRequestHandler):
             text = extract(raw, r[1])
             body = '<div class="note">%s · %s · %s · %d 字节</div><pre class="mono">%s</pre>' % (
                 html.escape(r[0]), r[1], r[2], r[3], html.escape(text[:8000]))
+            body += '<p class="mono"><a href="/">首页</a> · <a href="/browse">按日期浏览</a> · '
+            body += '<a href="/file/%d">原始文件</a> · <a href="/methodology">方法说明</a></p>' % int(rid)
             return self.send(200, page('档案：%s' % r[0], '归档原文内容。', body))
         if path == '/stats.json':
             rows = self.db().execute('SELECT id, name, date, ext, bytes FROM docs ORDER BY id DESC LIMIT 200').fetchall()
