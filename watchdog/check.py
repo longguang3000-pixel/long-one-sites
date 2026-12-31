@@ -101,7 +101,7 @@ if os.path.exists(STATE):
 
 w = whois('long-one.run')
 certs = [cert_end(h) for h in TOOL_HOSTS]
-avail = [http_ok('https://%s/' % h) for h in TOOL_HOSTS]
+avail = [http_ok('https://%s/' % h) for h in TOOL_HOSTS if h not in SERVICE_HOSTS]
 avail += [http_ok_local(h) for h in SERVICE_HOSTS]
 svcs = services()
 
