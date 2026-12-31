@@ -206,8 +206,8 @@ for x in data['latency']:
     body += '<tr><td>%s</td><td>%s ms</td><td>%s ms</td><td>%s ms</td><td>%s ms</td></tr>' % (
         x['url'], td(x['min']), td(x['p50']), td(x['p95']), td(x['max']))
 body += '</table>'
-body += '<h2>首页响应耗时</h2><table><tr><th>地址</th><th>毫秒</th><th>字节</th><th>压缩</th></tr>' + ''.join(
-    '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (x['url'], td(x['ms']), x.get('bytes') or '—', x.get('encoding') or '无')
+body += '<h2>首页响应耗时</h2><table><tr><th>地址</th><th>毫秒</th><th>字节</th><th>压缩</th><th>状态</th></tr>' + ''.join(
+    '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (x['url'], td(x['ms']), x.get('bytes') or '—', x.get('encoding') or '—', x.get('code') or '—')
     for x in data['http']) + '</table>'
 body += '<h2>gzip 压缩比</h2><table><tr><th>主机</th><th>未压缩</th><th>压缩后</th><th>比值</th></tr>' + ''.join(
     '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (g['host'], g['uncompressed'] or '—', g['compressed'] or '—',
