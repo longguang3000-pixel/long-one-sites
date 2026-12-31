@@ -209,8 +209,8 @@ signed = [c for c in certs if c['status'] == 'ok' and c['days_left'] is not None
 if signed:
     avg = round(sum(c['days_left'] for c in signed) / len(signed), 1)
     least = min(signed, key=lambda c: c['days_left'])
-    body += '<div class="note">已签 ' + str(len(signed)) + ' 张证书，平均剩余 ' + str(avg) + ' 天，最少 '
-              str(least['days_left']) + ' 天（' + least['host'] + '）。</div>'
+    body += '<div class="note">已签 ' + str(len(signed)) + ' 张证书，平均剩余 ' + str(avg) + ' 天，最少 ' + str(least['days_left']) + ' 天（' + least['host'] + '）。</div>'
+
 
 for c in certs:
     if c['status'] == 'ok':
