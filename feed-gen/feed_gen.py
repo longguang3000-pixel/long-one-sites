@@ -1,8 +1,44 @@
-import json, datetime, xml.etree.ElementTree as ET
+import json, datetime, re, xml.etree.ElementTree as ET
 
 WATCH_STATE = '/opt/watcher/state.json'
 WATCH_STATE2 = '/opt/watchdog/state.json'
 SITE = 'long-one.run'
+HUB = '/srv/site-hub/index.html'
+HUB_RUNS = {'jiankong': WATCH_STATE, 'cesuo': '/srv/cesuo/raw.json', 'shouwei': WATCH_STATE2,
+            'banshi': '/srv/banshi/checks.json', 'ershou': '/srv/ershou/checks.json'}
+
+
+def stamp_of(path):
+    try:
+        d = json.load(open(path, encoding='utf-8'))
+    except Exception:
+        return ''
+    v = d.get('run_at') or d.get('checked_at') or ''
+    return v[:16].replace('T', ' ')
+
+
+def refresh_hub():
+    lines = open(HUB, encoding='utf-8').read().split('\n')
+    runs = dict(HUB_RUNS)
+    for host in ['archive', 'dianzhang']:
+        runs[host] = WATCH_STATE2
+    touched = 0
+    for host, path in runs.items():
+        stamp = stamp_of(path)
+        if not stamp:
+            continue
+        needle = 'href="https://' + host + '.long-one.run/">'
+        for i, line in enumerate(lines):
+            if needle in line and line.strip().startswith('<div class="item">'):
+                if '最近运行' in line:
+                    lines[i] = re.sub(r'<span class="last">最近运行[^<]*</span>',
+                                      '<span class="last">最近运行 ' + stamp + '</span>', line)
+                else:
+                    lines[i] = line.replace('</p>', '<span class="last">最近运行 ' + stamp + '</span></p>')
+                touched += 1
+                break
+    open(HUB, 'w', encoding='utf-8').write('\n'.join(lines))
+    return touched
 
 
 def atom_feed(title, subtitle, feed_url, updated, entries):
@@ -79,4 +115,5 @@ def build_alerts_feed():
     return len(entries)
 
 
-print('changes feed entries:', build_changes_feed(), '| alerts feed entries:', build_alerts_feed())
+print('changes feed entries:', build_changes_feed(), '| alerts feed entries:', build_alerts_feed(),
+      '| hub cards stamped:', refresh_hub())
