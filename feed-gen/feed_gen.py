@@ -85,6 +85,35 @@ def refresh_banner():
     return txt
 
 
+def refresh_check_banners():
+    lines = []
+    targets = [('banshi', '/srv/banshi/index.html', '办事来源'), ('ershou', '/srv/ershou/index.html', '挂牌链接')]
+    for host, page_path, label in targets:
+        try:
+            d = json.load(open('/srv/%s/checks.json' % host, encoding='utf-8'))
+        except Exception:
+            continue
+        checks = d.get('checks', [])
+        run_at = d.get('run_at', '')[:16].replace('T', ' ')
+        if host == 'banshi':
+            total = sum(len(c.get('sources', [])) for c in checks)
+            good = sum(1 for c in checks for s in c.get('sources', []) if s.get('ok'))
+            txt = '最近核验 ' + run_at + '：' + str(total) + ' 个官方来源里 ' + str(good) + ' 个可达，不可达的会如实标出来。'
+        else:
+            total = len(checks)
+            good = sum(1 for c in checks if c.get('alive'))
+            txt = '最近核验 ' + run_at + '：' + str(total) + ' 条挂牌链接里 ' + str(good) + ' 条还活着。'
+        t = open(page_path, encoding='utf-8').read()
+        banner = '<div class="note verify-banner">' + txt + '</div>'
+        if 'verify-banner' in t:
+            t = re.sub(r'<div class="note verify-banner">.*?</div>', lambda m, b=banner: b, t, count=1, flags=re.S)
+        else:
+            t = re.sub(r'(<p class="sub">)', lambda m, b=banner: m.group(1) + '\n' + b, t, count=1)
+        open(page_path, 'w', encoding='utf-8').write(t)
+        lines.append(host + ' banner: ' + txt)
+    return lines
+
+
 def build_changes_feed():
     st = json.load(open(WATCH_STATE, encoding='utf-8'))
     entries = []
@@ -136,3 +165,5 @@ def build_alerts_feed():
 
 print('changes feed entries:', build_changes_feed(), '| alerts feed entries:', build_alerts_feed(),
       '| hub cards stamped:', refresh_hub(), '| banner:', refresh_banner())
+for line in refresh_check_banners():
+    print(line)
