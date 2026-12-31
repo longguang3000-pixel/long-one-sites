@@ -8,17 +8,13 @@
 <link rel="canonical" href="https://jiankong.long-one.run/">
 <meta property="og:title" content="变更监控 ChangeWatch">
 <meta property="og:description" content="每天抓取政策、利率与安全公告页面，保留原始快照与逐行改动，每条改动带出处和抓取时间。">
-<meta property="og:image" content="https://jiankong.long-one.run/og.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="变更监控页面，十个监控对象的抓取状态与改动时间线">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://jiankong.long-one.run/og.png">
+            '<link rel="alternate" type="application/atom+xml" title="RSS" href="/feed.xml">
+'
 <link rel="icon" href="/favicon.png" type="image/png">
 <style>body{font-family:system-ui,sans-serif;margin:0;color:#1a2230;background:#f7f9fb;line-height:1.7}.nav{background:#0f1720;color:#e8eef5;padding:14px 22px}.nav a{color:#9fb3c8;text-decoration:none;margin-right:14px;font-size:14px}main{max-width:900px;margin:28px auto;padding:0 22px}h1{font-size:30px;margin:0 0 8px}.sub{color:#5a6a7d;font-size:17px;margin:0 0 22px}table{width:100%;border-collapse:collapse;background:#fff;font-size:15px}th,td{padding:9px 12px;border-bottom:1px solid #dde5ee;text-align:left}.ok{color:#1f6b46}.failed{color:#9a3b3b}.changed{color:#8a5b22;font-weight:600}.note{background:#fff;border-left:4px solid #3b82f6;padding:12px 16px;font-size:15px;color:#39485c;margin:18px 0}pre{background:#0f1720;color:#dbe6f1;padding:12px;font-size:13px;overflow:auto;white-space:pre-wrap}footer{margin-top:34px;font-size:14px;color:#6b7a8d}</style>
-<script type="application/ld+json">{"@type": "WebApplication", "name": "变更监控 WatchChanges", "description": "每天抓取十个会变化的公告与政策页面，记录改动并给出 diff 时间线。", "applicationCategory": "UtilityApplication", "operatingSystem": "Web", "url": "https://jiankong.long-one.run/"}</script>
 </head>
 <body>
-<div class="nav"><a href="https://long-one.run/">站点目录</a><a href="/changes.html">变更时间线</a><a href="https://github.com/longguang3000-pixel/long-one-sites">源码仓库</a></div>
+<div class="nav"><a href="https://long-one.run/">站点目录</a><a href="/feed.xml">RSS</a><a href="/changes.html">变更时间线</a><a href="https://github.com/longguang3000-pixel/long-one-sites">源码仓库</a></div>
 <main>
 <h1>变更监控 ChangeWatch</h1>
 <p class="sub">每天抓取政策、利率与安全公告页面，保留原始快照与逐行改动，每条改动带出处和抓取时间。</p>
@@ -27,14 +23,16 @@
 <tr><td>Node.js 漏洞公告</td><td><span class="ok">抓取成功</span></td><td>1</td><td>无改动</td><td><a href="https://nodejs.org/en/blog/vulnerability">https://nodejs.org/en/blog/vulnerability</a></td></tr>
 <tr><td>OpenSSL 新闻与安全通告</td><td><span class="ok">抓取成功</span></td><td>89</td><td>无改动</td><td><a href="https://openssl-library.org/news/">https://openssl-library.org/news/</a></td></tr>
 <tr><td>Debian 安全追踪器</td><td><span class="ok">抓取成功</span></td><td>10</td><td>无改动</td><td><a href="https://security-tracker.debian.org/tracker/">https://security-tracker.debian.org/tracker/</a></td></tr>
-<tr><td>CISA 已知被利用漏洞目录</td><td><span class="ok">抓取成功</span></td><td>793</td><td>无改动</td><td><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">https://www.cisa.gov/known-exploited-vulnerabili</a></td></tr>
+<tr><td>CISA 已知被利用漏洞目录</td><td><span class="ok">抓取成功</span></td><td>793</td><td><span class="changed">有改动</span></td><td><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">https://www.cisa.gov/known-exploited-vulnerabili</a></td></tr>
 <tr><td>国务院政策频道</td><td><span class="ok">抓取成功</span></td><td>121</td><td>无改动</td><td><a href="https://www.gov.cn/zhengce/">https://www.gov.cn/zhengce/</a></td></tr>
-<tr><td>税务总局首页</td><td><span class="ok">抓取成功</span></td><td>263</td><td><span class="changed">有改动</span></td><td><a href="https://www.chinatax.gov.cn/">https://www.chinatax.gov.cn/</a></td></tr>
-<tr><td>人民银行首页（LPR 发布处）</td><td><span class="ok">抓取成功</span></td><td>253</td><td>无改动</td><td><a href="https://www.pbc.gov.cn/">https://www.pbc.gov.cn/</a></td></tr>
+<tr><td>税务总局首页</td><td><span class="ok">抓取成功</span></td><td>263</td><td>无改动</td><td><a href="https://www.chinatax.gov.cn/">https://www.chinatax.gov.cn/</a></td></tr>
+<tr><td>人民银行首页（LPR 发布处）</td><td><span class="ok">抓取成功</span></td><td>253</td><td><span class="changed">有改动</span></td><td><a href="https://www.pbc.gov.cn/">https://www.pbc.gov.cn/</a></td></tr>
 <tr><td>Firefox 版本发布页</td><td><span class="ok">抓取成功</span></td><td>998</td><td>无改动</td><td><a href="https://www.mozilla.org/en-US/firefox/releases/">https://www.mozilla.org/en-US/firefox/releases/</a></td></tr>
-<tr><td>本站目录页（机制自测）</td><td><span class="ok">抓取成功</span></td><td>13</td><td>无改动</td><td><a href="https://long-one.run/">https://long-one.run/</a></td></tr>
-</table><h2>最近改动</h2><ul><li>2026-12-31 <a href="/changes.html#chinatax">税务总局首页</a>（+0 / -0 行）</li></ul>
+<tr><td>本站目录页（机制自测）</td><td><span class="ok">抓取成功</span></td><td>22</td><td><span class="changed">有改动</span></td><td><a href="https://long-one.run/">https://long-one.run/</a></td></tr>
+<tr><td>实测数据页（每天数字变化）</td><td><span class="ok">抓取成功</span></td><td>4</td><td><span class="changed">有改动</span></td><td><a href="http://127.0.0.1/">http://127.0.0.1/</a></td></tr>
+<tr><td>值守面板（告警与证书剩余）</td><td><span class="ok">抓取成功</span></td><td>4</td><td><span class="changed">有改动</span></td><td><a href="http://127.0.0.1/">http://127.0.0.1/</a></td></tr>
+</table><h2>最近改动</h2><ul><li>2026-12-31 <a href="/changes.html#chinatax">税务总局首页</a>（+0 / -0 行）</li><li>2026-12-31 <a href="/changes.html#gov-policy">国务院政策频道</a>（+0 / -0 行）</li><li>2026-12-31 <a href="/changes.html#chinatax">税务总局首页</a>（+0 / -0 行）</li><li>2026-12-31 <a href="/changes.html#pbc">人民银行首页（LPR 发布处）</a>（+0 / -0 行）</li><li>2026-12-31 <a href="/changes.html#self-hub">本站目录页（机制自测）</a>（+0 / -0 行）</li><li>2027-01-01 <a href="/changes.html#cisa-kev">CISA 已知被利用漏洞目录</a>（+2 / -2 行）</li><li>2027-01-01 <a href="/changes.html#pbc">人民银行首页（LPR 发布处）</a>（+5 / -5 行）</li><li>2027-01-01 <a href="/changes.html#self-hub">本站目录页（机制自测）</a>（+8 / -7 行）</li><li>2027-01-01 <a href="/changes.html#svc-cesuo">实测数据页（每天数字变化）</a>（+2 / -2 行）</li><li>2027-01-01 <a href="/changes.html#svc-shouwei">值守面板（告警与证书剩余）</a>（+3 / -3 行）</li></ul>
 </main>
-<footer>jiankong.long-one.run · 抓取时间 2026-12-31T18:36:24 · <a href="https://long-one.run/">站点目录</a></footer>
+<footer>jiankong.long-one.run · 抓取时间 2027-01-01T00:03:05 · <a href="https://long-one.run/">站点目录</a><a href="/feed.xml">RSS</a></footer>
 </body>
 </html>

@@ -154,6 +154,7 @@ def page(title, desc, body):
 <meta name="description" content="%(d)s">
 <link rel="canonical" href="https://shouwei.long-one.run/">
 <meta property="og:title" content="%(t)s"><meta property="og:description" content="%(d)s">
+            '<link rel="alternate" type="application/atom+xml" title="RSS" href="/feed.xml">\n'
 <link rel="icon" href="/favicon.png" type="image/png">
 <style>%(c)s</style>
 </head>
