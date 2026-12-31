@@ -4,6 +4,10 @@ HOSTS = ['long-one.run', 'kingkong.long-one.run', 'longone.long-one.run', 'gesui
          'fangdai.long-one.run', 'devtools.long-one.run', 'danwei.long-one.run', 'zishu.long-one.run',
          'riqi.long-one.run']
 PATHS = {'static-home': '/', 'sitemap': '/sitemap.xml', 'robots': '/robots.txt'}
+
+SERVICE_HOSTS = ['jiankong.long-one.run', 'cesuo.long-one.run', 'banshi.long-one.run',
+             'shouwei.long-one.run', 'ershou.long-one.run', 'archive.long-one.run',
+             'dianzhang.long-one.run']
 DYNAMIC = 'https://longone.long-one.run/'
 STATE = '/opt/probe/history.json'
 ctx = ssl._create_unverified_context()
@@ -47,6 +51,39 @@ def http_time(url, gzip=False):
         return {'url': url, 'ms': None, 'bytes': None, 'encoding': None, 'code': None,
                 'ok': False, 'error': repr(e)[:90]}
 
+
+def http_local(host, gzip=False):
+    t0 = time.perf_counter()
+    try:
+        headers = {'Host': host, 'User-Agent': UA}
+        if gzip:
+            headers['Accept-Encoding'] = 'gzip'
+        resp = urllib.request.urlopen(urllib.request.Request('http://127.0.0.1/', headers=headers), timeout=15)
+        body = resp.read()
+        return {'url': 'http://' + host + '/', 'ms': round((time.perf_counter() - t0) * 1000, 2),
+                'bytes': len(body), 'encoding': resp.headers.get('Content-Encoding', 'none'),
+                'code': resp.status, 'ok': resp.status == 200}
+    except Exception as e:
+        return {'url': 'http://' + host + '/', 'ms': None, 'bytes': None, 'encoding': None,
+                'code': None, 'ok': False, 'error': repr(e)[:90]}
+
+def throughput_local(host, workers=8, total=40):
+    def one():
+        try:
+            r = urllib.request.urlopen(urllib.request.Request('http://127.0.0.1/', headers={'Host': host, 'User-Agent': UA}),
+                                       timeout=15)
+            r.read()
+            return r.status == 200
+        except Exception:
+            return False
+    t0 = time.perf_counter()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+        res = list(ex.map(lambda _: one(), range(total)))
+    dur = time.perf_counter() - t0
+    ok = sum(res)
+    return {'url': 'http://' + host + '/', 'workers': workers, 'requests': total, 'success': ok,
+            'seconds': round(dur, 2), 'rps': round(ok / dur, 1)}
+
 def throughput(url, workers=16, total=80):
     def one():
         try:
@@ -78,6 +115,18 @@ for h in HOSTS:
     data['gzip'].append({'host': h, 'uncompressed': plain.get('bytes'), 'compressed': gz.get('bytes'),
                          'encoding': gz.get('encoding'), 'ratio': ratio})
 data['throughput'] = [throughput('https://long-one.run/'), throughput(DYNAMIC)]
+svc_http = []
+svc_gzip = []
+for h in SERVICE_HOSTS:
+    plain = http_local(h)
+    gz = http_local(h, gzip=True)
+    svc_http.append(plain)
+    ratio = round(gz['bytes'] / plain['bytes'], 3) if plain.get('bytes') and gz.get('bytes') else None
+    svc_gzip.append({'host': h, 'uncompressed': plain.get('bytes'), 'compressed': gz.get('bytes'),
+                     'encoding': gz.get('encoding'), 'ratio': ratio, 'dns_pending': True})
+data['http'] += svc_http
+data['gzip'] += svc_gzip
+data['throughput'] += [throughput_local(h) for h in SERVICE_HOSTS]
 
 hist = []
 if os.path.exists(STATE):
