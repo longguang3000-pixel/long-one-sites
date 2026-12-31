@@ -30,6 +30,15 @@ def whois(domain):
             continue
     return {'domain': domain, 'expiry': None, 'status': 'failed'}
 
+def unresolved():
+    out = []
+    for host in SERVICE_HOSTS:
+        try:
+            socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
+        except Exception:
+            out.append(host)
+    return out
+
 def ns_records():
     try:
         out = subprocess.run(['dig', '+short', 'NS', 'long-one.run'], capture_output=True, text=True, timeout=20)
