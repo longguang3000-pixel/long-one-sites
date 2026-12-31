@@ -1,13 +1,20 @@
-import os, re, sqlite3, datetime, json, html, urllib.parse
+import os, re, sqlite3, threading, datetime, json, html, urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 DB = '/opt/shopkeep/ledger.db'
 
+LOCAL = threading.local()
+
 def db():
-    c = sqlite3.connect(DB)
-    c.execute('CREATE TABLE IF NOT EXISTS bookings(id INTEGER PRIMARY KEY AUTOINCREMENT, '
-              'customer TEXT, phone TEXT, service TEXT, slot TEXT, day TEXT, status TEXT, note TEXT, created TEXT)')
-    c.commit()
+    c = getattr(LOCAL, 'conn', None)
+    if c is None:
+        c = sqlite3.connect(DB)
+        c.execute('PRAGMA journal_mode=WAL')
+        c.execute('PRAGMA synchronous=NORMAL')
+        c.execute('CREATE TABLE IF NOT EXISTS bookings(id INTEGER PRIMARY KEY AUTOINCREMENT, '
+                  'customer TEXT, phone TEXT, service TEXT, slot TEXT, day TEXT, status TEXT, note TEXT, created TEXT)')
+        c.commit()
+        LOCAL.conn = c
     return c
 
 STATUS = {'new': '待确认', 'confirmed': '已确认', 'visited': '到店', 'done': '完成', 'cancelled': '取消'}
