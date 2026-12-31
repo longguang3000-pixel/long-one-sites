@@ -5,6 +5,8 @@ DB = '/opt/archive/archive.db'
 FILES = '/srv/archive/files'
 os.makedirs(FILES, exist_ok=True)
 TEXT_EXT = {'.txt', '.md', '.csv', '.json', '.log', '.html', '.htm', '.xml', '.yml', '.yaml', '.tsv'}
+LOCAL = threading.local()
+
 MAX = 5 * 1024 * 1024
 
 def db_init():
@@ -80,16 +82,12 @@ def page(title, desc, body, canonical='https://archive.long-one.run/'):
 
 class H(BaseHTTPRequestHandler):
     def db(self):
-        local = getattr(self, '_db_local', None)
-        if local is None:
-            local = threading.local()
-            self._db_local = local
-        conn = getattr(local, 'conn', None)
+        conn = getattr(LOCAL, 'conn', None)
         if conn is None:
             conn = sqlite3.connect(DB)
             conn.execute('PRAGMA journal_mode=WAL')
             conn.execute('PRAGMA synchronous=NORMAL')
-            local.conn = conn
+            LOCAL.conn = conn
         return conn
 
     def send(self, code, body, ctype='text/html; charset=utf-8'):
