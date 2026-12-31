@@ -149,7 +149,7 @@ class H(BaseHTTPRequestHandler):
                 return self.send(200, page('搜索：%s' % term, '检索失败',
                                            '<div class="note">查询语法不被接受：%s</div>' % html.escape(repr(e)[:120])))
             hits = ''.join('<div class="hit"><a href="/file/%d">%s</a> · %s · %s · %d 字节<br><span class="mono">%s</span></div>'
-                           % (r[0], html.escape(r[1]), r[2], r[3], r[4], html.escape(r[5] or '')) for r in rows)
+                           % (r[0], html.escape(r[1]), r[2], r[3], r[4], html.escape(r[5] or '').replace('&lt;b&gt;', '<b>').replace('&lt;/b&gt;', '</b>')) for r in rows)
             body = '<div class="note">关键词「%s」命中 %d 条。结果按相关度排。</div>' % (html.escape(term), len(rows)) + (hits or '<p>没有命中。</p>')
             return self.send(200, page('搜索：%s' % term, '本机全文检索结果。', body, 'https://archive.long-one.run/search?q=' + term))
         if path == '/browse':
