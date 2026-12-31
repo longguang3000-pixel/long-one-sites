@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日期计算工具：算两个日期相差天数、周数与年月跨度</title>
+<meta name="description" content="在线日期计算工具：输入两个日期，立即得到相差的天数、周数和年月跨度；也可以查询从今天到某个日期还剩几天，或算出往后若干天是几月几号星期几。全部计算按UTC午夜处理，自动识别闰年与二月二十九日，非法日期只提示不报错。">
+<link rel="canonical" href="https://riqi.long-one.run/">
+<meta property="og:site_name" content="日期计算工具站">
+<meta property="og:title" content="日期计算工具：算两个日期相差天数、周数与年月跨度">
+<meta property="og:description" content="输入两个日期即可得到相差天数、周数与年月跨度，还能算从今天到某日还剩几天、往后N天是哪一天；按UTC午夜解析，自动识别闰年。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://riqi.long-one.run/index.html">
+<meta property="og:image" content="https://riqi.long-one.run/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="日期计算工具站的界面示意图：两个日期输入框与相差天数、周数、年月跨度结果">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="日期计算工具：算两个日期相差天数、周数与年月跨度">
+<meta name="twitter:description" content="输入两个日期即可得到相差天数、周数与年月跨度，还能算从今天到某日还剩几天、往后N天是哪一天。">
+<meta name="twitter:image" content="https://riqi.long-one.run/og.png">
+<meta name="twitter:image:alt" content="日期计算工具站的界面示意图：两个日期输入框与相差天数、周数、年月跨度结果">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "日期计算工具",
+  "url": "https://riqi.long-one.run/index.html",
+  "description": "输入两个日期得到相差天数、周数与年月跨度；查询从今天到某日还剩几天；计算往后或往前若干天是几月几号星期几。日期一律解析为UTC午夜，闰年按标准规则判断。",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "任何现代浏览器",
+  "browserRequirements": "支持原生JavaScript的现代浏览器，无需联网",
+  "featureList": ["两个日期相差天数", "相差周数与余天", "年月日跨度", "从今天到某日剩余天数", "往后N天是哪一天", "闰年与二月二十九日判断"],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "长期一站", "item": "https://long-one.run/"},
+    {"@type": "ListItem", "position": 2, "name": "日期计算工具站", "item": "https://riqi.long-one.run/index.html"},
+    {"@type": "ListItem", "position": 3, "name": "两个日期相差天数计算", "item": "https://riqi.long-one.run/index.html"}
+  ]
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f9;color:#1c2330;font:16px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:14px 16px 24px}
+header.site{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-bottom:1px solid #dfe3ea;background:#fff;padding:12px 16px}
+.brand{font-weight:700;color:#1c2330;text-decoration:none}
+nav.tools{display:flex;flex-wrap:wrap;gap:6px}
+nav.tools a{padding:6px 10px;border:1px solid #dfe3ea;border-radius:6px;color:#2b3a52;text-decoration:none;font-size:14px;background:#fff}
+nav.tools a:hover{border-color:#1a6bd6;color:#1a6bd6}
+nav.tools a[aria-current]{background:#eaf3ff;border-color:#1a6bd6;color:#12509f}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid #1a6bd6;outline-offset:2px}
+.crumb{font-size:13px;color:#6b7686;padding:10px 0}
+.crumb a{color:#1a6bd6;text-decoration:none}
+h1{font-size:26px;margin:6px 0}
+h2{font-size:17px;margin:0 0 8px}
+.lede{color:#5b6675;margin:0 0 18px}
+.card{background:#fff;border:1px solid #dfe3ea;border-radius:12px;padding:16px;margin:0 0 16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+label{font-size:14px;color:#33404f}
+input[type=date],input[type=number]{padding:8px;border:1px solid #cfd6e0;border-radius:8px;background:#fff;color:#1c2330;font-size:15px}
+input[type=number]{width:120px}
+button{font-size:14px;padding:8px 12px;border:1px solid #cfd6e0;background:#fff;color:#1c2330;border-radius:8px;cursor:pointer}
+button:hover{border-color:#1a6bd6;color:#1a6bd6}
+.out{white-space:pre-wrap;word-break:break-word;background:#0f1720;color:#dce6f0;padding:12px;border-radius:8px;font:14px/1.7 ui-monospace,Consolas,"Courier New",monospace;min-height:56px}
+.status{font-size:14px;margin:10px 0 4px;color:#1f6b46;font-weight:600}
+.status.bad{color:#b3261e}
+.note{font-size:14px;color:#5b6675}
+footer{border-top:1px solid #dfe3ea;margin-top:24px;padding:14px 0;font-size:13px;color:#6b7686;text-align:center;line-height:1.9}
+footer a{color:#1a6bd6;text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media (max-width:640px){h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="https://riqi.long-one.run/index.html">日期计算工具站</a>
+  <nav class="tools" aria-label="本站导航">
+    <a href="https://riqi.long-one.run/index.html" aria-current="page">日期相差</a>
+    <a href="https://riqi.long-one.run/workday.html">工作日</a>
+    <a href="https://riqi.long-one.run/birthday.html">生日</a>
+  </nav>
+</header>
+<div class="wrap">
+  <nav class="crumb" aria-label="面包屑"><a href="https://long-one.run/">长期一站</a><span> › </span><a href="https://riqi.long-one.run/index.html">日期计算工具站</a><span> › </span><span aria-current="page">日期相差</span></nav>
+  <h1>日期计算：相差天数、周数与年月跨度</h1>
+  <p class="lede">三个小计算器，都在本地浏览器里算，不上传任何数据。所有日期都解析成 UTC 午夜（<code>Date.UTC(y, m-1, d)</code>），天数差用 <code>(t2 - t1) / 86400000</code> 取整，因此不受时区和夏令时影响。</p>
+
+  <div class="card">
+    <h2>一、两个日期相差多少天</h2>
+    <div class="row">
+      <label for="d1">起始日期</label>
+      <input type="date" id="d1" value="2024-02-29">
+      <label for="d2">结束日期</label>
+      <input type="date" id="d2" value="2025-02-28">
+      <button id="btn1">计算相差</button>
+    </div>
+    <p class="status" id="status1">等待输入</p>
+    <pre class="out" id="out1">（相差天数、周数、年月跨度会出现在这里）</pre>
+    <p class="note">口径：相差天数 = 从起始日走到结束日经过的天数（不含起始日本身）；日历天数 = 相差天数 + 1（首尾两天都算）。年月跨度按“年 / 月 / 天”三段给出。</p>
+  </div>
+
+  <div class="card">
+    <h2>二、从今天到某日还剩几天</h2>
+    <div class="row">
+      <label for="target">目标日期</label>
+      <input type="date" id="target" value="2027-01-01">
+      <button id="btn2">计算剩余</button>
+    </div>
+    <p class="status" id="status2">等待输入</p>
+    <pre class="out" id="out2">（今天、目标日期与剩余天数会出现在这里）</pre>
+    <p class="note">“今天”取本机当前日历日期，并转成 UTC 午夜参与计算；目标日期已过时结果为负数，表示已经过去了多少天。</p>
+  </div>
+
+  <div class="card">
+    <h2>三、往后（或往前）N 天是哪一天</h2>
+    <div class="row">
+      <label for="base">基准日期</label>
+      <input type="date" id="base" value="2026-01-01">
+      <label for="n">天数 N（正数往后，负数往前）</label>
+      <input type="number" id="n" value="100" step="1">
+      <button id="btn3">计算结果日期</button>
+    </div>
+    <p class="status" id="status3">等待输入</p>
+    <pre class="out" id="out3">（结果日期与星期会出现在这里）</pre>
+    <p class="note">N 为整数，范围限制在 ±1000000 天以内；结果同时给出该日的星期，闰年年的 2 月 29 日会正常出现在结果里。</p>
+  </div>
+
+  <footer>
+    <p>
+      <a href="https://riqi.long-one.run/index.html">日期相差</a> ·
+      <a href="https://riqi.long-one.run/workday.html">工作日计算</a> ·
+      <a href="https://riqi.long-one.run/birthday.html">生日计算</a> ·
+      <a href="https://danwei.long-one.run/">单位换算</a> ·
+      <a href="https://zishu.long-one.run/">字数统计</a> ·
+      <a href="https://gesui.long-one.run/">个税计算</a> ·
+      <a href="https://fangdai.long-one.run/">房贷计算</a> ·
+      <a href="https://devtools.long-one.run/">开发者工具</a> ·
+      <a href="https://kingkong.long-one.run/">金刚计算器</a> ·
+      <a href="https://long-one.run/">长期一站</a>
+    </p>
+    <p>所有计算在本机完成，不上传数据。</p>
+    <a href="https://long-one.run/">站点目录</a>
+<a href="https://danwei.long-one.run/">单位换算</a>
+<a href="https://zishu.long-one.run/">字数统计</a>
+</footer>
+</div>
+<script>
+var MS = 86400000;
+var WD = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+function isLeapYear(y){ return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0); }
+function daysInMonth(y, m){
+  var dim = [31,28,31,30,31,30,31,31,30,31,30,31];
+  if (m === 2 && isLeapYear(y)) return 29;
+  return dim[m - 1];
+}
+function pad2(n){ return String(n).padStart(2,'0'); }
+function isoOf(y, m, d){ return y + '-' + pad2(m) + '-' + pad2(d); }
+function parseDateStrict(s){
+  if (typeof s !== 'string') return null;
+  var t = s.trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(t)) return null;
+  var p = t.split('-');
+  var y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+  if (!Number.isInteger(y) || !Number.isInteger(m) || !Number.isInteger(d)) return null;
+  if (y < 1 || y > 9999 || m < 1 || m > 12 || d < 1) return null;
+  if (d > daysInMonth(y, m)) return null;
+  return { y: y, m: m, d: d, iso: isoOf(y, m, d), t: Date.UTC(y, m - 1, d) };
+}
+function daysBetween(a, b){ return Math.round((b.t - a.t) / MS); }
+function spanYMD(a, b){
+  var swapped = a.t > b.t;
+  var A = swapped ? b : a, B = swapped ? a : b;
+  var years = B.y - A.y, months = B.m - A.m, dd = B.d - A.d;
+  if (dd < 0) {
+    months -= 1;
+    var pm = B.m - 1 === 0 ? 12 : B.m - 1;
+    var py = B.m - 1 === 0 ? B.y - 1 : B.y;
+    dd += daysInMonth(py, pm);
+  }
+  if (months < 0) { years -= 1; months += 12; }
+  return { years: years, months: months, days: dd, swapped: swapped };
+}
+function dateFromTime(t){
+  var u = new Date(t);
+  return { y: u.getUTCFullYear(), m: u.getUTCMonth() + 1, d: u.getUTCDate(), dow: u.getUTCDay(), iso: isoOf(u.getUTCFullYear(), u.getUTCMonth() + 1, u.getUTCDate()) };
+}
+function addDays(base, n){
+  var t = base.t + n * MS;
+  if (!Number.isFinite(t)) return null;
+  var r = dateFromTime(t);
+  if (r.y < 1 || r.y > 9999) return null;
+  return r;
+}
+function todayUTC(){
+  var u = new Date();
+  return { y: u.getFullYear(), m: u.getMonth() + 1, d: u.getDate(), iso: isoOf(u.getFullYear(), u.getMonth() + 1, u.getDate()), t: Date.UTC(u.getFullYear(), u.getMonth(), u.getDate()) };
+}
+function setStatus(el, ok, msg){
+  el.textContent = msg;
+  el.className = 'status' + (ok ? '' : ' bad');
+}
+function runDiff(){
+  var s1 = document.getElementById('d1').value, s2 = document.getElementById('d2').value;
+  var st = document.getElementById('status1'), out = document.getElementById('out1');
+  var a = parseDateStrict(s1), b = parseDateStrict(s2);
+  if (!a || !b) {
+    var bad = [];
+    if (!a) bad.push('起始日期「' + (s1 || '空') + '」无效');
+    if (!b) bad.push('结束日期「' + (s2 || '空') + '」无效');
+    setStatus(st, false, bad.join('；') + '（需形如 2026-01-01，且不晚于该月天数）');
+    out.textContent = '（无结果）';
+    return;
+  }
+  var diff = daysBetween(a, b);
+  var abs = Math.abs(diff);
+  var weeks = Math.floor(abs / 7), rem = abs % 7;
+  var sp = spanYMD(a, b);
+  setStatus(st, true, '计算完成：' + a.iso + ' 与 ' + b.iso);
+  out.textContent =
+    '相差天数（不含起始日）：' + diff + ' 天\n' +
+    '日历天（首尾都算）：' + (abs + 1) + ' 天\n' +
+    '相差周数：' + weeks + ' 周余 ' + rem + ' 天（绝对值）\n' +
+    '年月跨度：' + sp.years + ' 年 ' + sp.months + ' 个月 ' + sp.days + ' 天' + (sp.swapped ? '（起始日在结束日之后，跨度按反向给出）' : '') + '\n' +
+    '起始日 ' + a.iso + ' ' + WD[new Date(a.t).getUTCDay()] + (isLeapYear(a.y) ? '（闰年）' : '（平年）') + '\n' +
+    '结束日 ' + b.iso + ' ' + WD[new Date(b.t).getUTCDay()] + (isLeapYear(b.y) ? '（闰年）' : '（平年）');
+}
+function runRemain(){
+  var st = document.getElementById('status2'), out = document.getElementById('out2');
+  var today = todayUTC();
+  var tgt = parseDateStrict(document.getElementById('target').value);
+  if (!tgt) {
+    setStatus(st, false, '目标日期「' + (document.getElementById('target').value || '空') + '」无效，需形如 2027-01-01');
+    out.textContent = '（无结果）';
+    return;
+  }
+  var left = daysBetween(today, tgt);
+  setStatus(st, true, left >= 0 ? '还剩 ' + left + ' 天' : '已过去 ' + (-left) + ' 天');
+  out.textContent =
+    '今天：' + today.iso + ' ' + WD[new Date(today.t).getUTCDay()] + '\n' +
+    '目标：' + tgt.iso + ' ' + WD[new Date(tgt.t).getUTCDay()] + '\n' +
+    '剩余天数：' + left + ' 天\n' +
+    '换算：' + Math.floor(Math.abs(left) / 7) + ' 周余 ' + (Math.abs(left) % 7) + ' 天\n' +
+    '含今天与目标日的日历天数：' + (Math.abs(left) + 1) + ' 天';
+}
+function runAdd(){
+  var st = document.getElementById('status3'), out = document.getElementById('out3');
+  var base = parseDateStrict(document.getElementById('base').value);
+  var nRaw = document.getElementById('n').value;
+  var n = Number(nRaw);
+  if (!base) {
+    setStatus(st, false, '基准日期「' + (document.getElementById('base').value || '空') + '」无效');
+    out.textContent = '（无结果）';
+    return;
+  }
+  if (!/^[+-]?\d+$/.test(String(nRaw).trim()) || !Number.isInteger(n) || Math.abs(n) > 1000000) {
+    setStatus(st, false, '天数 N「' + (nRaw || '空') + '」无效，需为整数且绝对值不超过 1000000');
+    out.textContent = '（无结果）';
+    return;
+  }
+  var r = addDays(base, n);
+  if (!r) {
+    setStatus(st, false, '计算结果超出可表示的日期范围（1–9999 年）');
+    out.textContent = '（无结果）';
+    return;
+  }
+  setStatus(st, true, '计算完成：' + base.iso + (n >= 0 ? ' 往后 ' + n + ' 天' : ' 往前 ' + (-n) + ' 天'));
+  out.textContent =
+    '基准日：' + base.iso + ' ' + WD[new Date(base.t).getUTCDay()] + '\n' +
+    '结果日：' + r.iso + ' ' + WD[r.dow] + '\n' +
+    '结果年' + (isLeapYear(r.y) ? '是闰年（2 月有 29 天）' : '是平年（2 月有 28 天）') + '\n' +
+    '该月共 ' + daysInMonth(r.y, r.m) + ' 天，结果为该月第 ' + r.d + ' 天';
+}
+document.getElementById('btn1').addEventListener('click', runDiff);
+document.getElementById('btn2').addEventListener('click', runRemain);
+document.getElementById('btn3').addEventListener('click', runAdd);
+runDiff(); runRemain(); runAdd();
+</script>
+</body>
+</html>

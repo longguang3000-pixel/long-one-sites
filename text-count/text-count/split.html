@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文本拆分工具_按分隔符拆分去重排序与每段长度统计</title>
+<meta name="description" content="文本拆分工具，按逗号、换行、空白或自定义分隔符拆分文本，输出拆分列表、去重后的数量、每段长度与按长度排序的结果，空输入或非法分隔符会给出提示而不崩溃，全部处理在本机浏览器完成，不上传文本。">
+<link rel="canonical" href="https://zishu.long-one.run/split.html">
+<meta property="og:site_name" content="字数统计工具站">
+<meta property="og:type" content="website">
+<meta property="og:title" content="文本拆分工具_按分隔符拆分去重排序与每段长度统计">
+<meta property="og:description" content="按逗号、换行、空白或自定义分隔符拆分文本，输出拆分列表、去重数量、每段长度与按长度排序结果，非法输入有提示。">
+<meta property="og:url" content="https://zishu.long-one.run/split.html">
+<meta property="og:image" content="https://zishu.long-one.run/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="文本拆分工具_按分隔符拆分去重排序与每段长度统计">
+<meta name="twitter:description" content="按逗号、换行、空白或自定义分隔符拆分文本，输出拆分列表、去重数量、每段长度与按长度排序结果。">
+<meta name="twitter:image" content="https://zishu.long-one.run/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "文本拆分工具",
+  "url": "https://zishu.long-one.run/split.html",
+  "description": "按逗号、换行、空白或自定义分隔符拆分文本，输出拆分列表、去重后的数量、每段长度与按长度排序的结果。",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "zh-CN",
+  "isRelatedTo": [
+    {"@type": "WebApplication", "name": "在线字数统计工具", "url": "https://zishu.long-one.run/index.html"},
+    {"@type": "WebApplication", "name": "文本清理工具", "url": "https://zishu.long-one.run/clean.html"}
+  ],
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://long-one.run/"},
+    {"@type": "ListItem", "position": 2, "name": "字数统计工具站", "item": "https://zishu.long-one.run/"},
+    {"@type": "ListItem", "position": 3, "name": "文本拆分", "item": "https://zishu.long-one.run/split.html"}
+  ]
+}
+</script>
+<style>
+:root{--bg:#f5f6f8;--card:#ffffff;--ink:#1f2430;--muted:#6b7280;--line:#e5e7eb;--accent:#2f6f4e;--warn:#b4530a;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);line-height:1.65;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:16px 16px 32px}
+header.site{border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:14px}
+.brand{font-size:20px;font-weight:700;color:var(--accent)}
+.brand small{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+nav.top{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:14px}
+nav.top a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--card)}
+nav.top a:hover{border-color:var(--accent);color:var(--accent)}
+h1{font-size:22px;margin:6px 0 6px}
+h2{font-size:17px;margin:16px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+p.intro{margin:4px 0;color:var(--muted);font-size:14px}
+textarea{width:100%;min-height:160px;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:15px;background:#fbfcfd;color:var(--ink);resize:vertical}
+textarea:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0}
+label{font-size:14px;color:var(--ink)}
+select,input[type=text]{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;background:#fbfcfd;color:var(--ink)}
+select:focus,input[type=text]:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+input[type=text]{width:160px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfcfd}
+.stat b{display:block;font-size:20px;font-weight:700;color:var(--accent)}
+.stat span{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:1px solid var(--line);border-radius:10px;padding:5px 10px;background:#fbfcfd;font-size:14px}
+.chip em{font-style:normal;color:var(--muted);font-size:12px;margin-left:6px}
+.err{color:var(--warn);font-size:14px}
+.note{font-size:13px;color:var(--muted)}
+code{background:#eef1f4;border-radius:6px;padding:2px 6px;font-size:13px}
+footer{margin-top:20px}
+.foot-title{font-size:14px;font-weight:600;margin:10px 0 6px;color:var(--ink)}
+ul.links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+ul.links a{font-size:14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+ul.links a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+@media (max-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <div class="brand">字数统计<small>zishu.long-one.run · 纯本地文本处理</small></div>
+  <nav class="top">
+    <a href="https://zishu.long-one.run/index.html">字数统计</a>
+    <a href="https://zishu.long-one.run/split.html">文本拆分</a>
+    <a href="https://zishu.long-one.run/clean.html">文本清理</a>
+    <a href="https://long-one.run/">龙一工具首页</a>
+  </nav>
+</header>
+
+<main>
+  <h1>文本拆分：按分隔符拆分、去重、排序与每段长度统计</h1>
+  <p class="intro">粘贴一行或多行文本，选择分隔方式，实时得到拆分列表、去重数量与按长度排序的结果。分隔方式支持逗号（含全角逗号）、换行、空白与自定义字符串。</p>
+
+  <section class="card">
+    <h2>待拆分文本</h2>
+    <textarea id="input" placeholder="例如：苹果,香蕉,苹果,橘子" spellcheck="false"></textarea>
+    <div class="controls">
+      <label for="mode">分隔方式</label>
+      <select id="mode">
+        <option value="comma" selected>逗号（默认，含全角逗号）</option>
+        <option value="newline">换行</option>
+        <option value="space">空白（空格、制表符、换行）</option>
+        <option value="custom">自定义字符串</option>
+      </select>
+      <label for="sep">自定义分隔符</label>
+      <input id="sep" type="text" value="," placeholder="如 ｜ 或 --">
+      <label><input id="keepEmpty" type="checkbox"> 保留空片段</label>
+    </div>
+    <p class="err" id="err"></p>
+  </section>
+
+  <section class="card">
+    <h2>拆分结果</h2>
+    <div class="grid">
+      <div class="stat"><b id="s-count">0</b><span>拆分项数</span></div>
+      <div class="stat"><b id="s-unique">0</b><span>去重后项数</span></div>
+      <div class="stat"><b id="s-dup">0</b><span>重复项数</span></div>
+      <div class="stat"><b id="s-avg">0</b><span>平均段长</span></div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <table>
+      <thead><tr><th>#</th><th>片段</th><th>段长（码点）</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>去重后的片段（按首次出现顺序）</h2>
+    <div class="chips" id="uniqChips"></div>
+    <h2>按长度排序（升序）</h2>
+    <div class="chips" id="ascChips"></div>
+    <h2>按长度排序（降序）</h2>
+    <div class="chips" id="descChips"></div>
+  </section>
+
+  <section class="card">
+    <h2>口径说明</h2>
+    <table>
+      <tbody>
+        <tr><td>拆分</td><td>逗号方式按 <code>[,，]+</code> 切分；换行方式按 <code>\n+</code> 切分；空白方式按 <code>\s+</code> 切分；自定义方式按原样字符串切分，不做正则解释，避免非法正则。</td></tr>
+        <tr><td>片段清理</td><td>每段去掉首尾空白；默认丢弃空片段，勾选「保留空片段」后计入项数。</td></tr>
+        <tr><td>去重</td><td>按片段完全相同去重，保留首次出现顺序；重复项数 = 拆分项数 − 去重后项数。</td></tr>
+        <tr><td>段长</td><td>片段码点数，用码点迭代统计，扩展区汉字与 emoji 按 1 计。</td></tr>
+        <tr><td>排序</td><td>按段长升序与降序分别输出，等长片段保持原有相对顺序。</td></tr>
+        <tr><td>异常输入</td><td>输入为空或自定义分隔符为空时给出提示，各项计为 0，不抛异常。</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer class="card">
+  <div class="foot-title">站内导航</div>
+  <ul class="links">
+    <li><a href="https://zishu.long-one.run/index.html">字数统计</a></li>
+    <li><a href="https://zishu.long-one.run/split.html">文本拆分</a></li>
+    <li><a href="https://zishu.long-one.run/clean.html">文本清理</a></li>
+  </ul>
+  <div class="foot-title">姊妹工具站</div>
+  <ul class="links">
+    <li><a href="https://danwei.long-one.run/">单位换算</a></li>
+    <li><a href="https://gesui.long-one.run/">个税计算</a></li>
+    <li><a href="https://fangdai.long-one.run/">房贷计算</a></li>
+    <li><a href="https://devtools.long-one.run/">开发者工具</a></li>
+    <li><a href="https://kingkong.long-one.run/">金刚参数</a></li>
+    <li><a href="https://long-one.run/">龙一工具首页</a></li>
+  </ul>
+  <p class="note">© long-one.run · 拆分只在本机浏览器内存中完成，不上传文本。</p>
+  <a href="https://long-one.run/">站点目录</a>
+<a href="https://danwei.long-one.run/">单位换算</a>
+<a href="https://riqi.long-one.run/">日期计算</a>
+</footer>
+</div>
+
+<script>
+(function(){
+  function lengthOf(s){return [...String(s)].length;}
+  function splitText(text,sep,mode,keepEmpty){
+    var empty={items:[],unique:[],asc:[],desc:[],error:null};
+    if(typeof text!=="string"||text.length===0){empty.error="输入为空，请先粘贴文本";return empty;}
+    var parts;
+    if(mode==="custom"){
+      if(typeof sep!=="string"||sep.length===0){empty.error="分隔符不能为空";return empty;}
+      parts=text.split(sep);
+    }else if(mode==="newline"){parts=text.split(/\n+/);}
+    else if(mode==="space"){parts=text.split(/\s+/);}
+    else if(mode==="comma"){parts=text.split(/[,，]+/);}
+    else{empty.error="未知的分隔方式";return empty;}
+    parts=parts.map(function(p){return p.replace(/^\s+/,"").replace(/\s+$/,"");});
+    if(!keepEmpty){parts=parts.filter(function(p){return p.length>0;});}
+    var seen={},uniq=[];
+    for(var i=0;i<parts.length;i++){
+      if(!Object.prototype.hasOwnProperty.call(seen,parts[i])){seen[parts[i]]=1;uniq.push(parts[i]);}
+    }
+    var asc=parts.slice().sort(function(a,b){return lengthOf(a)-lengthOf(b);});
+    var desc=parts.slice().sort(function(a,b){return lengthOf(b)-lengthOf(a);});
+    return {items:parts,unique:uniq,asc:asc,desc:desc,error:null};
+  }
+  function count(text){
+    if(typeof text!=="string"){text="";}
+    var chars=[...text];
+    var out={cjk:0,englishWords:0,tokens:0,totalChars:0,noSpace:0,lines:0,paragraphs:0,error:null};
+    if(chars.length===0){return out;}
+    var blank=0;
+    for(var i=0;i<chars.length;i++){
+      var ch=chars[i], cp=ch.codePointAt(0);
+      if(/\s/.test(ch)){blank++;continue;}
+      if((cp>=0x4E00&&cp<=0x9FFF)||(cp>=0x3400&&cp<=0x4DBF)||(cp>=0xF900&&cp<=0xFAFF)||(cp>=0x20000&&cp<=0x2A6DF)){out.cjk++;}
+    }
+    out.totalChars=chars.length;
+    out.noSpace=chars.length-blank;
+    var tokens=text.split(/\s+/).filter(function(s){return s.length>0;});
+    out.tokens=tokens.length;
+    var latin=0;
+    for(var j=0;j<tokens.length;j++){if(/[A-Za-z]/.test(tokens[j])){latin++;}}
+    out.englishWords=latin;
+    out.lines=text.split(/\n+/).length;
+    out.paragraphs=text.split(/\n[ \t]*\n/).filter(function(p){return p.trim().length>0;}).length;
+    return out;
+  }
+  function toHalf(s){
+    var arr=[...s];
+    for(var i=0;i<arr.length;i++){
+      var cp=arr[i].codePointAt(0);
+      if(cp>=0xFF01&&cp<=0xFF5E){arr[i]=String.fromCharCode(cp-0xFEE0);}
+      else if(cp===0x3000){arr[i]=" ";}
+    }
+    return arr.join("");
+  }
+  function toFull(s){
+    var arr=[...s];
+    for(var i=0;i<arr.length;i++){
+      var cp=arr[i].codePointAt(0);
+      if(cp>=0x21&&cp<=0x7E){arr[i]=String.fromCharCode(cp+0xFEE0);}
+      else if(cp===0x20){arr[i]="\u3000";}
+    }
+    return arr.join("");
+  }
+  function reverseChars(s){return [...String(s)].reverse().join("");}
+  window.zishu={count:count,toHalf:toHalf,toFull:toFull,reverseChars:reverseChars,splitText:splitText};
+
+  var el=function(id){return document.getElementById(id);};
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+  function chips(list){
+    if(list.length===0){return "<span class=\"note\">（无片段）</span>";}
+    var html="";
+    for(var i=0;i<list.length;i++){html+="<span class=\"chip\">"+esc(list[i])+"<em>"+lengthOf(list[i])+"</em></span>";}
+    return html;
+  }
+  function render(){
+    var r=splitText(el("input").value, el("sep").value, el("mode").value, el("keepEmpty").checked);
+    el("err").textContent=r.error||"";
+    el("s-count").textContent=r.items.length;
+    el("s-unique").textContent=r.unique.length;
+    el("s-dup").textContent=r.items.length-r.unique.length;
+    var total=0;
+    for(var i=0;i<r.items.length;i++){total+=lengthOf(r.items[i]);}
+    el("s-avg").textContent=r.items.length===0?"0":(Math.round(total/r.items.length*100)/100);
+    var rows="";
+    for(var j=0;j<r.items.length;j++){rows+="<tr><td class=\"num\">"+(j+1)+"</td><td>"+esc(r.items[j])+"</td><td class=\"num\">"+lengthOf(r.items[j])+"</td></tr>";}
+    if(r.items.length===0){rows="<tr><td colspan=\"3\" class=\"note\">（无片段）</td></tr>";}
+    el("rows").innerHTML=rows;
+    el("chips").innerHTML=chips(r.items);
+    el("uniqChips").innerHTML=chips(r.unique);
+    el("ascChips").innerHTML=chips(r.asc);
+    el("descChips").innerHTML=chips(r.desc);
+  }
+  el("input").addEventListener("input",render);
+  el("sep").addEventListener("input",render);
+  el("mode").addEventListener("change",render);
+  el("keepEmpty").addEventListener("change",render);
+  render();
+})();
+</script>
+</body>
+</html>
