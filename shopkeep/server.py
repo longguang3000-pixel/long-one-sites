@@ -11,6 +11,8 @@ def db():
     return c
 
 STATUS = {'new': '待确认', 'confirmed': '已确认', 'visited': '到店', 'done': '完成', 'cancelled': '取消'}
+LD_OBJ = {"@type": "WebApplication", "name": "店长台账 ShopLedger", "description": "小店预约排期台账：写入 sqlite，时段冲突拒绝，状态可更新为已确认、到店、完成。", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://dianzhang.long-one.run/"}
+
 CSS = ('body{font-family:system-ui,sans-serif;margin:0;color:#1a2230;background:#f7f9fb;line-height:1.7}'
        '.nav{background:#0f1720;color:#e8eef5;padding:14px 22px}.nav a{color:#9fb3c8;text-decoration:none;margin-right:14px;font-size:14px}'
        'main{max-width:900px;margin:28px auto;padding:0 22px}h1{font-size:30px;margin:0 0 8px}'

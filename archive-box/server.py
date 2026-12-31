@@ -40,6 +40,8 @@ def store(c, name, raw):
     c.commit()
     return cur.lastrowid
 
+LD_OBJ = {"@type": "WebApplication", "name": "归档柜 ArchiveBox", "description": "上传文本类文件，在本机解析并用 SQLite FTS5 trigram 索引做全文搜索，数据不经过第三方。", "applicationCategory": "UtilityApplication", "operatingSystem": "Web", "url": "https://archive.long-one.run/"}
+
 CSS = ('body{font-family:system-ui,sans-serif;margin:0;color:#1a2230;background:#f7f9fb;line-height:1.7}'
        '.nav{background:#0f1720;color:#e8eef5;padding:14px 22px}.nav a{color:#9fb3c8;text-decoration:none;margin-right:14px;font-size:14px}'
        'main{max-width:860px;margin:28px auto;padding:0 22px}h1{font-size:30px;margin:0 0 8px}'
