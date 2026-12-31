@@ -66,6 +66,25 @@ def atom_feed(title, subtitle, feed_url, updated, entries):
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + body
 
 
+def refresh_banner():
+    st = json.load(open(WATCH_STATE, encoding='utf-8'))
+    changes = st.get('changes', [])
+    latest = changes[-1]['name'] if changes else '还没有改动记录'
+    txt = '今天记录到 ' + str(len(changes)) + ' 条改动，最新一条来自「' + latest + '」'
+    t = open(HUB, encoding='utf-8').read()
+    if '.today{' not in t:
+        t = re.sub(r'\n</style>',
+                   lambda m: '\n.today{background:#eef3f7;border-left:4px solid #2a6f8f;padding:10px 14px;'
+                             'font-size:15px;margin:14px 0}\n' + m.group(0), t, count=1)
+    banner = '<div class="today">' + txt + '</div>'
+    if '<div class="today">' in t:
+        t = re.sub(r'<div class="today">.*?</div>', lambda m: banner, t, count=1, flags=re.S)
+    else:
+        t = re.sub(r'(<p class="sub">)', lambda m: banner + '\n  ' + m.group(1), t, count=1)
+    open(HUB, 'w', encoding='utf-8').write(t)
+    return txt
+
+
 def build_changes_feed():
     st = json.load(open(WATCH_STATE, encoding='utf-8'))
     entries = []
@@ -116,4 +135,4 @@ def build_alerts_feed():
 
 
 print('changes feed entries:', build_changes_feed(), '| alerts feed entries:', build_alerts_feed(),
-      '| hub cards stamped:', refresh_hub())
+      '| hub cards stamped:', refresh_hub(), '| banner:', refresh_banner())
