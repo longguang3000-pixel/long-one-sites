@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jiankong.long-one.run/sitemap.xml

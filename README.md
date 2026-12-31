@@ -1,6 +1,6 @@
 # long-one.run sites
 
-Free browser tools running on one server; the static ones have no backend.
+Fifteen sites on one server. Eight are browser calculators and editors with no backend; seven are services that actually run every day and write their own data.
 
 | Site | URL | What it does |
 | --- | --- | --- |
@@ -11,21 +11,33 @@ Free browser tools running on one server; the static ones have no backend.
 | 小工具集 DevTools | https://devtools.long-one.run/ | JSON formatter, regex tester, UUID, Base64, timestamp, random password |
 | 单位换算 UnitCalc | https://danwei.long-one.run/ | Length, weight, area, volume and temperature conversion |
 | 字数统计 WordCount | https://zishu.long-one.run/ | Chinese characters, English words, chars, lines, paragraphs, plus split and cleanup |
-| 日期计算 DateCalc | https://riqi.long-one.run/ | Days between dates, weeks and year-month span, workdays, birthday countdown |
+| 日期计算 DateCalc | https://riqi.long-one.run/ | Days between dates, workdays, birthday countdown |
+| 变更监控 WatchChanges | https://jiankong.long-one.run/ | Fetches ten pages that change (nginx advisories, Node vulns, OpenSSL, Debian tracker, CISA KEV, State Council, tax bureau, PBOC, Firefox releases) once a day and keeps a diff timeline |
+| 实测数据 ProbeSet | https://cesuo.long-one.run/ | Measured on this box: DNS resolution, TLS handshake with version and cipher, response time, gzip ratio, 16-thread throughput, with raw JSON kept |
+| 值守 Watchdog | https://shouwei.long-one.run/ | Domain expiry via RDAP, certificate days left with hostname verification, per-site availability, systemd and cron state, alerts page |
+| 归档柜 ArchiveBox | https://archive.long-one.run/ | Upload text-ish files, they get parsed locally and indexed in SQLite FTS5 with the trigram tokenizer, so Chinese keywords hit |
+| 店长台账 ShopLedger | https://dianzhang.long-one.run/ | Booking ledger in SQLite: rejects slot collisions, status moves to confirmed/visited/done; payment channel not wired yet |
+| 办事清单 TaskChecklist | https://banshi.long-one.run/ | Errand broken into sourced steps: documents, counter, deadlines, common rejection reasons |
+| 二手追踪 ResaleTrack | https://ershou.long-one.run/ | Ledger of things you list for sale: listing date, price history, daily link-alive check |
 
-Site index at https://long-one.run/ links all eight tool sites. Source repo at https://github.com/longguang3000-pixel/long-one-sites
+The bare domain https://long-one.run/ is the index page for all fifteen. Repo: https://github.com/longguang3000-pixel/long-one-sites
 
 ## Layout on disk
 
-- `/srv/resume-forge` static resume editor
-- `/srv/site-hub` bare-domain index (also serves `/sitemap.xml` and `/robots.txt`)
-- `/srv/tax-calc`, `/srv/loan-calc`, `/srv/dev-tools` static tool sites
-- `/srv/unit-calc`, `/srv/date-calc` and the WordCount root static tool sites
+- `/srv/site-hub` bare-domain index (`/sitemap.xml`, `/robots.txt`, `og.png`)
+- `/srv/resume-forge`, `/srv/tax-calc`, `/srv/loan-calc`, `/srv/dev-tools`, `/srv/unit-calc`, `/srv/date-calc` static tool sites
 - `/opt/excelbot` Flask app (gunicorn unix socket, nginx `proxy_protocol` upstream)
+- `/opt/watcher/watch.py` cron `10 6 * * *`, snapshots under `/srv/jiankong/snap/`
+- `/opt/watchdog/check.py` cron `25 6 * * *`
+- `/opt/probe/probe.py` cron `35 6 * * *`, history in `history.json`
+- `/opt/archive/server.py` stdlib HTTP server on `127.0.0.1:4500`, systemd `archive.service`
+- `/opt/shopkeep/server.py` stdlib HTTP server on `127.0.0.1:4501`, systemd `shopkeep.service`
+- `/srv/jiankong`, `/srv/cesuo`, `/srv/shouwei`, `/srv/archive`, `/srv/dianzhang`, `/srv/banshi`, `/srv/ershou` service roots
 
 ## Notes
 
 - Static pages send `Cache-Control: no-cache`, so edits show up immediately.
-- Every page carries JSON-LD (`WebApplication` / `TechArticle` / `FAQPage` / `BreadcrumbList`) and a 1200x630 OG image.
-- TLS for every host is terminated by nginx's `stream` SNI map on 443, forwarded to `127.0.0.1:10443`; certs come from certbot webroot validation and renew automatically.
-- IndexNow key lives at the root of every host, all submissions return 202.
+- Tool pages carry JSON-LD (`WebApplication` / `TechArticle` / `FAQPage` / `BreadcrumbList`) and a 1200x630 OG image; the index carries an `ItemList` of fifteen entries.
+- TLS is terminated by nginx's `stream` SNI map on 443, forwarded to `127.0.0.1:10443`; certs come from certbot webroot validation and renew automatically.
+- `archive` and `dianzhang` are proxied inside a `location` block; their sitemap, favicon png and favicon.ico are served as static aliases so the dynamic handler never touches them.
+- SQLite databases, snapshot directories, raw measurement JSON and logs are gitignored; only code, page sources and nginx fragments are committed.

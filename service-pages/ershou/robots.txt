@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ershou.long-one.run/sitemap.xml

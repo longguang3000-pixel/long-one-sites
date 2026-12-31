@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shouwei.long-one.run/sitemap.xml
