@@ -106,13 +106,13 @@ def page(title, desc, body):
 <style>%(c)s</style>
 </head>
 <body>
-<div class="nav"><a href="https://long-one.run/">站点目录</a><a href="/changes.html">变更时间线</a><a href="https://github.com/longguang3000-pixel/long-one-sites">源码仓库</a></div>
+<div class="nav"><a href="https://long-one.run/">站点目录</a><a href="/feed.xml">RSS</a><a href="/changes.html">变更时间线</a><a href="https://github.com/longguang3000-pixel/long-one-sites">源码仓库</a></div>
 <main>
 <h1>%(t)s</h1>
 <p class="sub">%(d)s</p>
 %(b)s
 </main>
-<footer>jiankong.long-one.run · 抓取时间 %(r)s · <a href="https://long-one.run/">站点目录</a></footer>
+<footer>jiankong.long-one.run · 抓取时间 %(r)s · <a href="https://long-one.run/">站点目录</a><a href="/feed.xml">RSS</a></footer>
 </body>
 </html>
 ''' % {'t': title, 'd': desc, 'c': CSS, 'b': body, 'r': state['run_at']}
@@ -140,28 +140,6 @@ for c in changes[::-1]:
 if not cb:
     cb.append('<div class="note">第一次运行建立基线，没有历史可比。从第二次运行起，任何改动都会出现在这里。</div>')
 
-feed_entries = []
-for c in changes[::-1][:40]:
-    feed_entries.append(
-        '<entry><id>' + c['id'] + '-' + c['date'] + '</id>'
-        '<updated>' + c['run_at'] + '</updated>'
-        '<title>' + c['name'] + ' — ' + c['date'] + '</title>'
-        '<link href="' + c['url'] + '"/>'
-        '<content type="text">新增 ' + str(c['added']) + ' 行，删除 ' + str(c['removed']) + ' 行；上次快照 '
-        + str(c.get('prev_date') or '无') + '</content></entry>')
-atom = ('<?xml version="1.0" encoding="UTF-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom">
-'
-        '<id>https://jiankong.long-one.run/feed.xml</id><title>变更监控 ChangeWatch</title>'
-        '<updated>' + state['run_at'] + '</updated>'
-        '<link href="https://jiankong.long-one.run/feed.xml"/>'
-        '<author><name>long-one.run</name><email>longone2500@proton.me</email></author>
-'
-        + '
-'.join(feed_entries) + '
-</feed>
-')
-open('/srv/jiankong/feed.xml', 'w', encoding='utf-8').write(atom)
 open('/srv/jiankong/changes.html', 'w', encoding='utf-8').write(
     page('变更时间线', '每次改动的原文 URL、抓取时间、新增与删除行，逐行可核对。', '\n'.join(cb)))
 

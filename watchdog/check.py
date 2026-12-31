@@ -150,9 +150,9 @@ def page(title, desc, body):
 <style>%(c)s</style>
 </head>
 <body>
-<div class="nav"><a href="https://long-one.run/">站点目录</a><a href="/alerts.html">告警</a><a href="https://github.com/longguang3000-pixel/long-one-sites">源码仓库</a></div>
+<div class="nav"><a href="https://long-one.run/">站点目录</a><a href="/feed.xml">RSS</a><a href="/alerts.html">告警</a><a href="https://github.com/longguang3000-pixel/long-one-sites">源码仓库</a></div>
 <main><h1>%(t)s</h1><p class="sub">%(d)s</p>%(b)s</main>
-<footer>shouwei.long-one.run · 检查时间 %(r)s · <a href="https://long-one.run/">站点目录</a></footer>
+<footer>shouwei.long-one.run · 检查时间 %(r)s · <a href="https://long-one.run/">站点目录</a><a href="/feed.xml">RSS</a></footer>
 </body>
 </html>
 ''' % {'t': title, 'd': desc, 'c': CSS, 'b': body, 'r': state['run_at']}

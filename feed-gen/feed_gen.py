@@ -1,0 +1,82 @@
+import json, datetime, xml.etree.ElementTree as ET
+
+WATCH_STATE = '/opt/watcher/state.json'
+WATCH_STATE2 = '/opt/watchdog/state.json'
+SITE = 'long-one.run'
+
+
+def atom_feed(title, subtitle, feed_url, updated, entries):
+    root = ET.Element('feed', xmlns='http://www.w3.org/2005/Atom')
+    ET.SubElement(root, 'id').text = feed_url
+    ET.SubElement(root, 'title').text = title
+    ET.SubElement(root, 'subtitle').text = subtitle
+    ET.SubElement(root, 'updated').text = updated
+    link = ET.SubElement(root, 'link')
+    link.set('href', feed_url)
+    author = ET.SubElement(root, 'author')
+    ET.SubElement(author, 'name').text = SITE
+    ET.SubElement(author, 'email').text = 'longone2500@proton.me'
+    for e in entries:
+        ent = ET.SubElement(root, 'entry')
+        ET.SubElement(ent, 'id').text = e['id']
+        ET.SubElement(ent, 'updated').text = e['updated']
+        ET.SubElement(ent, 'title').text = e['title']
+        l = ET.SubElement(ent, 'link')
+        l.set('href', e['link'])
+        c = ET.SubElement(ent, 'content')
+        c.set('type', 'text')
+        c.text = e['content']
+    body = ET.tostring(root, encoding='utf-8').decode('utf-8')
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + body
+
+
+def build_changes_feed():
+    st = json.load(open(WATCH_STATE, encoding='utf-8'))
+    entries = []
+    for c in st.get('changes', [])[::-1][:40]:
+        entries.append({
+            'id': c['id'] + '-' + c['date'],
+            'updated': c.get('run_at') or st.get('run_at'),
+            'title': c['name'] + ' — ' + c['date'],
+            'link': c['url'],
+            'content': '新增 ' + str(c['added']) + ' 行，删除 ' + str(c['removed']) + ' 行；上次快照 '
+                       + str(c.get('prev_date') or '无') + '。抓取时间 ' + c.get('run_at', ''),
+        })
+    if not entries:
+        entries.append({
+            'id': 'baseline-' + datetime.date.today().isoformat(),
+            'updated': st.get('run_at') or datetime.datetime.now().isoformat(timespec='seconds'),
+            'title': '基线建立',
+            'link': 'https://jiankong.long-one.run/',
+            'content': '第一次运行建立基线，之后任何改动都会出现在这里。',
+        })
+    xml = atom_feed('变更监控 ChangeWatch', '每天抓取的政策、利率与安全公告页面的改动',
+                    'https://jiankong.long-one.run/feed.xml',
+                    st.get('run_at') or datetime.datetime.now().isoformat(timespec='seconds'), entries)
+    open('/srv/jiankong/feed.xml', 'w', encoding='utf-8').write(xml)
+    return len(entries)
+
+
+def build_alerts_feed():
+    st = json.load(open(WATCH_STATE2, encoding='utf-8'))
+    alerts = st.get('alerts', [])
+    updated = st.get('run_at') or datetime.datetime.now().isoformat(timespec='seconds')
+    entries = []
+    for a in alerts[:40]:
+        entries.append({'id': 'alert-' + str(hash(a)) + '-' + updated[:10], 'updated': updated,
+                        'title': a, 'link': 'https://shouwei.long-one.run/alerts.html',
+                        'content': a})
+    certs = [c for c in st.get('certs', []) if c['status'] == 'ok']
+    soon = [c for c in certs if c.get('days_left', 999) <= 30]
+    entries.append({'id': 'cert-status-' + updated[:10], 'updated': updated,
+                    'title': '证书状态：已签 ' + str(len(certs)) + ' 张，30 天内到期 ' + str(len(soon)) + ' 张',
+                    'link': 'https://shouwei.long-one.run/',
+                    'content': '域名到期 ' + str(st.get('whois', {}).get('expiry')) + '；告警 ' + str(len(alerts)) + ' 条。'}
+                   )
+    xml = atom_feed('值守告警 Watchdog', '域名、证书、可用性与定时任务的异常',
+                    'https://shouwei.long-one.run/feed.xml', updated, entries)
+    open('/srv/shouwei/feed.xml', 'w', encoding='utf-8').write(xml)
+    return len(entries)
+
+
+print('changes feed entries:', build_changes_feed(), '| alerts feed entries:', build_alerts_feed())
