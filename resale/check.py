@@ -91,8 +91,11 @@ OG_HTML = ('<meta property="og:image" content="https://ershou.long-one.run/og.pn
 total = sum(int(c['price']) for c in checks)
 plats = {}
 for c in checks:
+statuses = {}
+for c in checks:
+    statuses[c['status']] = statuses.get(c['status'], 0) + 1
     plats[c['platform']] = plats.get(c['platform'], 0) + 1
-summary = '<div class="note">合计估值 ' + str(total) + ' 元，按平台：' + ' / '.join(
+summary = '<div class="note">合计估值 ' + str(total) + ' 元，按平台：' + ' / '.join(k + ' ' + str(v) + ' 条' for k, v in plats.items()) + '；按状态：' + ' / '.join(k + ' ' + str(v) + ' 条' for k, v in statuses.items()) + '。</div>'
     k + ' ' + str(v) + ' 条' for k, v in plats.items()) + '</div>'
 
 open('/srv/ershou/index.html', 'w', encoding='utf-8').write(
