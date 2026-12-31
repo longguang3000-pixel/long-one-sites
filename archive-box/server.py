@@ -128,6 +128,7 @@ class H(BaseHTTPRequestHandler):
         if path == '/search':
             term = qs.get('q', '').strip()
             ext = qs.get('ext', '').strip()
+            limit = int(qs.get('limit', 25) or 25)
             if not term:
                 return self.send(200, page('搜索', '输入关键词检索本机档案。',
                                            '<div class="note">没有输入关键词。首页的搜索框可用。</div>'))
@@ -135,8 +136,8 @@ class H(BaseHTTPRequestHandler):
                 rows = self.db().execute(
                     'SELECT d.id, d.name, d.date, d.ext, d.bytes, snippet(docs_fts, 1, "[", "]", "…", 12) '
                     'FROM docs_fts JOIN docs d ON d.rowid=docs_fts.rowid WHERE docs_fts MATCH ?'
-                    + (' AND d.ext = ?' if ext else '') + ' ORDER BY rank LIMIT 25',
-                    (term,) + ((ext,) if ext else ())).fetchall()
+                    + (' AND d.ext = ?' if ext else '') + ' ORDER BY rank LIMIT ?',
+                    (term,) + ((ext,) if ext else ()) + (limit,)).fetchall()
             except Exception as e:
                 return self.send(200, page('搜索：%s' % term, '检索失败',
                                            '<div class="note">查询语法不被接受：%s</div>' % html.escape(repr(e)[:120])))
@@ -181,7 +182,10 @@ class H(BaseHTTPRequestHandler):
             return self.send(200, page('档案：%s' % r[0], '归档原文内容。', body))
         if path == '/stats.json':
             rows = self.db().execute('SELECT id, name, date, ext, bytes FROM docs ORDER BY id DESC LIMIT 200').fetchall()
-            return self.send(200, json.dumps({'count': len(rows), 'items': [
+            by_ext = {}
+            for r in rows:
+                by_ext[r[3] or 'none'] = by_ext.get(r[3] or 'none', 0) + 1
+            return self.send(200, json.dumps({'count': len(rows), 'by_ext': by_ext, 'items': [
                 {'id': r[0], 'name': r[1], 'date': r[2], 'ext': r[3], 'bytes': r[4]} for r in rows]}, ensure_ascii=False))
         if path == '/robots.txt':
             return self.send(200, 'User-agent: *\nAllow: /\nDisallow: /file/\nSitemap: https://archive.long-one.run/sitemap.xml\n', 'text/plain; charset=utf-8')

@@ -26,14 +26,17 @@ def tls_time(host):
     t0 = time.perf_counter()
     try:
         c = ssl.create_default_context()
+        c.set_alpn_protocols(['h2', 'http/1.1'])
         with socket.create_connection(('127.0.0.1', 443), timeout=10) as s:
             with c.wrap_socket(s, server_hostname=host) as tls:
                 ver = tls.version()
                 cipher = tls.cipher()[0]
+                alpn = tls.selected_alpn_protocol() or 'none'
         return {'host': host, 'ms': round((time.perf_counter() - t0) * 1000, 2), 'version': ver,
-                'cipher': cipher, 'ok': True}
+                'cipher': cipher, 'alpn': alpn, 'ok': True}
     except Exception as e:
         return {'host': host, 'ms': None, 'ok': False, 'error': repr(e)[:90]}
+
 
 def http_time(url, gzip=False):
     t0 = time.perf_counter()
@@ -190,7 +193,7 @@ def td(v, unit=''):
 body = '<div class="note">存在理由：这些数字是这台机器上跑出来的，带运行时间、方法和原始 JSON；不引用别人的结论，别人也没法替你跑。</div>'
 body += '<h2>DNS 解析耗时</h2><table><tr><th>主机</th><th>毫秒</th></tr>' + ''.join(
     '<tr><td>%s</td><td>%s</td></tr>' % (d['host'], td(d['ms'])) for d in data['dns']) + '</table>'
-body += '<h2>TLS 握手耗时（含版本与套件）</h2><table><tr><th>主机</th><th>毫秒</th><th>版本</th><th>套件</th></tr>' + ''.join(
+body += '<h2>TLS 握手耗时（含版本、套件与 ALPN）</h2><table><tr><th>主机</th><th>毫秒</th><th>版本</th><th>套件</th><th>ALPN</th></tr>' + ''.join(
     '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (t['host'], td(t['ms']), t.get('version') or '—', t.get('cipher') or '—')
     for t in data['tls']) + '</table>'
 body += '<h2>延迟分布（每站 20 次采样）</h2><table><tr><th>地址</th><th>最小</th><th>P50</th><th>P95</th><th>最大</th></tr>'
