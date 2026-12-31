@@ -207,6 +207,16 @@ body += '<h2>gzip 压缩比</h2><table><tr><th>主机</th><th>未压缩</th><th>
 body += '<h2>并发吞吐（16 线程）</h2><table><tr><th>地址</th><th>请求数</th><th>成功</th><th>秒</th><th>每秒请求</th></tr>' + ''.join(
     '<tr><td>%s</td><td>%d</td><td>%d</td><td>%s</td><td>%s</td></tr>' % (x['url'], x['requests'], x['success'], x['seconds'], x['rps'])
     for x in data['throughput']) + '</table>'
+trend = hist[-10:][::-1]
+trend_rows = []
+for h in trend:
+    ms = [v for v in h.get('dns_ms', []) if v]
+    rps = h.get('rps')
+    trend_rows.append('<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (
+        h['run_at'][:16].replace('T', ' '),
+        td(round(sum(ms) / len(ms), 2) if ms else None),
+        td(round(rps, 1) if rps else None)))
+body += '<h2>最近 %d 次运行对比</h2><table><tr><th>运行时间</th><th>DNS 平均毫秒</th><th>并发吞吐平均 rps</th></tr>' % len(trend_rows) + ''.join(trend_rows) + '</table>'
 open('/srv/cesuo/index.html', 'w', encoding='utf-8').write(
     '''<!doctype html>
 <html lang="zh-CN">
