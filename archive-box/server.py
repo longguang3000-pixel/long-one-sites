@@ -135,10 +135,10 @@ class H(BaseHTTPRequestHandler):
             body = '<div class="note">关键词「%s」命中 %d 条。结果按相关度排。</div>' % (html.escape(term), len(rows)) + (hits or '<p>没有命中。</p>')
             return self.send(200, page('搜索：%s' % term, '本机全文检索结果。', body, 'https://archive.long-one.run/search?q=' + term))
         if path == '/files.json':
-            rows = self.db().execute('SELECT id, name, kind, size, dated FROM files ORDER BY dated DESC').fetchall()
+            rows = self.db().execute('SELECT id, name, ext, bytes, date, path FROM docs ORDER BY date DESC').fetchall()
             out = json.dumps({'count': len(rows),
-                              'files': [{'id': r[0], 'name': r[1], 'kind': r[2], 'size': r[3], 'dated': r[4]} for r in rows]},
-                             ensure_ascii=False)
+                              'files': [{'id': r[0], 'name': r[1], 'ext': r[2], 'bytes': r[3], 'date': r[4],
+                                        'url': '/file/' + str(r[0])} for r in rows]}, ensure_ascii=False)
             self.send_response(200)
             self.send_header('Content-Type', 'application/json; charset=utf-8')
             self.end_headers()

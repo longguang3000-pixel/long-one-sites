@@ -103,6 +103,6 @@ open('/srv/ershou/index.html', 'w', encoding='utf-8').write(
     '<table><tr><th>物品</th><th>平台</th><th>现价</th><th>挂牌天数</th><th>链接状态</th><th>检查时间</th></tr>' + rows + '</table>\n'
     '<h2>条目详情</h2>' + price_hist +
     '<p class="mono">条目与价格在本机 <code>/opt/resale/items.json</code> 维护；改了价格，下一次运行会自动记进调价历史。</p>\n'
-    '</div>\n<footer>ershou.long-one.run · <a href="https://long-one.run/">站点目录</a></footer>\n</body>\n</html>\n')
+    '</div>\n<img src="/history.svg" alt="挂牌现价与挂牌天数" width="680" height="280">\n<footer>ershou.long-one.run · <a href="https://long-one.run/">站点目录</a></footer>\n</body>\n</html>\n')
 json.dump({'run_at': now, 'checks': checks}, open(CHECKS, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('resale run:', len(checks), 'items,', alive, 'links alive')
