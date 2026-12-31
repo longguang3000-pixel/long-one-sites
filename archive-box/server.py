@@ -119,7 +119,14 @@ class H(BaseHTTPRequestHandler):
                     qs[k] = urllib.parse.unquote_plus(v)
         if path == '/' or path == '':
             n = self.db().execute('SELECT COUNT(*) FROM docs').fetchone()[0]
-            body = ('<div class="note">存在理由：聊天记录、导出文件、文档放进来在本机解析成可全文搜索的档案；'
+            ext_counts = {}
+            for row in self.db().execute('SELECT ext FROM docs').fetchall():
+                ext_counts[row[0] or 'none'] = ext_counts.get(row[0] or 'none', 0) + 1
+            latest = self.db().execute('SELECT date FROM docs ORDER BY date DESC LIMIT 1').fetchone()
+            summary = '<div class="note">当前 ' + str(n) + ' 条：' + ' · '.join(
+                k + ' ' + str(v) for k, v in sorted(ext_counts.items())) + ' · 最新 ' +
+                (latest[0][:16].replace('T', ' ') if latest else '还没有档案') + '</div>'
+            body = summary + ('<div class="note">存在理由：聊天记录、导出文件、文档放进来在本机解析成可全文搜索的档案；'
                     '不上传任何第三方，搜索在自己的服务器上执行。当前 %d 条。</div>' % n +
                     '<form method="post" action="/upload" enctype="multipart/form-data">'
                     '<input type="file" name="file"><button type="submit">上传归档</button></form>'
