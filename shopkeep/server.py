@@ -23,6 +23,10 @@ CSS = ('body{font-family:system-ui,sans-serif;margin:0;color:#1a2230;background:
        '.note{background:#fff;border-left:4px solid #3b82f6;padding:12px 16px;font-size:15px;color:#39485c;margin:18px 0}'
        '.mono{font-family:ui-monospace,monospace;font-size:13px;color:#39485c}footer{margin-top:34px;font-size:14px;color:#6b7a8d}')
 
+def host_of(url):
+    return url.split("//")[1].split("/")[0]
+
+
 def page(title, desc, body, canonical='https://dianzhang.long-one.run/'):
     return ('<!doctype html>\n<html lang="zh-CN">\n<head>\n'
             '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
@@ -30,7 +34,12 @@ def page(title, desc, body, canonical='https://dianzhang.long-one.run/'):
             '<meta name="description" content="' + html.escape(desc) + '">\n'
             '<link rel="canonical" href="' + canonical + '">\n'
             '<meta property="og:title" content="' + html.escape(title) + '">'
-            '<meta property="og:description" content="' + html.escape(desc) + '">\n'
+            '<meta property="og:description" content="' + html.escape(desc) + '">\n'            '<meta property="og:image" content="https://' + host_of(canonical) + '/og.png">'
+            '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            '<meta property="og:image:alt" content="' + html.escape(title) + '">'
+            '<meta name="twitter:card" content="summary_large_image">'
+            '<meta name="twitter:image" content="https://' + host_of(canonical) + '/og.png">
+'
             '<link rel="icon" href="/favicon.png" type="image/png">\n<style>' + CSS + '</style>\n</head>\n<body>\n'
             '<div class="nav"><a href="https://long-one.run/">站点目录</a><a href="/day">今日排期</a><a href="/ledger.json">台账导出</a></div>\n'
             '<main><h1>' + html.escape(title) + '</h1><p class="sub">' + html.escape(desc) + '</p>' + body + '</main>\n'
