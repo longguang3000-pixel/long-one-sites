@@ -75,7 +75,7 @@ def page(title, desc, body, canonical='https://archive.long-one.run/'):
             '<meta name="twitter:image" content="https://' + host_of(canonical) + '/og.png">\n'
             '<script type="application/ld+json">' + json.dumps(LD_OBJ, ensure_ascii=False) + '</script>\n'
             '<link rel="icon" href="/favicon.png" type="image/png">\n<style>' + CSS + '</style>\n</head>\n<body>\n'
-            '<div class="nav"><a href="https://long-one.run/">站点目录</a><a href="/search?q=&amp;">搜索</a><a href="/search?q=%E4%BF%9D%E9%99%89&ext=md">只看 md</a><a href="/stats.json">统计</a><a href="/files.json">清单</a></div>\n'
+            '<div class="nav"><a href="https://long-one.run/">站点目录</a><a href="/search?q=&amp;">搜索</a><a href="/search?q=%E4%BF%9D%E9%99%89&ext=md">只看 md</a><a href="/stats.json">统计</a><a href="/files.json">清单</a><a href="/browse">浏览</a></div>\n'
             '<main><h1>' + html.escape(title) + '</h1><p class="sub">' + html.escape(desc) + '</p>' + body + '</main>\n'
             '<footer>archive.long-one.run · 本机解析，数据不经过第三方 · <a href="https://long-one.run/">站点目录</a></footer>\n'
             '</body>\n</html>\n')
@@ -136,7 +136,19 @@ class H(BaseHTTPRequestHandler):
                            % (r[0], html.escape(r[1]), r[2], r[3], r[4], html.escape(r[5] or '')) for r in rows)
             body = '<div class="note">关键词「%s」命中 %d 条。结果按相关度排。</div>' % (html.escape(term), len(rows)) + (hits or '<p>没有命中。</p>')
             return self.send(200, page('搜索：%s' % term, '本机全文检索结果。', body, 'https://archive.long-one.run/search?q=' + term))
-        if path == '/files.json':
+        if path == '/browse':
+            rows = self.db().execute('SELECT id, name, ext, bytes, date FROM docs ORDER BY date DESC').fetchall()
+            groups = {}
+            for r in rows:
+                groups.setdefault(str(r[4])[:10], []).append(r)
+            body = ''
+            for day, items in groups.items():
+                body += '<h2>' + day + '</h2>' + ''.join(
+                    '<div class="hit"><a href="/file/%d">%s</a> · %s · %d 字节</div>' % (r[0], html.escape(r[1]), r[2], r[3])
+                    for r in items)
+            return self.send(200, page('归档浏览', '按归档日期浏览所有已解析文件。', body, 'https://archive.long-one.run/browse'))
+
+        if path == '/files.json'
             rows = self.db().execute('SELECT id, name, ext, bytes, date, path FROM docs ORDER BY date DESC').fetchall()
             out = json.dumps({'count': len(rows),
                               'files': [{'id': r[0], 'name': r[1], 'ext': r[2], 'bytes': r[3], 'date': r[4],
