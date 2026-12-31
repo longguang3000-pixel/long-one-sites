@@ -161,6 +161,7 @@ t.write('''<!doctype html>
 <table><tr><th>事项</th><th>来源状态</th><th>可达来源标题</th><th>核验时间</th></tr>''' + rows + '''</table>
 <h2>逐项步骤</h2>''' + detail + '''
 </div>
+<p class="mono">核验数据导出：<a href="/checks.json">checks.json</a></p>
 <footer>banshi.long-one.run · 来源为政府公开页面 · <a href="https://long-one.run/">站点目录</a></footer>
 </body>
 </html>
