@@ -38,7 +38,7 @@ def page(title, desc, body, canonical='https://dianzhang.long-one.run/'):
             '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
             '<meta property="og:image:alt" content="' + html.escape(title) + '">'
             '<meta name="twitter:card" content="summary_large_image">'
-            '<meta name="twitter:image" content="https://' + host_of(canonical) + '/og.png">
+            '<meta name="twitter:image" content="https://' + host_of(canonical) + '/og.png">'\n'
 '
             '<link rel="icon" href="/favicon.png" type="image/png">\n<style>' + CSS + '</style>\n</head>\n<body>\n'
             '<div class="nav"><a href="https://long-one.run/">站点目录</a><a href="/day">今日排期</a><a href="/ledger.json">台账导出</a></div>\n'
