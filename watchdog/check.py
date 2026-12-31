@@ -205,6 +205,13 @@ body += '<h2>域名到期</h2><table><tr><th>域名</th><th>到期</th><th>状�
     w['domain'], w.get('expiry') or '未取到', 'ok' if w['status'] == 'ok' else 'bad', w['status'])
 
 body += '<h2>TLS 证书剩余天数</h2><table><tr><th>主机</th><th>到期</th><th>剩余</th></tr>'
+signed = [c for c in certs if c['status'] == 'ok' and c['days_left'] is not None]
+if signed:
+    avg = round(sum(c['days_left'] for c in signed) / len(signed), 1)
+    least = min(signed, key=lambda c: c['days_left'])
+    body += '<div class="note">已签 ' + str(len(signed)) + ' 张证书，平均剩余 ' + str(avg) + ' 天，最少 '
+              str(least['days_left']) + ' 天（' + least['host'] + '）。</div>'
+
 for c in certs:
     if c['status'] == 'ok':
         cls = 'bad' if c['days_left'] < 30 else ('warn' if c['days_left'] < 60 else 'ok')
