@@ -100,3 +100,4 @@ checked, and what is exported. The directory links all seven.
 - ErrandList counts listed errands and the total number of documents they ask for
 - Measure reports the average TLS handshake time and the fastest host with its ALPN
 - Watchdog states signed certificate count, average days left, and nearest expiry
+- Directory card copy names the newest summary each service page shows
