@@ -1,4 +1,5 @@
 import subprocess
+TARGET_IP = '107.151.233.40'
 import socket
 import json, os, socket, subprocess, ssl, datetime, urllib.request, re
 
@@ -8,7 +9,6 @@ TOOL_HOSTS = ['long-one.run', 'kingkong.long-one.run', 'longone.long-one.run', '
               'shouwei.long-one.run', 'ershou.long-one.run', 'archive.long-one.run', 'dianzhang.long-one.run']
 
 SERVICE_HOSTS = ['jiankong.long-one.run', 'cesuo.long-one.run', 'banshi.long-one.run',
-TARGET_IP = '107.151.233.40'
                  'shouwei.long-one.run', 'ershou.long-one.run', 'archive.long-one.run',
                  'dianzhang.long-one.run']
 IP = '107.151.233.40'
