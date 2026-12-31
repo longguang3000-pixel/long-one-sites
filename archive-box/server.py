@@ -128,7 +128,7 @@ class H(BaseHTTPRequestHandler):
                     '<script>document.getElementById("pasteBtn").onclick=function(){'
                     'var v=document.getElementById("paste").value;'
                     'fetch("/upload",{method:"POST",headers:{"Content-Type":"application/json"},'
-                    'body:JSON.stringify({filename:"paste.txt",content:v})})
+                    'body:JSON.stringify({filename:"paste.txt",content:v})})'
                     '.then(function(r){return r.text()}).then(function(t){document.getElementById("out").innerHTML=t});};</script>'
                     '<p class="mono">支持文本类文件：txt / md / csv / json / log / html / xml / yaml；单文件上限 5MB。</p>')
             return self.send(200, page('归档柜 ArchiveBox', '本机解析、全文搜索的私人档案，数据不经过第三方。', body))
