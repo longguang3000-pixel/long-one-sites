@@ -50,7 +50,7 @@ def page(title, desc, body, canonical='https://dianzhang.long-one.run/'):
             '<meta name="twitter:image" content="https://' + host_of(canonical) + '/og.png">\n'
             '<script type="application/ld+json">' + json.dumps(LD_OBJ, ensure_ascii=False) + '</script>\n'
             '<link rel="icon" href="/favicon.png" type="image/png">\n<style>' + CSS + '</style>\n</head>\n<body>\n'
-            '<div class="nav"><a href="https://long-one.run/">站点目录</a><a href="/day">今日排期</a><a href="/week">本周</a><a href="/week">本周</a><a href="/ledger.json">台账导出</a><a href="/export.csv">CSV</a></div>\n'
+            '<div class="nav"><a href="https://long-one.run/">站点目录</a><a href="/day">今日排期</a><a href="/week">本周</a><a href="/search?customer=%E5%BC%A0">查客户</a><a href="/week">本周</a><a href="/search?customer=%E5%BC%A0">查客户</a><a href="/ledger.json">台账导出</a><a href="/export.csv">CSV</a></div>\n'
             '<main><h1>' + html.escape(title) + '</h1><p class="sub">' + html.escape(desc) + '</p>' + body + '</main>\n'
             '<footer>dianzhang.long-one.run · 台账存在本机 sqlite · <a href="https://long-one.run/">站点目录</a></footer>\n'
             '</body>\n</html>\n')
@@ -141,9 +141,18 @@ class H(BaseHTTPRequestHandler):
                                 'WHERE day >= ? AND day <= ? ORDER BY day, slot',
                                 (monday.isoformat(), sunday.isoformat())).fetchall()
             body = (self.table(rows) if rows else '<div class="note">本周没有预约。</div>') +                    '<p class="mono">本周区间 ' + monday.isoformat() + ' 至 ' + sunday.isoformat()
-            body += ' · <a href="/week">本周</a> · <a href="/day">今日</a></p>'
+            body += ' · <a href="/week">本周</a><a href="/search?customer=%E5%BC%A0">查客户</a> · <a href="/day">今日</a></p>'
             return self.send(200, page('本周排期', '本周 ' + monday.isoformat() + ' 到 ' + sunday.isoformat()
                                        + ' 的预约、时段与到店状态。', body, 'https://dianzhang.long-one.run/week'))
+
+        if path == '/search':
+            cust = qs.get('customer', '')
+            rows = db().execute('SELECT id, customer, phone, service, slot, day, status, note FROM bookings '
+                                'WHERE customer LIKE ? ORDER BY day DESC LIMIT 60', ('%' + cust + '%',)).fetchall()
+            body = (self.table(rows) if rows else
+                    '<div class="note">没有找到客户「' + html.escape(cust) + '」的预约。</div>') + \
+                   '<p class="mono">再查：<a href="/search?customer=' + cust + '">同一关键词</a> · <a href="/">全部台账</a></p>'
+            return self.send(200, page('客户查询', '按客户称呼查预约记录。', body, 'https://dianzhang.long-one.run/search'))
 
         if path == '/ledger.json':
             rows = self.rows()

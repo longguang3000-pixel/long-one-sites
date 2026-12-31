@@ -1,4 +1,4 @@
-import os, re, sqlite3, threading, datetime, json, html, urllib.parse
+import os, re, sqlite3, hashlib, threading, datetime, json, html, urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 DB = '/opt/archive/archive.db'
@@ -29,6 +29,10 @@ def extract(raw, name):
     return text
 
 def store(c, name, raw):
+    digest = hashlib.sha256(raw).hexdigest()[:16]
+    dup = c.execute('SELECT id FROM docs WHERE hash=?', (digest,)).fetchone()
+    if dup:
+        return dup[0], True
     ext = os.path.splitext(name)[1].lower()
     safe = re.sub(r'[^A-Za-z0-9._\-]', '_', name)[:80]
     stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
@@ -36,11 +40,11 @@ def store(c, name, raw):
     with open(os.path.join(FILES, fname), 'wb') as f:
         f.write(raw)
     text = extract(raw, name)
-    cur = c.execute('INSERT INTO docs(name, date, ext, bytes, path) VALUES(?,?,?,?,?)',
-                    (name, datetime.datetime.now().isoformat(timespec='seconds'), ext, len(raw), fname))
+    cur = c.execute('INSERT INTO docs(name, date, ext, bytes, path, hash) VALUES(?,?,?,?,?,?)',
+                    (name, datetime.datetime.now().isoformat(timespec='seconds'), ext, len(raw), fname, digest))
     c.execute('INSERT INTO docs_fts(rowid, name, text) VALUES(?,?,?)', (cur.lastrowid, name, text))
     c.commit()
-    return cur.lastrowid
+    return cur.lastrowid, False
 
 LD_OBJ = {"@type": "WebApplication", "name": "归档柜 ArchiveBox", "description": "上传文本类文件，在本机解析并用 SQLite FTS5 trigram 索引做全文搜索，数据不经过第三方。", "applicationCategory": "UtilityApplication", "operatingSystem": "Web", "url": "https://archive.long-one.run/"}
 
@@ -230,9 +234,11 @@ class H(BaseHTTPRequestHandler):
         if ext not in TEXT_EXT:
             return self.send(200, page('归档失败', '不支持的文件类型',
                                        '<div class="note">%s 不是文本类文件，暂不支持解析。支持 txt / md / csv / json / log / html / xml / yaml。</div>' % html.escape(name)))
-        rid = store(self.db(), name, raw)
-        body = '<div class="note">已归档：%s · %d 字节 · id %d。可在 <a href="/file/%d">原文页</a> 查看，或到首页搜索关键词。</div>' % (
-            html.escape(name), len(raw), rid, rid)
+        rid, dup = store(self.db(), name, raw)
+        if dup:
+            body = '<div class="note">同一内容已经归档过：id %d，这次没有重复写入。</div>' % rid
+        else:
+            body = '<div class="note">已归档：%s · %d 字节 · id %d。可在 <a href="/file/%d">原文页</a> 查看，或到首页搜索关键词。</div>' % (name, len(raw), rid, rid)
         return self.send(200, page('归档完成', '文件已在本机解析并索引。', body))
 
     def log_message(self, fmt, *args):
