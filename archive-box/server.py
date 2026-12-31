@@ -52,6 +52,10 @@ CSS = ('body{font-family:system-ui,sans-serif;margin:0;color:#1a2230;background:
        '.mono{font-family:ui-monospace,monospace;font-size:13px;color:#39485c}'
        'footer{margin-top:34px;font-size:14px;color:#6b7a8d}')
 
+def host_of(url):
+    return url.split("//")[1].split("/")[0]
+
+
 def page(title, desc, body, canonical='https://archive.long-one.run/'):
     return ('<!doctype html>\n<html lang="zh-CN">\n<head>\n'
             '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
@@ -60,6 +64,7 @@ def page(title, desc, body, canonical='https://archive.long-one.run/'):
             '<link rel="canonical" content="%s">\n' % (html.escape(title), html.escape(desc), canonical) +
             '<link rel="canonical" href="%s">\n' % canonical +
             '<meta property="og:title" content="%s"><meta property="og:description" content="%s">\n' % (html.escape(title), html.escape(desc)) +
+            '<meta property="og:image" content="https://' + host_of(canonical) + '/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://' + host_of(canonical) + '/og.png">'
             '<link rel="icon" href="/favicon.png" type="image/png">\n<style>%s</style>\n</head>\n<body>\n'
             '<div class="nav"><a href="https://long-one.run/">站点目录</a><a href="/search?q=&amp;">搜索</a><a href="/stats.json">统计</a></div>\n'
             '<main><h1>%s</h1><p class="sub">%s</p>%s</main>\n'
