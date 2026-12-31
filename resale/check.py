@@ -25,7 +25,7 @@ hist = json.load(open(HIST, encoding='utf-8')) if os.path.exists(HIST) else {}
 now = datetime.datetime.now().isoformat(timespec='seconds')
 checks = []
 for it in items:
-    prev = hist.get(it['id']) or {}
+    prev = hist.get(it['id'])
     price_changed = bool(prev) and prev.get('price') != it['price']
     if price_changed:
         hist[it['id']] = {'price': it['price'], 'changed_at': now,
@@ -82,6 +82,12 @@ CSS = ('body{margin:0;font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-seri
        '.note{background:#fff;border-left:4px solid #1a5fb4;padding:12px 16px;font-size:15px;color:#39485c;margin:16px 0}'
        '.mono{font-family:ui-monospace,monospace;font-size:13px;color:#39485c}footer{margin-top:28px;color:#8b9098;font-size:13px}')
 
+OG_HTML = ('<meta property="og:image" content="https://ershou.long-one.run/og.png">'
+           '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+           '<meta property="og:image:alt" content="二手挂牌台账与每日链接存活检查">'
+           '<meta name="twitter:card" content="summary_large_image">'
+           '<meta name="twitter:image" content="https://ershou.long-one.run/og.png">\n')
+
 open('/srv/ershou/index.html', 'w', encoding='utf-8').write(
     '<!doctype html>\n<html lang="zh-CN">\n<head>\n'
     '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
@@ -89,12 +95,7 @@ open('/srv/ershou/index.html', 'w', encoding='utf-8').write(
     '<meta name="description" content="挂出去的东西的台账：挂牌天数、现价、调价次数、链接存活每天检查一次。\n">\n'
     '<link rel="canonical" href="https://ershou.long-one.run/">\n'
     '<meta property="og:title" content="二手追踪 ResaleTrack"><meta property="og:description" content="二手挂牌台账与每日链接存活检查。">\n'
-    '<link rel="icon" href="/favicon.png" type="image/png">\n<style>' + CSS + '</style>\n<meta property="og:image" content="https://ershou.long-one.run/og.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="二手挂牌台账与每日链接存活检查">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ershou.long-one.run/og.png">
-</head>\n<body>\n'
+    '<link rel="icon" href="/favicon.png" type="image/png">\n<style>' + CSS + '</style>\n' + OG_HTML + '</head>\n<body>\n'
     '<div class="wrap">\n'
     '<h1>二手追踪 ResaleTrack</h1><p class="sub">自己挂出去的东西记在这里：挂牌多久、现价多少、调过几次价、链接还在不在。</p>\n'
     '<div class="note">存在理由：挂牌后没人提醒你降价、链接挂了也不知道；这台服务器每天检查一次链接，并把调价记下。'
