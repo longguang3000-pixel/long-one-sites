@@ -1,3 +1,4 @@
+import socket
 import json, socket, ssl, time, urllib.request, datetime, os, concurrent.futures
 
 HOSTS = ['long-one.run', 'kingkong.long-one.run', 'longone.long-one.run', 'gesui.long-one.run',
@@ -157,6 +158,13 @@ for h in SERVICE_HOSTS:
 hist = []
 if os.path.exists(STATE):
     hist = json.load(open(STATE, encoding='utf-8'))
+for h in SERVICE_HOSTS:
+    try:
+        t0 = time.perf_counter()
+        socket.getaddrinfo(h, 443, type=socket.SOCK_STREAM)
+        data['dns'].append({'host': h, 'ms': round((time.perf_counter() - t0) * 1000, 2), 'ok': True})
+    except Exception:
+        data['dns'].append({'host': h, 'ms': None, 'ok': False, 'error': 'NXDOMAIN'})
 hist.append({'run_at': run_at, 'dns_ms': [d['ms'] for d in data['dns']],
              'tls_ms': [t['ms'] for t in data['tls']],
              'http_ms': [x['ms'] for x in data['http']],

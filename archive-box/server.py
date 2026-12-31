@@ -75,7 +75,7 @@ def page(title, desc, body, canonical='https://archive.long-one.run/'):
             '<meta name="twitter:image" content="https://' + host_of(canonical) + '/og.png">\n'
             '<script type="application/ld+json">' + json.dumps(LD_OBJ, ensure_ascii=False) + '</script>\n'
             '<link rel="icon" href="/favicon.png" type="image/png">\n<style>' + CSS + '</style>\n</head>\n<body>\n'
-            '<div class="nav"><a href="https://long-one.run/">站点目录</a><a href="/search?q=&amp;">搜索</a><a href="/stats.json">统计</a><a href="/files.json">清单</a></div>\n'
+            '<div class="nav"><a href="https://long-one.run/">站点目录</a><a href="/search?q=&amp;">搜索</a><a href="/search?q=%E4%BF%9D%E9%99%89&ext=md">只看 md</a><a href="/stats.json">统计</a><a href="/files.json">清单</a></div>\n'
             '<main><h1>' + html.escape(title) + '</h1><p class="sub">' + html.escape(desc) + '</p>' + body + '</main>\n'
             '<footer>archive.long-one.run · 本机解析，数据不经过第三方 · <a href="https://long-one.run/">站点目录</a></footer>\n'
             '</body>\n</html>\n')
@@ -125,8 +125,9 @@ class H(BaseHTTPRequestHandler):
             try:
                 rows = self.db().execute(
                     'SELECT d.id, d.name, d.date, d.ext, d.bytes, snippet(docs_fts, 1, "[", "]", "…", 12) '
-                    'FROM docs_fts JOIN docs d ON d.rowid=docs_fts.rowid WHERE docs_fts MATCH ? ORDER BY rank LIMIT 25',
-                    (term,)).fetchall()
+                    'FROM docs_fts JOIN docs d ON d.rowid=docs_fts.rowid WHERE docs_fts MATCH ?'
+                    + (' AND d.ext = ?' if ext else '') + ' ORDER BY rank LIMIT 25',
+                    (term,) + ((ext,) if ext else ())).fetchall()
             except Exception as e:
                 return self.send(200, page('搜索：%s' % term, '检索失败',
                                            '<div class="note">查询语法不被接受：%s</div>' % html.escape(repr(e)[:120])))

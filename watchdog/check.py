@@ -179,9 +179,7 @@ for c in certs:
 body += '</table>'
 
 ns = ns_records()
-unresolved = [h for h in SERVICE_HOSTS]
-body += '<h2>DNS 归属</h2><div class="note">域名 NS：' + ('、'.join(ns) or '未取到')
-        + '；七个服务站子域还没有 A 记录，所以外部访问不到，本机用 Host 头可以访问。加上 A 记录指向这台服务器后，值守会把它们的证书剩余天数列出来。</div>'
+body += '<h2>DNS 归属</h2><div class="note">域名 NS：' + ('、'.join(ns) or '未取到') + '；七个服务站子域还没有 A 记录，所以外部访问不到，本机用 Host 头可以访问。加上 A 记录指向这台服务器后，值守会把它们的证书剩余天数列出来。</div>'
 body += '<h2>可用性</h2><table><tr><th>地址</th><th>状态码</th><th>DNS</th></tr>'
 for a in avail:
     cls = 'ok' if a['ok'] else 'bad'
