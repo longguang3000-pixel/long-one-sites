@@ -80,3 +80,13 @@ The bare domain https://long-one.run/ is the index page for all fifteen. Repo: h
 Every service page has its own methodology page (`/methodology.html` for the static ones,
 `/methodology` for the two sqlite-backed services) covering where data lives, how it is
 checked, and what is exported. The directory links all seven.
+
+## Latest additions
+
+- Archive search bolds the matched term while still escaping the rest of the snippet
+- Archive browse filters by extension (`?ext=.md`) and says plainly when a filter is empty
+- Archive front page accepts a pasted note and posts it to `/upload` as JSON
+- Ledger has `/status/<status>` views with a count line, `/search?customer=...`, `/week`, `/export.csv`
+- Watchdog lists the next fire time of every cron job and the hosts still waiting for an A record
+- Measurement page shows the latest run's DNS and throughput averages plus a ten-run comparison table
+- Directory links all seven methodology pages and lists what each service actually does

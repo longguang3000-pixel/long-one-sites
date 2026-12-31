@@ -211,6 +211,13 @@ body += '<h2>gzip 压缩比</h2><table><tr><th>主机</th><th>未压缩</th><th>
 body += '<h2>并发吞吐（16 线程）</h2><table><tr><th>地址</th><th>请求数</th><th>成功</th><th>秒</th><th>每秒请求</th></tr>' + ''.join(
     '<tr><td>%s</td><td>%d</td><td>%d</td><td>%s</td><td>%s</td></tr>' % (x['url'], x['requests'], x['success'], x['seconds'], x['rps'])
     for x in data['throughput']) + '</table>'
+if hist:
+    last = hist[-1]
+    ms = [v for v in last.get('dns_ms', []) if v]
+    rps = [x for x in last.get('rps', []) if x]
+    body += '<div class="note">最近一次运行 ' + last['run_at'][:16].replace('T', ' ') + '：DNS 平均 ' + \
+            (str(round(sum(ms) / len(ms), 2)) if ms else '无数据') + ' ms，并发吞吐平均 ' + \
+            (str(round(sum(rps) / len(rps), 1)) if rps else '无数据') + ' rps。</div>'
 trend = hist[-10:][::-1]
 trend_rows = []
 for h in trend:

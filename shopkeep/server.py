@@ -158,8 +158,8 @@ class H(BaseHTTPRequestHandler):
             st = path.split('/status/', 1)[1]
             rows = db().execute('SELECT id, customer, phone, service, slot, day, status, note FROM bookings '
                                 'WHERE status=? ORDER BY day DESC LIMIT 120', (st,)).fetchall()
-            body = (self.table(rows) if rows else
-                    '<div class="note">没有状态为「' + html.escape(st) + '」的预约。</div>')
+            body = '<div class="note">状态「' + html.escape(st) + '」共 ' + str(len(rows)) + ' 条。</div>' + \
+                   (self.table(rows) if rows else '<p>该状态下没有记录。</p>')
             return self.send(200, page('状态筛选', '按状态查看预约记录。', body, 'https://dianzhang.long-one.run/status/' + st))
         if path == '/methodology':
             body = ('<div class="note">口径：预约写在本地 sqlite（<code>/opt/shopkeep/ledger.db</code>），'
