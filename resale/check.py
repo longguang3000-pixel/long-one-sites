@@ -88,6 +88,7 @@ OG_HTML = ('<meta property="og:image" content="https://ershou.long-one.run/og.pn
            '<meta name="twitter:card" content="summary_large_image">'
            '<meta name="twitter:image" content="https://ershou.long-one.run/og.png">\n')
 
+body += '<p class="mono">数据导出：<a href="/items.json">items.json</a> · <a href="/history.json">history.json</a> · 折线：<a href="/history.svg">history.svg</a></p>'
 open('/srv/ershou/index.html', 'w', encoding='utf-8').write(
     '<!doctype html>\n<html lang="zh-CN">\n<head>\n'
     '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'

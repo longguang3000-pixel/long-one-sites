@@ -50,7 +50,7 @@ def page(title, desc, body, canonical='https://dianzhang.long-one.run/'):
             '<meta name="twitter:image" content="https://' + host_of(canonical) + '/og.png">\n'
             '<script type="application/ld+json">' + json.dumps(LD_OBJ, ensure_ascii=False) + '</script>\n'
             '<link rel="icon" href="/favicon.png" type="image/png">\n<style>' + CSS + '</style>\n</head>\n<body>\n'
-            '<div class="nav"><a href="https://long-one.run/">站点目录</a><a href="/day">今日排期</a><a href="/week">本周</a><a href="/search?customer=%E5%BC%A0">查客户</a><a href="/week">本周</a><a href="/search?customer=%E5%BC%A0">查客户</a><a href="/ledger.json">台账导出</a><a href="/export.csv">CSV</a></div>\n'
+            '<div class="nav"><a href="https://long-one.run/">站点目录</a><a href="/day">今日排期</a><a href="/week">本周</a><a href="/search?customer=%E5%BC%A0">查客户</a><a href="/ledger.json">台账导出</a><a href="/export.csv">CSV</a><a href="/status/new">新工单</a><a href="/status/visited">已到访</a><a href="/status/done">已完成</a></div>\n'
             '<main><h1>' + html.escape(title) + '</h1><p class="sub">' + html.escape(desc) + '</p>' + body + '</main>\n'
             '<footer>dianzhang.long-one.run · 台账存在本机 sqlite · <a href="https://long-one.run/">站点目录</a></footer>\n'
             '</body>\n</html>\n')
@@ -153,6 +153,14 @@ class H(BaseHTTPRequestHandler):
                     '<div class="note">没有找到客户「' + html.escape(cust) + '」的预约。</div>') + \
                    '<p class="mono">再查：<a href="/search?customer=' + cust + '">同一关键词</a> · <a href="/">全部台账</a></p>'
             return self.send(200, page('客户查询', '按客户称呼查预约记录。', body, 'https://dianzhang.long-one.run/search'))
+
+        if path.startswith('/status/'):
+            st = path.split('/status/', 1)[1]
+            rows = db().execute('SELECT id, customer, phone, service, slot, day, status, note FROM bookings '
+                                'WHERE status=? ORDER BY day DESC LIMIT 120', (st,)).fetchall()
+            body = (self.table(rows) if rows else
+                    '<div class="note">没有状态为「' + html.escape(st) + '」的预约。</div>')
+            return self.send(200, page('状态筛选', '按状态查看预约记录。', body, 'https://dianzhang.long-one.run/status/' + st))
 
         if path == '/ledger.json':
             rows = self.rows()
