@@ -159,7 +159,7 @@ class H(BaseHTTPRequestHandler):
             groups = {}
             for r in rows:
                 groups.setdefault(str(r[4])[:10], []).append(r)
-            body = ''
+            body = '' if rows else '<div class="note">这个扩展名下没有文件。</div>'
             for day, items in groups.items():
                 body += ('<div class="note">过滤：' + html.escape(ext) + '</div>' if ext else '') + '<h2>' + day + '</h2>' + ''.join(
                     '<div class="hit"><a href="/file/%d">%s</a> · %s · %d 字节</div>' % (r[0], html.escape(r[1]), r[2], r[3])
