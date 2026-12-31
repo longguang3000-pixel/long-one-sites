@@ -126,7 +126,7 @@ class H(BaseHTTPRequestHandler):
                     '<textarea id="paste" rows="5" style="width:100%;font-family:ui-monospace,monospace" placeholder="粘贴一段文本，直接归档成可搜索的条目"></textarea>'
                     '<button type="button" id="pasteBtn">归档粘贴内容</button><div id="out"></div>'
                     '<script>document.getElementById("pasteBtn").onclick=function(){'
-                    'var v=document.getElementById("paste").value;
+                    'var v=document.getElementById("paste").value;'
                     'fetch("/upload",{method:"POST",headers:{"Content-Type":"application/json"},'
                     'body:JSON.stringify({filename:"paste.txt",content:v})})
                     '.then(function(r){return r.text()}).then(function(t){document.getElementById("out").innerHTML=t});};</script>'
