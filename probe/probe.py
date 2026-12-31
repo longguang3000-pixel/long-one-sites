@@ -52,6 +52,27 @@ def http_time(url, gzip=False):
                 'ok': False, 'error': repr(e)[:90]}
 
 
+def samples(url, n=20, host=None):
+    vals = []
+    for _ in range(n):
+        try:
+            headers = {'User-Agent': UA}
+            if host:
+                headers['Host'] = host
+            t0 = time.perf_counter()
+            r = urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=15)
+            r.read()
+            vals.append((time.perf_counter() - t0) * 1000)
+        except Exception:
+            pass
+    if not vals:
+        return None
+    vals.sort()
+    def pct(p):
+        return round(vals[min(len(vals) - 1, int(len(vals) * p))], 2)
+    return {'url': url, 'samples': len(vals), 'min': round(vals[0], 2), 'p50': pct(0.5),
+            'p95': pct(0.95), 'max': round(vals[-1], 2)}
+
 def http_local(host, gzip=False):
     t0 = time.perf_counter()
     try:
@@ -127,6 +148,11 @@ for h in SERVICE_HOSTS:
 data['http'] += svc_http
 data['gzip'] += svc_gzip
 data['throughput'] += [throughput_local(h) for h in SERVICE_HOSTS]
+data['latency'] = [samples('https://long-one.run/'), samples(DYNAMIC)]
+for h in SERVICE_HOSTS:
+    s = samples('http://127.0.0.1/', host=h)
+    if s:
+        data['latency'].append(s)
 
 hist = []
 if os.path.exists(STATE):
@@ -159,6 +185,11 @@ body += '<h2>DNS 解析耗时</h2><table><tr><th>主机</th><th>毫秒</th></tr>
 body += '<h2>TLS 握手耗时（含版本与套件）</h2><table><tr><th>主机</th><th>毫秒</th><th>版本</th><th>套件</th></tr>' + ''.join(
     '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (t['host'], td(t['ms']), t.get('version') or '—', t.get('cipher') or '—')
     for t in data['tls']) + '</table>'
+body += '<h2>延迟分布（每站 20 次采样）</h2><table><tr><th>地址</th><th>最小</th><th>P50</th><th>P95</th><th>最大</th></tr>'
+for x in data['latency']:
+    body += '<tr><td>%s</td><td>%s ms</td><td>%s ms</td><td>%s ms</td><td>%s ms</td></tr>' % (
+        x['url'], td(x['min']), td(x['p50']), td(x['p95']), td(x['max']))
+body += '</table>'
 body += '<h2>首页响应耗时</h2><table><tr><th>地址</th><th>毫秒</th><th>字节</th><th>压缩</th></tr>' + ''.join(
     '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (x['url'], td(x['ms']), x.get('bytes') or '—', x.get('encoding') or '无')
     for x in data['http']) + '</table>'
