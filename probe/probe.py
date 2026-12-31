@@ -194,7 +194,8 @@ body = '<div class="note">存在理由：这些数字是这台机器上跑出来
 body += '<h2>DNS 解析耗时</h2><table><tr><th>主机</th><th>毫秒</th></tr>' + ''.join(
     '<tr><td>%s</td><td>%s</td></tr>' % (d['host'], td(d['ms'])) for d in data['dns']) + '</table>'
 body += '<h2>TLS 握手耗时（含版本、套件与 ALPN）</h2><table><tr><th>主机</th><th>毫秒</th><th>版本</th><th>套件</th><th>ALPN</th></tr>' + ''.join(
-    '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (t['host'], td(t['ms']), t.get('version') or '—', t.get('cipher') or '—')
+    '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (t['host'], td(t['ms']), t.get('version') or '—',
+        t.get('cipher') or '—', t.get('alpn') or '—')
     for t in data['tls']) + '</table>'
 body += '<h2>延迟分布（每站 20 次采样）</h2><table><tr><th>地址</th><th>最小</th><th>P50</th><th>P95</th><th>最大</th></tr>'
 for x in data['latency']:
