@@ -211,11 +211,11 @@ trend = hist[-10:][::-1]
 trend_rows = []
 for h in trend:
     ms = [v for v in h.get('dns_ms', []) if v]
-    rps = h.get('rps')
+    rps = [x for x in h.get('rps', []) if x]
     trend_rows.append('<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (
         h['run_at'][:16].replace('T', ' '),
         td(round(sum(ms) / len(ms), 2) if ms else None),
-        td(round(rps, 1) if rps else None)))
+        td(round(sum(rps) / len(rps), 1) if rps else None)))
 body += '<h2>最近 %d 次运行对比</h2><table><tr><th>运行时间</th><th>DNS 平均毫秒</th><th>并发吞吐平均 rps</th></tr>' % len(trend_rows) + ''.join(trend_rows) + '</table>'
 open('/srv/cesuo/index.html', 'w', encoding='utf-8').write(
     '''<!doctype html>
