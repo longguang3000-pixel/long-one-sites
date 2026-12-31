@@ -134,7 +134,8 @@ class H(BaseHTTPRequestHandler):
                     '<p class="mono">换日期：<a href="/day?day=' + y + '">昨天</a> · <a href="/day?day=' + t2 + '">明天</a></p>')
             return self.send(200, page('排期 ' + day, day + ' 的预约排期与状态。', body, 'https://dianzhang.long-one.run/day'))
         if path == '/week':
-            monday = today - datetime.timedelta(days=today.weekday())
+            now_d = datetime.date.today()
+            monday = now_d - datetime.timedelta(days=now_d.weekday())
             sunday = monday + datetime.timedelta(days=6)
             rows = db().execute('SELECT id, customer, phone, service, slot, day, status, note FROM bookings '
                                 'WHERE day >= ? AND day <= ? ORDER BY day, slot',
