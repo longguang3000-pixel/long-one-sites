@@ -1,4 +1,4 @@
-import os, re, sqlite3, datetime, json, html, urllib.parse
+import os, re, sqlite3, threading, datetime, json, html, urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 DB = '/opt/archive/archive.db'
@@ -80,7 +80,17 @@ def page(title, desc, body, canonical='https://archive.long-one.run/'):
 
 class H(BaseHTTPRequestHandler):
     def db(self):
-        return sqlite3.connect(DB)
+        local = getattr(self, '_db_local', None)
+        if local is None:
+            local = threading.local()
+            self._db_local = local
+        conn = getattr(local, 'conn', None)
+        if conn is None:
+            conn = sqlite3.connect(DB)
+            conn.execute('PRAGMA journal_mode=WAL')
+            conn.execute('PRAGMA synchronous=NORMAL')
+            local.conn = conn
+        return conn
 
     def send(self, code, body, ctype='text/html; charset=utf-8'):
         b = body.encode('utf-8')
