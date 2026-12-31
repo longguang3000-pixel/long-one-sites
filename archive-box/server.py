@@ -141,7 +141,7 @@ class H(BaseHTTPRequestHandler):
                                            '<div class="note">没有输入关键词。首页的搜索框可用。</div>'))
             try:
                 rows = self.db().execute(
-                    'SELECT d.id, d.name, d.date, d.ext, d.bytes, snippet(docs_fts, 1, "[", "]", "…", 12) '
+                    'SELECT d.id, d.name, d.date, d.ext, d.bytes, snippet(docs_fts, 1, "<b>", "</b>", "…", 12) '
                     'FROM docs_fts JOIN docs d ON d.rowid=docs_fts.rowid WHERE docs_fts MATCH ?'
                     + (' AND d.ext = ?' if ext else '') + ' ORDER BY rank LIMIT ?',
                     (term,) + ((ext,) if ext else ()) + (limit,)).fetchall()
