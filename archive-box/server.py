@@ -148,7 +148,7 @@ class H(BaseHTTPRequestHandler):
                     for r in items)
             return self.send(200, page('归档浏览', '按归档日期浏览所有已解析文件。', body, 'https://archive.long-one.run/browse'))
 
-        if path == '/files.json'
+        if path == '/files.json':
             rows = self.db().execute('SELECT id, name, ext, bytes, date, path FROM docs ORDER BY date DESC').fetchall()
             out = json.dumps({'count': len(rows),
                               'files': [{'id': r[0], 'name': r[1], 'ext': r[2], 'bytes': r[3], 'date': r[4],
