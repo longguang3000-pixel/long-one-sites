@@ -96,6 +96,18 @@ class H(BaseHTTPRequestHandler):
                     k, v = kv.split('=', 1)
                     qs[k] = urllib.parse.unquote_plus(v)
         today = datetime.date.today().isoformat()
+        if path == '/export.csv':
+            rows = db().execute('SELECT day, slot, customer, phone, service, status, note FROM bookings ORDER BY day, slot').fetchall()
+            buf = 'day,slot,customer,phone,service,status,note\n'
+            for r in rows:
+                buf += ','.join('"' + str(x or '').replace('"', '""') + '"' for x in r) + '\n'
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/csv; charset=utf-8')
+            self.send_header('Content-Disposition', 'attachment; filename=ledger.csv')
+            self.end_headers()
+            self.wfile.write(buf.encode('utf-8'))
+            return
+
         if path == '/' or path == '':
             all_rows = self.rows()
             c = db()
