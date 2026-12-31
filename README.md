@@ -58,3 +58,12 @@ The bare domain https://long-one.run/ is the index page for all fifteen. Repo: h
 |  | systemd , loopback :4500 | upload, FTS5 trigram search with an  filter,  metadata export |
 |  | systemd , loopback :4501 | booking ledger in sqlite, slot-conflict rejection, , , ,  |
 
+## Endpoints beyond the landing pages
+
+- `jiankong.long-one.run/changes.html` — per-line diffs with the source URL and fetch time
+- `jiankong.long-one.run/feed.xml` — Atom feed of recorded changes
+- `cesuo.long-one.run/raw.json` — the full measurement record, plus a ten-run comparison table
+- `shouwei.long-one.run/alerts.html` — alert history; `feed.xml` for the alert feed
+- `archive.long-one.run/browse` — walk the archive by day; `/files.json` dumps metadata; `/search?q=...&ext=md` filters by extension; identical uploads are rejected by hash
+- `dianzhang.long-one.run/week` — Monday-to-Sunday schedule; `/export.csv` downloads the whole ledger; `/search?customer=...` looks up bookings
+- `banshi.long-one.run` and `ershou.long-one.run` — each page states when it was last verified and how many sources or links were reachable

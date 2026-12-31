@@ -75,6 +75,28 @@ def http_ok_local(host):
     except Exception as e:
         return {'url': 'http://' + host + '/', 'code': None, 'ok': False, 'dns': False, 'error': repr(e)[:120]}
 
+def next_runs():
+    out = []
+    try:
+        raw = subprocess.run(['crontab', '-l'], capture_output=True, text=True, timeout=15).stdout.splitlines()
+    except Exception:
+        return out
+    now = datetime.datetime.now()
+    for line in raw:
+        parts = line.split()
+        if len(parts) < 6:
+            continue
+        try:
+            minute, hour = int(parts[0]), int(parts[1])
+        except ValueError:
+            continue
+        cand = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
+        if cand <= now:
+            cand = cand + datetime.timedelta(days=1)
+        out.append({'schedule': parts[0] + ' ' + parts[1], 'next': cand.strftime('%Y-%m-%d %H:%M'),
+                    'cmd': parts[2][:48]})
+    return out
+
 def services():
     rows = []
     for svc in ['nginx', 'excelbot']:
@@ -188,6 +210,9 @@ for a in avail:
     body += '<tr><td>%s</td><td><span class="%s">%s</span></td><td>%s</td></tr>' % (a['url'], cls, a['code'] or '不可达', dns)
 body += '</table>'
 
+runs = next_runs()
+body += '<h2>定时任务下次运行</h2><table><tr><th>时间</th><th>脚本</th></tr>' + ''.join(
+    '<tr><td>%s</td><td>%s</td></tr>' % (r['next'], r['cmd']) for r in runs) + '</table>'
 body += '<h2>服务与定时任务</h2><table><tr><th>项目</th><th>状态</th></tr>'
 for s in svcs:
     cls = 'ok' if s['ok'] else 'bad'
