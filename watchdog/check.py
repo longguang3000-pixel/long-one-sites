@@ -94,7 +94,7 @@ def next_runs():
         if cand <= now:
             cand = cand + datetime.timedelta(days=1)
         out.append({'schedule': parts[0] + ' ' + parts[1], 'next': cand.strftime('%Y-%m-%d %H:%M'),
-                    'cmd': parts[2][:48]})
+                    'cmd': parts[5][:48]})
     return out
 
 def services():
