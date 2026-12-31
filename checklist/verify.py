@@ -152,7 +152,7 @@ t.write('''<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://banshi.long-one.run/og.png">
 <link rel="icon" href="/favicon.png" type="image/png">
-<style>''' + CSS + '''</style>
+<style>''' + CSS + '''</style>\n<script type="application/ld+json">{"@type": "WebApplication", "name": "办事清单 TaskChecklist", "description": "把办事拆成带来源的步骤清单，每天核验十六个官方来源页面是否可达。", "applicationCategory": "UtilityApplication", "operatingSystem": "Web", "url": "https://banshi.long-one.run/"}</script>
 </head>
 <body>
 <div class="wrap">

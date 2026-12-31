@@ -95,7 +95,7 @@ open('/srv/ershou/index.html', 'w', encoding='utf-8').write(
     '<meta name="description" content="挂出去的东西的台账：挂牌天数、现价、调价次数、链接存活每天检查一次。\n">\n'
     '<link rel="canonical" href="https://ershou.long-one.run/">\n'
     '<meta property="og:title" content="二手追踪 ResaleTrack"><meta property="og:description" content="二手挂牌台账与每日链接存活检查。">\n'
-    '<link rel="icon" href="/favicon.png" type="image/png">\n<style>' + CSS + '</style>\n' + OG_HTML + '</head>\n<body>\n'
+    '<link rel="icon" href="/favicon.png" type="image/png">\n<style>' + CSS + '</style>\n<script type="application/ld+json">{"@type": "WebApplication", "name": "二手追踪 ResaleTrack", "description": "二手挂牌台账：挂牌天数、现价、调价次数，每天检查挂牌链接是否存活。", "applicationCategory": "UtilityApplication", "operatingSystem": "Web", "url": "https://ershou.long-one.run/"}</script>\n' + OG_HTML + '</head>\n<body>\n'
     '<div class="wrap">\n'
     '<h1>二手追踪 ResaleTrack</h1><p class="sub">自己挂出去的东西记在这里：挂牌多久、现价多少、调过几次价、链接还在不在。</p>\n'
     '<div class="note">存在理由：挂牌后没人提醒你降价、链接挂了也不知道；这台服务器每天检查一次链接，并把调价记下。'
