@@ -210,7 +210,9 @@ class H(BaseHTTPRequestHandler):
             by_ext = {}
             for r in rows:
                 by_ext[r[3] or 'none'] = by_ext.get(r[3] or 'none', 0) + 1
-            return self.send(200, json.dumps({'count': len(rows), 'by_ext': by_ext, 'items': [
+            dates = sorted(str(r[2]) for r in rows)
+            return self.send(200, json.dumps({'count': len(rows), 'by_ext': by_ext,
+                'latest': dates[-1] if dates else None, 'oldest': dates[0] if dates else None, 'items': [
                 {'id': r[0], 'name': r[1], 'date': r[2], 'ext': r[3], 'bytes': r[4]} for r in rows]}, ensure_ascii=False))
         if path == '/robots.txt':
             return self.send(200, 'User-agent: *\nAllow: /\nDisallow: /file/\nSitemap: https://archive.long-one.run/sitemap.xml\n', 'text/plain; charset=utf-8')

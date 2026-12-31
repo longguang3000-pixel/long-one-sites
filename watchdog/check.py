@@ -242,6 +242,10 @@ else:
     alerts_body += '<p>没有告警。</p>'
 alerts_body += '<h2>历史</h2><table><tr><th>日期</th><th>告警数</th></tr>' + ''.join(
     '<tr><td>%s</td><td>%d</td></tr>' % (h['date'], h['alerts']) for h in state['history'][-30:]) + '</table>'
+if pending:
+    alerts_body += '<h2>等待解析的域名</h2><table><tr><th>域名</th><th>需要指向</th><th>当前解析</th><th>证书</th></tr>' + ''.join(
+        '<tr><td>%s</td><td>%s</td><td>NXDOMAIN</td><td>待签</td></tr>' % (h, TARGET_IP) for h in pending) + '</table>'
+
 open('/srv/shouwei/alerts.html', 'w', encoding='utf-8').write(
     page('告警 Alerts', '证书、可用性、服务与定时任务的告警列表与历史。', alerts_body))
 open('/srv/shouwei/index.html', 'w', encoding='utf-8').write(
