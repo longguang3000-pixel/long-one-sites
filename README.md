@@ -67,3 +67,12 @@ The bare domain https://long-one.run/ is the index page for all fifteen. Repo: h
 - `archive.long-one.run/browse` — walk the archive by day; `/files.json` dumps metadata; `/search?q=...&ext=md` filters by extension; identical uploads are rejected by hash
 - `dianzhang.long-one.run/week` — Monday-to-Sunday schedule; `/export.csv` downloads the whole ledger; `/search?customer=...` looks up bookings
 - `banshi.long-one.run` and `ershou.long-one.run` — each page states when it was last verified and how many sources or links were reachable
+
+## What the pages say about themselves
+
+- `archive.long-one.run` front page also accepts a pasted note (it posts JSON to `/upload`) and lists files grouped by day; identical content is rejected by hash
+- `dianzhang.long-one.run/status/new`, `/status/visited`, `/status/done` filter the ledger, `/search?customer=...` looks up by customer name
+- `jiankong.long-one.run` lists every watched target with its last change date and how many days it has stayed unchanged
+- `shouwei.long-one.run` shows the next fire time of each cron job together with the script path
+- `cesuo.long-one.run` TLS table reports version, cipher and negotiated ALPN (h2 on every resolved host)
+- `banshi.long-one.run` and `ershou.long-one.run` serve their verification data as JSON next to the page
