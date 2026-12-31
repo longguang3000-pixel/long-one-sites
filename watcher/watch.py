@@ -11,13 +11,18 @@ TARGETS = [
     {'id': 'pbc', 'name': '人民银行首页（LPR 发布处）', 'url': 'https://www.pbc.gov.cn/'},
     {'id': 'firefox-releases', 'name': 'Firefox 版本发布页', 'url': 'https://www.mozilla.org/en-US/firefox/releases/'},
     {'id': 'self-hub', 'name': '本站目录页（机制自测）', 'url': 'https://long-one.run/'},
+    {'id': 'svc-cesuo', 'name': '实测数据页（每天数字变化）', 'url': 'http://127.0.0.1/', 'host': 'cesuo.long-one.run'},
+    {'id': 'svc-shouwei', 'name': '值守面板（告警与证书剩余）', 'url': 'http://127.0.0.1/', 'host': 'shouwei.long-one.run'},
 ]
 SNAP = '/srv/jiankong/snap'
 STATE = '/opt/watcher/state.json'
 ctx = ssl._create_unverified_context()
 
-def fetch(url):
-    req = urllib.request.Request(url, headers={'User-Agent': 'ChangeWatch/1.0 (contact: longone2500@proton.me)'})
+def fetch(url, host=None):
+    headers = {'User-Agent': 'ChangeWatch/1.0 (contact: longone2500@proton.me)'}
+    if host:
+        headers['Host'] = host
+    req = urllib.request.Request(url, headers=headers)
     raw = urllib.request.urlopen(req, timeout=30, context=ctx).read()
     return raw.decode('utf-8', 'replace')
 
@@ -45,7 +50,7 @@ for t in TARGETS:
     os.makedirs(d, exist_ok=True)
     rec = {'id': t['id'], 'name': t['name'], 'url': t['url']}
     try:
-        html = fetch(t['url'])
+        html = fetch(t['url'], t.get('host'))
         lines = norm(html)
         h = sha(lines)
         open(os.path.join(d, today + '.html'), 'w', encoding='utf-8').write(html)
@@ -134,6 +139,29 @@ for c in changes[::-1]:
                  '\n'.join(c['diff'][:60])))
 if not cb:
     cb.append('<div class="note">第一次运行建立基线，没有历史可比。从第二次运行起，任何改动都会出现在这里。</div>')
+
+feed_entries = []
+for c in changes[::-1][:40]:
+    feed_entries.append(
+        '<entry><id>' + c['id'] + '-' + c['date'] + '</id>'
+        '<updated>' + c['run_at'] + '</updated>'
+        '<title>' + c['name'] + ' — ' + c['date'] + '</title>'
+        '<link href="' + c['url'] + '"/>'
+        '<content type="text">新增 ' + str(c['added']) + ' 行，删除 ' + str(c['removed']) + ' 行；上次快照 '
+        + str(c.get('prev_date') or '无') + '</content></entry>')
+atom = ('<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+'
+        '<id>https://jiankong.long-one.run/feed.xml</id><title>变更监控 ChangeWatch</title>'
+        '<updated>' + state['run_at'] + '</updated>'
+        '<link href="https://jiankong.long-one.run/feed.xml"/>'
+        '<author><name>long-one.run</name><email>longone2500@proton.me</email></author>
+'
+        + '
+'.join(feed_entries) + '
+</feed>
+')
+open('/srv/jiankong/feed.xml', 'w', encoding='utf-8').write(atom)
 open('/srv/jiankong/changes.html', 'w', encoding='utf-8').write(
     page('变更时间线', '每次改动的原文 URL、抓取时间、新增与删除行，逐行可核对。', '\n'.join(cb)))
 
