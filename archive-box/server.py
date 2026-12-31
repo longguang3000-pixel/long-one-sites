@@ -119,6 +119,7 @@ class H(BaseHTTPRequestHandler):
             return self.send(200, page('归档柜 ArchiveBox', '本机解析、全文搜索的私人档案，数据不经过第三方。', body))
         if path == '/search':
             term = qs.get('q', '').strip()
+            ext = qs.get('ext', '').strip()
             if not term:
                 return self.send(200, page('搜索', '输入关键词检索本机档案。',
                                            '<div class="note">没有输入关键词。首页的搜索框可用。</div>'))
