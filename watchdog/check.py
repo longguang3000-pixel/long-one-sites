@@ -1,4 +1,5 @@
 import subprocess
+import socket
 import json, os, socket, subprocess, ssl, datetime, urllib.request, re
 
 TOOL_HOSTS = ['long-one.run', 'kingkong.long-one.run', 'longone.long-one.run', 'gesui.long-one.run',
@@ -7,6 +8,7 @@ TOOL_HOSTS = ['long-one.run', 'kingkong.long-one.run', 'longone.long-one.run', '
               'shouwei.long-one.run', 'ershou.long-one.run', 'archive.long-one.run', 'dianzhang.long-one.run']
 
 SERVICE_HOSTS = ['jiankong.long-one.run', 'cesuo.long-one.run', 'banshi.long-one.run',
+TARGET_IP = '107.151.233.40'
                  'shouwei.long-one.run', 'ershou.long-one.run', 'archive.long-one.run',
                  'dianzhang.long-one.run']
 IP = '107.151.233.40'
@@ -222,6 +224,10 @@ body += '</table>'
 runs = next_runs()
 body += '<h2>定时任务下次运行</h2><table><tr><th>时间</th><th>脚本</th></tr>' + ''.join(
     '<tr><td>%s</td><td>%s</td></tr>' % (r['next'], r['cmd']) for r in runs) + '</table>'
+pending = unresolved()
+if pending:
+    body += '<h2>等待解析的域名</h2><table><tr><th>域名</th><th>需要指向</th><th>当前解析</th><th>证书</th></tr>' + ''.join(
+        '<tr><td>%s</td><td>%s</td><td>NXDOMAIN</td><td>待签</td></tr>' % (h, TARGET_IP) for h in pending) + '</table>'
 body += '<h2>服务与定时任务</h2><table><tr><th>项目</th><th>状态</th></tr>'
 for s in svcs:
     cls = 'ok' if s['ok'] else 'bad'
