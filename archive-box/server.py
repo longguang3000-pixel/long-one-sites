@@ -123,9 +123,9 @@ class H(BaseHTTPRequestHandler):
             for row in self.db().execute('SELECT ext FROM docs').fetchall():
                 ext_counts[row[0] or 'none'] = ext_counts.get(row[0] or 'none', 0) + 1
             latest = self.db().execute('SELECT date FROM docs ORDER BY date DESC LIMIT 1').fetchone()
-            summary = '<div class="note">当前 ' + str(n) + ' 条：' + ' · '.join(
-                k + ' ' + str(v) for k, v in sorted(ext_counts.items())) + ' · 最新 ' +
-                (latest[0][:16].replace('T', ' ') if latest else '还没有档案') + '</div>'
+            ext_line = ' · '.join(k + ' ' + str(v) for k, v in sorted(ext_counts.items()))
+            latest_line = latest[0][:16].replace('T', ' ') if latest else '还没有档案'
+            summary = '<div class="note">当前 ' + str(n) + ' 条：' + ext_line + ' · 最新 ' + latest_line + '</div>'
             body = summary + ('<div class="note">存在理由：聊天记录、导出文件、文档放进来在本机解析成可全文搜索的档案；'
                     '不上传任何第三方，搜索在自己的服务器上执行。当前 %d 条。</div>' % n +
                     '<form method="post" action="/upload" enctype="multipart/form-data">'
