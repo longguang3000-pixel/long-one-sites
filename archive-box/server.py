@@ -130,7 +130,7 @@ class H(BaseHTTPRequestHandler):
                     'fetch("/upload",{method:"POST",headers:{"Content-Type":"application/json"},'
                     'body:JSON.stringify({filename:"paste.txt",content:v})})'
                     '.then(function(r){return r.text()}).then(function(t){document.getElementById("out").innerHTML=t});};</script>'
-                    '<p class="mono">支持文本类文件：txt / md / csv / json / log / html / xml / yaml；单文件上限 5MB。</p>')
+                    '<p class="mono">浏览：<a href="/browse">全部</a> · <a href="/browse?ext=.md">只看 md</a> · <a href="/browse?ext=.txt">只看 txt</a></p>' + '<p class="mono">支持文本类文件：txt / md / csv / json / log / html / xml / yaml；单文件上限 5MB。</p>')
             return self.send(200, page('归档柜 ArchiveBox', '本机解析、全文搜索的私人档案，数据不经过第三方。', body))
         if path == '/search':
             term = qs.get('q', '').strip()
@@ -153,13 +153,15 @@ class H(BaseHTTPRequestHandler):
             body = '<div class="note">关键词「%s」命中 %d 条。结果按相关度排。</div>' % (html.escape(term), len(rows)) + (hits or '<p>没有命中。</p>')
             return self.send(200, page('搜索：%s' % term, '本机全文检索结果。', body, 'https://archive.long-one.run/search?q=' + term))
         if path == '/browse':
-            rows = self.db().execute('SELECT id, name, ext, bytes, date FROM docs ORDER BY date DESC').fetchall()
+            ext = qs.get('ext', '').strip()
+            rows = self.db().execute('SELECT id, name, ext, bytes, date FROM docs'
+                                + (' WHERE ext=?' if ext else '') + ' ORDER BY date DESC', (ext,) if ext else ()).fetchall()
             groups = {}
             for r in rows:
                 groups.setdefault(str(r[4])[:10], []).append(r)
             body = ''
             for day, items in groups.items():
-                body += '<h2>' + day + '</h2>' + ''.join(
+                body += ('<div class="note">过滤：' + html.escape(ext) + '</div>' if ext else '') + '<h2>' + day + '</h2>' + ''.join(
                     '<div class="hit"><a href="/file/%d">%s</a> · %s · %d 字节</div>' % (r[0], html.escape(r[1]), r[2], r[3])
                     for r in items)
             return self.send(200, page('归档浏览', '按归档日期浏览所有已解析文件。', body, 'https://archive.long-one.run/browse'))
