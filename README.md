@@ -32,6 +32,8 @@ The bare domain https://long-one.run/ is the index page for all fifteen. Repo: h
 - `/opt/probe/probe.py` cron `35 6 * * *`, history in `history.json`
 - `/opt/archive/server.py` stdlib HTTP server on `127.0.0.1:4500`, systemd `archive.service`
 - `/opt/shopkeep/server.py` stdlib HTTP server on `127.0.0.1:4501`, systemd `shopkeep.service`
+- `/opt/checklist/verify.py` cron `45 6 * * *`, checks sixteen official source pages and writes reachability into `/srv/banshi/checks.json`
+- `/opt/resale/check.py` cron `50 6 * * *`, checks listing links daily and records price changes in `/opt/resale/history.json`
 - `/srv/jiankong`, `/srv/cesuo`, `/srv/shouwei`, `/srv/archive`, `/srv/dianzhang`, `/srv/banshi`, `/srv/ershou` service roots
 
 ## Notes
