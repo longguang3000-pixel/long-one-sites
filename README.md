@@ -43,3 +43,18 @@ The bare domain https://long-one.run/ is the index page for all fifteen. Repo: h
 - TLS is terminated by nginx's `stream` SNI map on 443, forwarded to `127.0.0.1:10443`; certs come from certbot webroot validation and renew automatically.
 - `archive` and `dianzhang` are proxied inside a `location` block; their sitemap, favicon png and favicon.ico are served as static aliases so the dynamic handler never touches them.
 - SQLite databases, snapshot directories, raw measurement JSON and logs are gitignored; only code, page sources and nginx fragments are committed.
+
+## Daily automation (as it actually runs)
+
+| Script | Cron | What it writes |
+| --- | --- | --- |
+|  |  | fetches 12 pages that change, stores snapshots under , records per-line diffs |
+|  |  | builds  and , stamps each hub card with its last run, refreshes the daily change banner |
+|  |  | domain expiry via RDAP, TLS certificate days left with hostname validation, availability of 16 addresses, service and cron status |
+|  |  | DNS resolution across 16 hosts (NXDOMAIN recorded), TLS handshake, latency percentiles from 20 samples per address, gzip ratio, concurrent throughput into  |
+|  |  | re-checks 16 official source pages behind the 8 task checklists, marks unreachable sources honestly |
+|  |  | keeps listing links verified and records price changes together with the previous value |
+|  | on demand | renders  from the resale ledger |
+|  | systemd , loopback :4500 | upload, FTS5 trigram search with an  filter,  metadata export |
+|  | systemd , loopback :4501 | booking ledger in sqlite, slot-conflict rejection, , , ,  |
+
