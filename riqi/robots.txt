@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://riqi.long-one.run/sitemap.xml

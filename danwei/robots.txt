@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://danwei.long-one.run/sitemap.xml
