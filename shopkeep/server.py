@@ -125,6 +125,13 @@ class H(BaseHTTPRequestHandler):
             body = ('<div class="note">存在理由：小店的排期和到店确认需要个不会丢的地方；这里只记台账，收款通道标为待接入。'
                     '当前台账 ' + str(len(all_rows)) + ' 条：' + summary + '。</div>' + form +
                     '<h2>最近排期</h2>' + self.table(all_rows[:30]))
+            monday = datetime.date.today() - datetime.timedelta(days=datetime.date.today().weekday())
+            sunday = monday + datetime.timedelta(days=6)
+            open_cnt = c.execute("SELECT COUNT(*) FROM bookings WHERE day >= ? AND day <= ? AND status != 'done'",
+                (monday.isoformat(), sunday.isoformat())).fetchone()[0]
+            follow_line = '<div class="note">本周 ' + monday.isoformat() + ' 至 ' + sunday.isoformat() +
+                ' 还有 ' + str(open_cnt) + ' 条没有确认完成。</div>'
+            body = follow_line + body
             return self.send(200, page('店长台账 ShopLedger', '小店预约排期与到店确认台账，数据存在本机 sqlite。', body))
         if path == '/day':
             day = qs.get('day', today)

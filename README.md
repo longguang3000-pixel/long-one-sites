@@ -92,3 +92,7 @@ checked, and what is exported. The directory links all seven.
 - Directory links all seven methodology pages and lists what each service actually does
 - ResaleTrack totals the asking price across listings and breaks the count down by platform
 - ShopLedger's weekly view states how many bookings occupy how many slots for the current week
+- ShopLedger front page counts the week's bookings that are not marked done yet
+- ErrandList counts listed errands and the total number of documents they ask for
+- Measure reports the average TLS handshake time and the fastest host with its ALPN
+- Watchdog states signed certificate count, average days left, and nearest expiry
