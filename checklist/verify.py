@@ -123,7 +123,9 @@ for c in checks:
     rows += '<tr><td>' + html.escape(c['name']) + '</td><td>' + st + '</td><td>' + html.escape(title[:56]) + \
             '</td><td>' + c['checked_at'][:16] + '</td></tr>'
 
-detail = ''
+total_docs = sum(len(it['docs']) for it in ITEMS)
+summary = '<div class="note">' + str(len(ITEMS)) + ' 个办事事项，合计需要 ' + str(total_docs) + ' 条材料。</div>'
+detail = '' + summary
 for it in ITEMS:
     c = [x for x in checks if x['id'] == it['id']][0]
     src_lines = ''
