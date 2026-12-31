@@ -161,6 +161,18 @@ class H(BaseHTTPRequestHandler):
             body = (self.table(rows) if rows else
                     '<div class="note">没有状态为「' + html.escape(st) + '」的预约。</div>')
             return self.send(200, page('状态筛选', '按状态查看预约记录。', body, 'https://dianzhang.long-one.run/status/' + st))
+        if path == '/methodology':
+            body = ('<div class="note">口径：预约写在本地 sqlite（<code>/opt/shopkeep/ledger.db</code>），'
+                    '没有第三方托管，没有登录；这台服务器就是唯一的数据存放点。</div>'
+                    '<h2>规则</h2><ul>'
+                    '<li>写入字段：客户称呼、电话、项目、日期、时段、状态、备注。</li>'
+                    '<li>同一日期同一时段会拒绝，避免重复占用。</li>'
+                    '<li>状态集合：new / visited / done，可在 <code>/status/&lt;状态&gt;</code> 直接筛。</li>'
+                    '<li>整表导出：<code>/export.csv</code>；结构化导出：<code>/ledger.json</code>。</li>'
+                    '<li>排期视图：<code>/day</code> 看当天，<code>/week</code> 看周一到周日。</li>'
+                    '<li>收款通道待接入，目前只记预约。</li>'
+                    '</ul>')
+            return self.send(200, page('台账方法', '本地 sqlite 台账的口径说明。', body, 'https://dianzhang.long-one.run/methodology'))
 
         if path == '/ledger.json':
             rows = self.rows()

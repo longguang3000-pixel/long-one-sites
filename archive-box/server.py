@@ -163,6 +163,19 @@ class H(BaseHTTPRequestHandler):
                     '<div class="hit"><a href="/file/%d">%s</a> · %s · %d 字节</div>' % (r[0], html.escape(r[1]), r[2], r[3])
                     for r in items)
             return self.send(200, page('归档浏览', '按归档日期浏览所有已解析文件。', body, 'https://archive.long-one.run/browse'))
+        if path == '/methodology':
+            body = ('<div class="note">口径：文件与粘贴文本都落在本机 <code>/srv/archive/files</code>，'
+                    '解析后的正文进 sqlite 的 FTS5 索引（trigram 分词），搜索在这台服务器上执行，不上传给任何第三方。</div>'
+                    '<h2>索引与检索</h2><ul>'
+                    '<li>trigram 分词：中文关键词需要三个字符以上，「公积金提取」能命中，两字词命不中。</li>'
+                    '<li>命中带片段（snippet），可按扩展名过滤：<code>/search?q=关键词&amp;ext=md</code>，结果数用 <code>limit</code> 控制。</li>'
+                    '<li>按日期浏览：<code>/browse</code>；元数据导出：<code>/files.json</code>、<code>/stats.json</code>。</li>'
+                    '</ul><h2>写入规则</h2><ul>'
+                    '<li>文本类文件：txt / md / csv / json / log / html / xml / yaml，单文件上限 5MB。</li>'
+                    '<li>内容按 sha256 比对，同样的内容不会重复入库。</li>'
+                    '<li>文件名会被清理成安全字符并加上时间戳，原始名保留在索引里。</li>'
+                    '</ul>')
+            return self.send(200, page('归档柜方法', '本机解析、索引与检索口径的说明。', body, 'https://archive.long-one.run/methodology'))
 
         if path == '/files.json':
             rows = self.db().execute('SELECT id, name, ext, bytes, date, path FROM docs ORDER BY date DESC').fetchall()
