@@ -129,8 +129,8 @@ class H(BaseHTTPRequestHandler):
             sunday = monday + datetime.timedelta(days=6)
             open_cnt = c.execute("SELECT COUNT(*) FROM bookings WHERE day >= ? AND day <= ? AND status != 'done'",
                 (monday.isoformat(), sunday.isoformat())).fetchone()[0]
-            follow_line = '<div class="note">本周 ' + monday.isoformat() + ' 至 ' + sunday.isoformat() +
-                ' 还有 ' + str(open_cnt) + ' 条没有确认完成。</div>'
+            follow_line = '<div class="note">本周 ' + monday.isoformat() + ' 至 ' + sunday.isoformat() + ' 还有 ' + str(open_cnt) + ' 条没有确认完成。</div>'
+
             body = follow_line + body
             return self.send(200, page('店长台账 ShopLedger', '小店预约排期与到店确认台账，数据存在本机 sqlite。', body))
         if path == '/day':
