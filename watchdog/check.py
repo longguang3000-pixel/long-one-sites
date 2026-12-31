@@ -1,3 +1,4 @@
+import subprocess
 import json, os, socket, subprocess, ssl, datetime, urllib.request, re
 
 TOOL_HOSTS = ['long-one.run', 'kingkong.long-one.run', 'longone.long-one.run', 'gesui.long-one.run',
@@ -28,6 +29,13 @@ def whois(domain):
         except Exception as e:
             continue
     return {'domain': domain, 'expiry': None, 'status': 'failed'}
+
+def ns_records():
+    try:
+        out = subprocess.run(['dig', '+short', 'NS', 'long-one.run'], capture_output=True, text=True, timeout=20)
+        return [l.strip().rstrip('.') for l in out.stdout.splitlines() if l.strip()]
+    except Exception:
+        return []
 
 def cert_end(host):
     PENDING = {'jiankong.long-one.run', 'cesuo.long-one.run', 'banshi.long-one.run', 'shouwei.long-one.run',
@@ -170,10 +178,14 @@ for c in certs:
         body += '<tr><td>%s</td><td>—</td><td><span class="bad">%s</span></td></tr>' % (c['host'], '待上线（DNS/证书未接）')
 body += '</table>'
 
+ns = ns_records()
+unresolved = [h for h in SERVICE_HOSTS]
+body += '<h2>DNS 归属</h2><div class="note">域名 NS：' + ('、'.join(ns) or '未取到')
+        + '；七个服务站子域还没有 A 记录，所以外部访问不到，本机用 Host 头可以访问。加上 A 记录指向这台服务器后，值守会把它们的证书剩余天数列出来。</div>'
 body += '<h2>可用性</h2><table><tr><th>地址</th><th>状态码</th><th>DNS</th></tr>'
 for a in avail:
     cls = 'ok' if a['ok'] else 'bad'
-    dns = '已解析' if a.get('dns', True) else '待填（本机可达）'
+    dns = '已解析' if a.get('dns', True) else 'NXDOMAIN（本机可达）'
     body += '<tr><td>%s</td><td><span class="%s">%s</span></td><td>%s</td></tr>' % (a['url'], cls, a['code'] or '不可达', dns)
 body += '</table>'
 
