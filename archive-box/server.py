@@ -61,7 +61,6 @@ def page(title, desc, body, canonical='https://archive.long-one.run/'):
             '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
             '<title>%s｜archive.long-one.run</title>\n'
             '<meta name="description" content="%s">\n'
-            '<link rel="canonical" content="%s">\n' % (html.escape(title), html.escape(desc), canonical) +
             '<link rel="canonical" href="%s">\n' % canonical +
             '<meta property="og:title" content="%s"><meta property="og:description" content="%s">\n' % (html.escape(title), html.escape(desc)) +
             '<meta property="og:image" content="https://' + host_of(canonical) + '/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://' + host_of(canonical) + '/og.png">'
