@@ -130,6 +130,16 @@ if changes:
     body += '<h2>最近改动</h2><ul>' + ''.join(
         '<li>%s <a href="/changes.html#%s">%s</a>（+%d / -%d 行）</li>' % (c['date'], c['id'], c['name'], c['added'], c['removed'])
         for c in changes[-10:]) + '</ul>'
+last_change = {}
+for c in changes:
+    last_change[c['id']] = c['date']
+stable_rows = []
+for tid, rec in sorted(state.get('targets', {}).items()):
+    lc = last_change.get(tid)
+    days = (datetime.date.today() - datetime.date.fromisoformat(lc)).days if lc else None
+    stable_rows.append('<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (
+        html.escape(rec['name']), lc or '还没有改动记录', (str(days) + ' 天') if days is not None else '基线'))
+body += '<h2>监控目标与上次改动</h2><table><tr><th>目标</th><th>上次改动</th><th>保持不变</th></tr>' + ''.join(stable_rows) + '</table>'
 open('/srv/jiankong/index.html', 'w', encoding='utf-8').write(
     page('变更监控 ChangeWatch', '每天抓取政策、利率与安全公告页面，保留原始快照与逐行改动，每条改动带出处和抓取时间。', body))
 
