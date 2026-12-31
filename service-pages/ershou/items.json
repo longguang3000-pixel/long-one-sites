@@ -1,0 +1,32 @@
+[
+ {
+  "id": "iphone12",
+  "name": "iPhone 12 128G 国行（电池 84%）",
+  "platform": "闲鱼",
+  "url": "https://www.goofish.com/",
+  "listed": "2026-12-20",
+  "price": 1250,
+  "status": "在售",
+  "note": "示例条目，把 url 换成你自己的挂牌页"
+ },
+ {
+  "id": "kindle",
+  "name": "Kindle Paperwhite 4（8G，带保护套）",
+  "platform": "转转",
+  "url": "https://www.zhuanzhuan.com/",
+  "listed": "2026-12-22",
+  "price": 420,
+  "status": "在售",
+  "note": "示例条目，把 url 换成你自己的挂牌页"
+ },
+ {
+  "id": "kb61",
+  "name": "61 键机械键盘（Gateron 红轴，无灯）",
+  "platform": "爱回收",
+  "url": "https://aihuishou.com/",
+  "listed": "2026-12-26",
+  "price": 180,
+  "status": "在售",
+  "note": "示例条目，把 url 换成你自己的回收下单页"
+ }
+]
