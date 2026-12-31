@@ -4,6 +4,10 @@ TOOL_HOSTS = ['long-one.run', 'kingkong.long-one.run', 'longone.long-one.run', '
               'fangdai.long-one.run', 'devtools.long-one.run', 'danwei.long-one.run', 'zishu.long-one.run',
               'riqi.long-one.run', 'jiankong.long-one.run', 'cesuo.long-one.run', 'banshi.long-one.run',
               'shouwei.long-one.run', 'ershou.long-one.run', 'archive.long-one.run', 'dianzhang.long-one.run']
+
+SERVICE_HOSTS = ['jiankong.long-one.run', 'cesuo.long-one.run', 'banshi.long-one.run',
+                 'shouwei.long-one.run', 'ershou.long-one.run', 'archive.long-one.run',
+                 'dianzhang.long-one.run']
 IP = '107.151.233.40'
 STATE = '/opt/watchdog/state.json'
 ctx = ssl._create_unverified_context()
@@ -54,6 +58,15 @@ def http_ok(url):
     except Exception as e:
         return {'url': url, 'code': None, 'ok': False, 'error': repr(e)[:120]}
 
+
+def http_ok_local(host):
+    try:
+        req = urllib.request.Request('http://127.0.0.1/', headers={'Host': host, 'User-Agent': 'Watchdog/1.0'})
+        code = urllib.request.urlopen(req, timeout=12).status
+        return {'url': 'http://' + host + '/', 'code': code, 'ok': code == 200, 'dns': False}
+    except Exception as e:
+        return {'url': 'http://' + host + '/', 'code': None, 'ok': False, 'dns': False, 'error': repr(e)[:120]}
+
 def services():
     rows = []
     for svc in ['nginx', 'excelbot']:
@@ -89,6 +102,7 @@ if os.path.exists(STATE):
 w = whois('long-one.run')
 certs = [cert_end(h) for h in TOOL_HOSTS]
 avail = [http_ok('https://%s/' % h) for h in TOOL_HOSTS]
+avail += [http_ok_local(h) for h in SERVICE_HOSTS]
 svcs = services()
 
 alerts = []
@@ -156,10 +170,11 @@ for c in certs:
         body += '<tr><td>%s</td><td>—</td><td><span class="bad">%s</span></td></tr>' % (c['host'], '待上线（DNS/证书未接）')
 body += '</table>'
 
-body += '<h2>可用性</h2><table><tr><th>地址</th><th>状态码</th></tr>'
+body += '<h2>可用性</h2><table><tr><th>地址</th><th>状态码</th><th>DNS</th></tr>'
 for a in avail:
     cls = 'ok' if a['ok'] else 'bad'
-    body += '<tr><td>%s</td><td><span class="%s">%s</span></td></tr>' % (a['url'], cls, a['code'] or '不可达')
+    dns = '已解析' if a.get('dns', True) else '待填（本机可达）'
+    body += '<tr><td>%s</td><td><span class="%s">%s</span></td><td>%s</td></tr>' % (a['url'], cls, a['code'] or '不可达', dns)
 body += '</table>'
 
 body += '<h2>服务与定时任务</h2><table><tr><th>项目</th><th>状态</th></tr>'
