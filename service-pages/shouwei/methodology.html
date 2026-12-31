@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>值守方法｜shouwei.long-one.run</title>
+<meta name="description" content="可用性检查、证书剩余与告警写入方式的说明。">
+<link rel="icon" href="/favicon.png" type="image/png">
+<style>body{margin:0;font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1c2024;background:#fafaf9}
+.wrap{max-width:760px;margin:0 auto;padding:34px 20px}
+h1{font-size:26px;margin:0 0 10px}h2{font-size:18px;margin:24px 0 8px;border-top:1px solid #e3e3e0;padding-top:16px}
+p,li{font-size:15px}code{font-family:ui-monospace,monospace;font-size:13px;background:#eef1f4;padding:1px 4px}
+footer{margin-top:28px;color:#8b9098;font-size:13px}</style>
+</head>
+<body><div class="wrap">
+<h1>值守方法</h1>
+<p class="sub">每天一次，把这台服务器上所有站点的状态核对一遍，异常写进告警页。</p>
+<h2>检查内容</h2>
+<ul>
+<li>域名到期日走 RDAP 查询，域名服务器走 <code>dig</code> 查 NS 记录。</li>
+<li>已签证书用 TLS 握手读出到期时间，给出剩余天数；没解析的域名标成待签。</li>
+<li>可用性：已解析的域名走 https，未解析的走本机地址加 Host 头，两种都要求 200。</li>
+<li>服务状态读 systemd，定时任务读 crontab，并算出每条任务的下一次运行时间。</li>
+</ul>
+<h2>告警</h2>
+<ul>
+<li>非 200、证书剩余不足 14 天、服务不是 active，都会写进 <code>alerts.html</code> 与告警 feed。</li>
+<li>告警条带首次出现时间，同一问题不重复累加。</li>
+</ul>
+<h2>提醒</h2>
+<ul>
+<li>告警生成 Atom feed：<code>/feed.xml</code>，页头带 RSS 声明。</li>
+</ul>
+<footer>shouwei.long-one.run · <a href="https://long-one.run/">站点目录</a></footer>
+</div></body>
+</html>

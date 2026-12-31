@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>变更监控方法｜jiankong.long-one.run</title>
+<meta name="description" content="抓取口径、快照保留策略与改动判定方式的说明。">
+<link rel="icon" href="/favicon.png" type="image/png">
+<style>body{margin:0;font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1c2024;background:#fafaf9}
+.wrap{max-width:760px;margin:0 auto;padding:34px 20px}
+h1{font-size:26px;margin:0 0 10px}h2{font-size:18px;margin:24px 0 8px;border-top:1px solid #e3e3e0;padding-top:16px}
+p,li{font-size:15px}code{font-family:ui-monospace,monospace;font-size:13px;background:#eef1f4;padding:1px 4px}
+footer{margin-top:28px;color:#8b9098;font-size:13px}</style>
+</head>
+<body><div class="wrap">
+<h1>变更监控方法</h1>
+<p class="sub">这台服务器每天抓取一次被盯住的页面，把内容变化写成可点开的记录。</p>
+<h2>抓取口径</h2>
+<ul>
+<li>目标共 12 个：nginx 安全公告、Node.js 漏洞公告、OpenSSL 通告、Debian 安全跟踪、CISA KEV、国务院政策频道、税务总局首页、央行公告、Firefox 发布页，以及本站目录、实测页、值守页。</li>
+<li>外部页面直接请求；站内三页走本机地址加 Host 头，不绕公网。</li>
+<li>抓取失败会写进状态文件，不会当成改动。</li>
+</ul>
+<h2>改动判定</h2>
+<ul>
+<li>正文去标签后按行比较，与上一版快照的哈希不同才记一条。</li>
+<li>每条改动记录保留新增行数、删除行数和逐行 diff，指向时间线页的锚点。</li>
+<li>快照按日期存两份：原始 HTML 与去标签文本，放在 <code>/srv/jiankong/snap/&lt;目标&gt;/</code>。</li>
+</ul>
+<h2>提醒</h2>
+<ul>
+<li>改动写进 <code>changes.html</code> 时间线，并生成 Atom feed：<code>/feed.xml</code>，页头带 RSS 声明。</li>
+<li>首页横幅给出当天改动条数。</li>
+</ul>
+<footer>jiankong.long-one.run · <a href="https://long-one.run/">站点目录</a></footer>
+</div></body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二手追踪方法｜ershou.long-one.run</title>
+<meta name="description" content="挂牌台账、链接存活检查与调价历史的记录方式说明。">
+<link rel="icon" href="/favicon.png" type="image/png">
+<style>body{margin:0;font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1c2024;background:#fafaf9}
+.wrap{max-width:760px;margin:0 auto;padding:34px 20px}
+h1{font-size:26px;margin:0 0 10px}h2{font-size:18px;margin:24px 0 8px;border-top:1px solid #e3e3e0;padding-top:16px}
+p,li{font-size:15px}code{font-family:ui-monospace,monospace;font-size:13px;background:#eef1f4;padding:1px 4px}
+footer{margin-top:28px;color:#8b9098;font-size:13px}</style>
+</head>
+<body><div class="wrap">
+<h1>二手追踪方法</h1>
+<p class="sub">挂出去的东西记在本机，每天检查一次链接还在不在，价格变化自动进历史。</p>
+<h2>数据来源</h2>
+<ul>
+<li>条目和价格维护在 <code>/opt/resale/items.json</code>；改价格后下一次运行会把旧价记进调价历史。</li>
+<li>调价历史写在 <code>/opt/resale/history.json</code>，页面折线图 <code>/history.svg</code> 由同一份数据生成。</li>
+</ul>
+<h2>链接检查</h2>
+<ul>
+<li>每条挂牌链接每天请求一次，记录状态码与页面标题；不可达会标红并留在台账里。</li>
+<li>核验结果导出 <code>/checks.json</code>，页头带最近核验时间与可达数量。</li>
+</ul>
+<h2>当前条目</h2>
+<ul>
+<li>三条是示例（闲鱼、转转、爱回收），把 url 换成你自己的挂牌页就会按真实数据跑。</li>
+</ul>
+<footer>ershou.long-one.run · <a href="https://long-one.run/">站点目录</a></footer>
+</div></body>
+</html>
