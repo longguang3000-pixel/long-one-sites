@@ -274,3 +274,9 @@ footer{margin-top:28px;color:#8b9098;font-size:13px}</style>
 </html>
 """
 open('/srv/shouwei/methodology.html', 'w', encoding='utf-8').write(METH_WATCHDOG)
+SP = '/srv/shouwei/sitemap.xml'
+s = open(SP, encoding='utf-8').read()
+if '/methodology' not in s:
+    s = s.replace('</urlset>', '  <loc>https://shouwei.long-one.run/methodology.html</loc>
+  </urlset>')
+    open(SP, 'w', encoding='utf-8').write(s)

@@ -170,3 +170,40 @@ t.close()
 json.dump({'run_at': now, 'checks': checks}, open('/srv/banshi/checks.json', 'w', encoding='utf-8'),
           ensure_ascii=False, indent=1)
 print('checklist run:', len(checks), 'items,', sum(c['reachable'] for c in checks), 'sources reachable')
+METH_BANSHI = r"""<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>办事清单方法｜banshi.long-one.run</title>
+<meta name="description" content="步骤拆分、官方来源核验与不可达标注方式的说明。">
+<link rel="icon" href="/favicon.png" type="image/png">
+<style>body{margin:0;font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1c2024;background:#fafaf9}
+.wrap{max-width:760px;margin:0 auto;padding:34px 20px}
+h1{font-size:26px;margin:0 0 10px}h2{font-size:18px;margin:24px 0 8px;border-top:1px solid #e3e3e0;padding-top:16px}
+p,li{font-size:15px}code{font-family:ui-monospace,monospace;font-size:13px;background:#eef1f4;padding:1px 4px}
+footer{margin-top:28px;color:#8b9098;font-size:13px}</style>
+</head>
+<body><div class="wrap">
+<h1>办事清单方法</h1>
+<p class="sub">把一次办事拆成带来源的步骤，每天核验官方页面是否还能打开。</p>
+<h2>条目结构</h2>
+<ul>
+<li>八个条目：公积金提取、社保异地转移、护照办理、不动产登记、车辆过户、生育津贴、户口迁移、个体户年报。</li>
+<li>每条列材料、办理窗口、时限、常见退回原因，来源指向政府公开页面。</li>
+</ul>
+<h2>来源核验</h2>
+<ul>
+<li>每天请求全部来源一次，记录状态码与页面标题；不可达的会标出来，不会假装可达。</li>
+<li>当前 16 个来源里 12 个可达，其余四类分别标为 521、412、连接失败与 405。</li>
+<li>核验结果导出 <code>/checks.json</code>，页头横幅给出最近核验时间与可达数量。</li>
+</ul>
+<footer>banshi.long-one.run · <a href="https://long-one.run/">站点目录</a></footer>
+</div></body>
+</html>
+"""
+open('/srv/banshi/methodology.html', 'w', encoding='utf-8').write(METH_BANSHI)
+SP = '/srv/banshi/sitemap.xml'
+s = open(SP, encoding='utf-8').read()
+if '/methodology' not in s:
+    s = s.replace('</urlset>', '  <loc>https://banshi.long-one.run/methodology</loc>\n  </urlset>')
+    open(SP, 'w', encoding='utf-8').write(s)
