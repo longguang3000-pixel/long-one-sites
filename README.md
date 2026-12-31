@@ -76,3 +76,7 @@ The bare domain https://long-one.run/ is the index page for all fifteen. Repo: h
 - `shouwei.long-one.run` shows the next fire time of each cron job together with the script path
 - `cesuo.long-one.run` TLS table reports version, cipher and negotiated ALPN (h2 on every resolved host)
 - `banshi.long-one.run` and `ershou.long-one.run` serve their verification data as JSON next to the page
+
+Every service page has its own methodology page (`/methodology.html` for the static ones,
+`/methodology` for the two sqlite-backed services) covering where data lives, how it is
+checked, and what is exported. The directory links all seven.
