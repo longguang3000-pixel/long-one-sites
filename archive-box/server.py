@@ -123,6 +123,13 @@ class H(BaseHTTPRequestHandler):
                     '<form method="post" action="/upload" enctype="multipart/form-data">'
                     '<input type="file" name="file"><button type="submit">上传归档</button></form>'
                     '<form method="get" action="/search"><input type="text" name="q" placeholder="关键词，支持 FTS5 语法"><button type="submit">搜索</button></form>'
+                    '<textarea id="paste" rows="5" style="width:100%;font-family:ui-monospace,monospace" placeholder="粘贴一段文本，直接归档成可搜索的条目"></textarea>'
+                    '<button type="button" id="pasteBtn">归档粘贴内容</button><div id="out"></div>'
+                    '<script>document.getElementById("pasteBtn").onclick=function(){'
+                    'var v=document.getElementById("paste").value;
+                    'fetch("/upload",{method:"POST",headers:{"Content-Type":"application/json"},'
+                    'body:JSON.stringify({filename:"paste.txt",content:v})})
+                    '.then(function(r){return r.text()}).then(function(t){document.getElementById("out").innerHTML=t});};</script>'
                     '<p class="mono">支持文本类文件：txt / md / csv / json / log / html / xml / yaml；单文件上限 5MB。</p>')
             return self.send(200, page('归档柜 ArchiveBox', '本机解析、全文搜索的私人档案，数据不经过第三方。', body))
         if path == '/search':
