@@ -59,16 +59,21 @@ def host_of(url):
 def page(title, desc, body, canonical='https://archive.long-one.run/'):
     return ('<!doctype html>\n<html lang="zh-CN">\n<head>\n'
             '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
-            '<title>%s｜archive.long-one.run</title>\n'
-            '<meta name="description" content="%s">\n'
-            '<link rel="canonical" href="%s">\n' % canonical +
-            '<meta property="og:title" content="%s"><meta property="og:description" content="%s">\n' % (html.escape(title), html.escape(desc)) +
-            '<meta property="og:image" content="https://' + host_of(canonical) + '/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://' + host_of(canonical) + '/og.png">'
-            '<link rel="icon" href="/favicon.png" type="image/png">\n<style>%s</style>\n</head>\n<body>\n'
+            '<title>' + html.escape(title) + '｜archive.long-one.run</title>\n'
+            '<meta name="description" content="' + html.escape(desc) + '">\n'
+            '<link rel="canonical" href="' + canonical + '">\n'
+            '<meta property="og:title" content="' + html.escape(title) + '">'
+            '<meta property="og:description" content="' + html.escape(desc) + '">'
+            '<meta property="og:image" content="https://' + host_of(canonical) + '/og.png">'
+            '<meta property="og:image:width" content="1200">'
+            '<meta property="og:image:height" content="630">'
+            '<meta name="twitter:card" content="summary_large_image">'
+            '<meta name="twitter:image" content="https://' + host_of(canonical) + '/og.png">\n'
+            '<link rel="icon" href="/favicon.png" type="image/png">\n<style>' + CSS + '</style>\n</head>\n<body>\n'
             '<div class="nav"><a href="https://long-one.run/">站点目录</a><a href="/search?q=&amp;">搜索</a><a href="/stats.json">统计</a></div>\n'
-            '<main><h1>%s</h1><p class="sub">%s</p>%s</main>\n'
+            '<main><h1>' + html.escape(title) + '</h1><p class="sub">' + html.escape(desc) + '</p>' + body + '</main>\n'
             '<footer>archive.long-one.run · 本机解析，数据不经过第三方 · <a href="https://long-one.run/">站点目录</a></footer>\n'
-            '</body>\n</html>\n' % (CSS, html.escape(title), html.escape(desc), html.escape(body)))
+            '</body>\n</html>\n')
 
 class H(BaseHTTPRequestHandler):
     def db(self):
