@@ -236,6 +236,7 @@ open('/srv/cesuo/index.html', 'w', encoding='utf-8').write(
 <title>实测数据 ProbeSet｜cesuo.long-one.run</title>
 <meta name="description" content="DNS、TLS 握手、响应耗时、gzip 压缩比与并发吞吐的真实测量数据，每次运行留档。">
 <link rel="canonical" href="https://cesuo.long-one.run/">
+<meta property="og:url" content="https://cesuo.long-one.run/">
 <meta property="og:title" content="实测数据 ProbeSet"><meta property="og:description" content="本机跑出来的性能实测数据，带方法与原始输出。">
 <link rel="icon" href="/favicon.png" type="image/png">
 <style>%(c)s</style>
@@ -260,6 +261,7 @@ open('/srv/cesuo/methodology.html', 'w', encoding='utf-8').write(
 <title>测量方法｜cesuo.long-one.run</title>
 <meta name="description" content="每项指标使用的测量方法与已知限制。">
 <link rel="canonical" href="https://cesuo.long-one.run/methodology.html">
+<meta property="og:url" content="https://cesuo.long-one.run/methodology.html">
 <link rel="icon" href="/favicon.png" type="image/png">
 <style>%(c)s</style>
 </head>

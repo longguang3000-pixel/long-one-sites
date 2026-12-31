@@ -100,6 +100,7 @@ def page(title, desc, body):
 <title>%(t)s｜jiankong.long-one.run</title>
 <meta name="description" content="%(d)s">
 <link rel="canonical" href="https://jiankong.long-one.run/">
+<meta property="og:url" content="https://jiankong.long-one.run/">
 <meta property="og:title" content="%(t)s">
 <meta property="og:description" content="%(d)s">
             '<link rel="alternate" type="application/atom+xml" title="RSS" href="/feed.xml">\n'

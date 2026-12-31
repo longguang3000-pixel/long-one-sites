@@ -145,6 +145,7 @@ t.write('''<!doctype html>
 <title>办事清单 TaskChecklist｜banshi.long-one.run</title>
 <meta name="description" content="办事拆成带来源的步骤：材料、窗口、时限、常见退回原因；每天核验来源页面是否可达。">
 <link rel="canonical" href="https://banshi.long-one.run/">
+<meta property="og:url" content="https://banshi.long-one.run/">
 <meta property="og:title" content="办事清单 TaskChecklist"><meta property="og:description" content="带来源与每日核验的办事步骤清单。">
 <meta property="og:image" content="https://banshi.long-one.run/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">

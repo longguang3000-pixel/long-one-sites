@@ -42,6 +42,7 @@ def page(title, desc, body, canonical='https://dianzhang.long-one.run/'):
             '<title>' + html.escape(title) + '｜dianzhang.long-one.run</title>\n'
             '<meta name="description" content="' + html.escape(desc) + '">\n'
             '<link rel="canonical" href="' + canonical + '">\n'
+            '<meta property="og:url" content="' + canonical + '"\n'
             '<meta property="og:title" content="' + html.escape(title) + '">'
             '<meta property="og:description" content="' + html.escape(desc) + '">\n'            '<meta property="og:image" content="https://' + host_of(canonical) + '/og.png">'
             '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'

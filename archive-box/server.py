@@ -74,6 +74,7 @@ def page(title, desc, body, canonical='https://archive.long-one.run/'):
             '<title>' + html.escape(title) + '｜archive.long-one.run</title>\n'
             '<meta name="description" content="' + html.escape(desc) + '">\n'
             '<link rel="canonical" href="' + canonical + '">\n'
+            '<meta property="og:url" content="' + canonical + '"\n'
             '<meta property="og:title" content="' + html.escape(title) + '">'
             '<meta property="og:description" content="' + html.escape(desc) + '">'
             '<meta property="og:image" content="https://' + host_of(canonical) + '/og.png">'
