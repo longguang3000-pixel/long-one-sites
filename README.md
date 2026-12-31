@@ -90,3 +90,5 @@ checked, and what is exported. The directory links all seven.
 - Watchdog lists the next fire time of every cron job and the hosts still waiting for an A record
 - Measurement page shows the latest run's DNS and throughput averages plus a ten-run comparison table
 - Directory links all seven methodology pages and lists what each service actually does
+- ResaleTrack totals the asking price across listings and breaks the count down by platform
+- ShopLedger's weekly view states how many bookings occupy how many slots for the current week

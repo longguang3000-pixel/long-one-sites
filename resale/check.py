@@ -88,6 +88,13 @@ OG_HTML = ('<meta property="og:image" content="https://ershou.long-one.run/og.pn
            '<meta name="twitter:card" content="summary_large_image">'
            '<meta name="twitter:image" content="https://ershou.long-one.run/og.png">\n')
 
+total = sum(int(c['price']) for c in checks)
+plats = {}
+for c in checks:
+    plats[c['platform']] = plats.get(c['platform'], 0) + 1
+summary = '<div class="note">合计估值 ' + str(total) + ' 元，按平台：' + ' / '.join(
+    k + ' ' + str(v) + ' 条' for k, v in plats.items()) + '</div>'
+
 open('/srv/ershou/index.html', 'w', encoding='utf-8').write(
     '<!doctype html>\n<html lang="zh-CN">\n<head>\n'
     '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
@@ -100,8 +107,8 @@ open('/srv/ershou/index.html', 'w', encoding='utf-8').write(
     '<div class="wrap">\n'
     '<h1>二手追踪 ResaleTrack</h1><p class="sub">自己挂出去的东西记在这里：挂牌多久、现价多少、调过几次价、链接还在不在。</p>\n'
     '<div class="note">存在理由：挂牌后没人提醒你降价、链接挂了也不知道；这台服务器每天检查一次链接，并把调价记下。'
-    '最近检查 ' + now + '，' + str(len(checks)) + ' 条挂牌、' + str(alive) + ' 条链接可达。</div>\n'
-    '<table><tr><th>物品</th><th>平台</th><th>现价</th><th>挂牌天数</th><th>链接状态</th><th>检查时间</th></tr>' + rows + '</table>\n'
+    '最近检查 ' + now + '，' + str(len(checks)) + ' 条挂牌、' + str(alive) + ' 条链接可达。</div>\n' +
+    summary + '<table><tr><th>物品</th><th>平台</th><th>现价</th><th>挂牌天数</th><th>链接状态</th><th>检查时间</th></tr>' + rows + '</table>\n'
     '<h2>条目详情</h2>' + price_hist +
     '<p class="mono">条目与价格在本机 <code>/opt/resale/items.json</code> 维护；改了价格，下一次运行会自动记进调价历史。</p>\n'
     '</div>\n<p class="mono">数据导出：<a href="/items.json">items.json</a> · <a href="/history.json">history.json</a> · 折线：<a href="/history.svg">history.svg</a></p>\n<img src="/history.svg" alt="挂牌现价与挂牌天数" width="680" height="280">\n<footer>ershou.long-one.run · <a href="https://long-one.run/">站点目录</a></footer>\n</body>\n</html>\n')
