@@ -193,6 +193,10 @@ def td(v, unit=''):
 body = '<div class="note">存在理由：这些数字是这台机器上跑出来的，带运行时间、方法和原始 JSON；不引用别人的结论，别人也没法替你跑。</div>'
 body += '<h2>DNS 解析耗时</h2><table><tr><th>主机</th><th>毫秒</th></tr>' + ''.join(
     '<tr><td>%s</td><td>%s</td></tr>' % (d['host'], td(d['ms'])) for d in data['dns']) + '</table>'
+tls_ms = [r['ms'] for r in data['tls'] if r.get('ms')]
+fastest = min(data['tls'], key=lambda r: r['ms'] if r.get('ms') else 10 ** 9)
+if tls_ms:
+    body += '<div class="note">TLS 握手平均 ' + str(round(sum(tls_ms) / len(tls_ms), 2)) + ' ms，最快 ' + str(fastest['ms']) + ' ms（' + fastest['host'] + '，ALPN ' + fastest.get('alpn', 'none') + '）。</div>'
 body += '<h2>TLS 握手耗时（含版本、套件与 ALPN）</h2><table><tr><th>主机</th><th>毫秒</th><th>版本</th><th>套件</th><th>ALPN</th></tr>' + ''.join(
     '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (t['host'], td(t['ms']), t.get('version') or '—',
         t.get('cipher') or '—', t.get('alpn') or '—')
